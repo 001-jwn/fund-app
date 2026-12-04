@@ -21,17 +21,29 @@ class ApiErrorOut(BaseModel):
 
 
 # OpenAPI only. These do not change the responses the handlers send.
+# 405 is any method a path does not implement. The body is still {detail, code}.
 API_ERROR_RESPONSES = {
     404: {"model": ApiErrorOut},
+    405: {"model": ApiErrorOut},
     422: {"model": ApiErrorOut},
     500: {"model": ApiErrorOut},
 }
+# Onboarding is the only caller. It returns 400 for an unknown or empty list.
 API_VALIDATION_RESPONSES = {
+    400: {"model": ApiErrorOut},
+    405: {"model": ApiErrorOut},
     422: {"model": ApiErrorOut},
     500: {"model": ApiErrorOut},
 }
 API_SERVER_RESPONSES = {
+    405: {"model": ApiErrorOut},
     500: {"model": ApiErrorOut},
+}
+# Like and dislike return 400 when the company is inactive or outside the
+# interests the user picked. Unlike does not, so it stays on API_ERROR_RESPONSES.
+API_SWIPE_RESPONSES = {
+    400: {"model": ApiErrorOut},
+    **API_ERROR_RESPONSES,
 }
 
 
