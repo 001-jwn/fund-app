@@ -43,9 +43,16 @@ def _finite_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def _price_line(company: Company, name: str) -> str | None:
-    if not name:
-        return None
+def price_for_display(company: Company) -> tuple[str, Decimal, str] | None:
+    """Shared check for showing a cached price.
+
+    Cards and the Updates price line both call this, so one row cannot be
+    shown in one place and hidden in the other. The result is the New York
+    date, the percent rounded to one decimal, and the price text. None means
+    the price is not ok: the price is missing, not a finite number above 0,
+    the percent is missing or not a finite number, the quote time is not a
+    usable date, or building that date or text raises.
+    """
     price = company.current_price
     pct = company.price_change_percent
     if not _finite_number(price) or price <= 0 or not _finite_number(pct):
@@ -58,6 +65,16 @@ def _price_line(company: Company, name: str) -> str | None:
         price_text = f"{float(price):.2f}"
     except (InvalidOperation, ValueError, OverflowError, OSError, TypeError):
         return None
+    return quote_date, rounded, price_text
+
+
+def _price_line(company: Company, name: str) -> str | None:
+    if not name:
+        return None
+    quoted = price_for_display(company)
+    if quoted is None:
+        return None
+    quote_date, rounded, price_text = quoted
     if rounded == 0:
         return f"{name} is about flat (as of {quote_date}), at US${price_text}."
     shown = f"{abs(rounded):.1f}"

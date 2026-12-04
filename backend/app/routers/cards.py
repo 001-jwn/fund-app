@@ -18,8 +18,9 @@ from app.services.cards import (
     order_feed_cards,
 )
 
-# Digits only, with an optional leading minus. "10.0", " 10", and "+10" are not this.
-_CANONICAL_LIMIT = re.compile(r"-?\d+")
+# ASCII digits only, with an optional leading minus. Unicode digits such as
+# "١٠", and also "10.0", " 10", and "+10", are not this.
+_CANONICAL_LIMIT = re.compile(r"-?[0-9]+")
 
 router = APIRouter()
 

@@ -7,7 +7,9 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+import pytest
 from fastapi import HTTPException
+from starlette.requests import Request
 
 FIXTURE = Path(__file__).parent / "fixtures" / "main_cards_omitted_limit_gaming.json"
 VENDOR = re.compile(r"finnhub|\bsec\b|traceback", re.IGNORECASE)
@@ -156,6 +158,38 @@ def test_noncanonical_limit_is_422_and_valid_limits_match_main(client):
         assert "loc" not in response.text
 
 
+def test_arabic_indic_digit_limit_is_422(client):
+    user_id = _onboard(client, ["gaming"])
+    response = client.get("/cards", params={"user_id": user_id, "limit": "١٠"})
+    assert_api_error(response, 422, "bad_request", BAD_REQUEST)
+    assert "١٠" not in response.text
+
+    # Query parsing already rejects these. The canonical check must reject them too:
+    # int() accepts these digits, and the old digit pattern matched them.
+    request = Request(
+        {
+            "type": "http",
+            "asgi": {"version": "3.0"},
+            "http_version": "1.1",
+            "method": "GET",
+            "scheme": "http",
+            "path": "/cards",
+            "raw_path": b"/cards",
+            "query_string": b"limit=%D9%A1%D9%A0",
+            "headers": [],
+            "client": None,
+            "server": None,
+        }
+    )
+    from app.routers.cards import _canonical_limit
+
+    assert request.query_params.getlist("limit") == ["١٠"]
+    with pytest.raises(HTTPException) as caught:
+        _canonical_limit(request)
+    assert caught.value.status_code == 422
+    assert caught.value.detail == BAD_REQUEST
+
+
 def test_openapi_422_uses_the_api_error_model(client):
     schema = client.get("/openapi.json").json()
     operation = schema["paths"]["/cards"]["get"]
@@ -173,6 +207,44 @@ def test_openapi_422_uses_the_api_error_model(client):
         "data_unavailable",
         "server_error",
     ]
+
+
+def test_openapi_documents_400_and_405_with_the_api_error_model(client):
+    schema = client.get("/openapi.json").json()
+    error_ref = "#/components/schemas/ApiErrorOut"
+    success = {
+        ("/onboarding", "post"): "OnboardingOut",
+        ("/cards", "get"): "CardsOut",
+        ("/like", "post"): "SwipeOut",
+        ("/dislike", "post"): "SwipeOut",
+        ("/unlike", "post"): "SwipeOut",
+        ("/matches", "get"): "MatchesOut",
+        ("/updates", "get"): "UpdatesOut",
+        ("/alerts/seen", "post"): "AlertsSeenOut",
+        ("/health", "get"): "HealthOut",
+    }
+    returns_400 = {("/onboarding", "post"), ("/like", "post"), ("/dislike", "post")}
+    seen = set()
+    for path, methods in schema["paths"].items():
+        for method, operation in methods.items():
+            if method.startswith("x-"):
+                continue
+            key = (path, method)
+            seen.add(key)
+            responses = operation["responses"]
+            assert responses["200"]["content"]["application/json"]["schema"]["$ref"] == (
+                f"#/components/schemas/{success[key]}"
+            )
+            body = responses["405"]["content"]["application/json"]["schema"]
+            assert body["$ref"] == error_ref
+            assert "HTTPValidationError" not in str(responses["405"])
+            if key in returns_400:
+                body = responses["400"]["content"]["application/json"]["schema"]
+                assert body["$ref"] == error_ref
+                assert "HTTPValidationError" not in str(responses["400"])
+            else:
+                assert "400" not in responses
+    assert seen == set(success)
 
 
 def test_body_validation_is_422_bad_request(client):
