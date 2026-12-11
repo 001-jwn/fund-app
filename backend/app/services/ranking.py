@@ -1,13 +1,17 @@
 """Rank swipe cards from swipes and cached live rows. No network calls.
 
-rank_score = swipe_score + live_score. The result is not an API field.
-Live points are read from the database only, and only when Finnhub mode is on.
+rank_score = swipe_score + live_score + collab_score. The result is not an API field.
+collab_score is 0 unless FUND_COLLAB_SIGNALS is exactly "1", and the peer read
+does not run otherwise. Live points come from the database only, and only when
+Finnhub mode is on.
 """
 
 from __future__ import annotations
 
 import math
 from datetime import datetime, timedelta, timezone
+
+from sqlalchemy.orm import Session
 
 from app.models import Company, CompanyInterest, EarningsCalendar
 from app.services.cards import (
@@ -17,6 +21,7 @@ from app.services.cards import (
     choose_interest_link,
     public_card,
 )
+from app.services.collab import collab_scores, collab_signals_enabled
 from app.services.catalysts import NEW_YORK, SKEW
 from app.services.live import finnhub_mode_label
 from app.services.news import NO_RECENT_NEWS_MESSAGE, NO_RECENT_NEWS_SENTINEL
@@ -94,12 +99,28 @@ def build_ranked_cards(
     *,
     now: datetime | None = None,
     live_on: bool | None = None,
+    db: Session | None = None,
+    user_id: str | None = None,
 ) -> list[dict]:
-    """Matching cards, highest rank_score first, then the diversity pass."""
+    """Matching cards, highest rank_score first, then the diversity pass.
+
+    collab_score is folded into the sort key only. It is not stored on the card,
+    so why_line and because_liked stay on the R1 path.
+    """
     passed = list(disliked or [])
     calendars = earnings_by_ticker or {}
     moment = _as_utc(now)
     live = finnhub_mode_label() == "on" if live_on is None else live_on
+    collab_by_ticker: dict[str, int] = {}
+    if db is not None and user_id and liked and collab_signals_enabled():
+        collab_by_ticker = collab_scores(
+            db,
+            user_id=user_id,
+            user_interests=user_interests,
+            liked_tickers=[like.ticker for like in liked],
+            tags_by_ticker=tags_by_ticker,
+            candidate_tickers={company.ticker for company in companies},
+        )
     scored: list[tuple[int, str, dict]] = []
     for company in companies:
         links = links_by_ticker.get(company.ticker, [])
@@ -119,7 +140,8 @@ def build_ranked_cards(
             liked,
             passed,
         )
-        scored.append((swipe + live_points, company.ticker, card))
+        rank = swipe + live_points + collab_by_ticker.get(company.ticker, 0)
+        scored.append((rank, company.ticker, card))
     scored.sort(key=lambda item: (-item[0], item[1]))
     ordered = [item[2] for item in scored]
     return apply_diversity(ordered, user_interests)

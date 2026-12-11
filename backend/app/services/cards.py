@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import datetime
 from typing import NamedTuple
 
+from sqlalchemy.orm import Session
+
 from app.interests import ALLOWED_INTERESTS
 from app.models import Company, CompanyInterest, UserInterest
 from app.services.news import (
@@ -184,11 +186,15 @@ def order_feed_cards(
     liked: list[LikedCompany],
     disliked: list[DislikedCompany] | None = None,
     earnings_by_ticker: dict | None = None,
+    *,
+    db: Session | None = None,
+    user_id: str | None = None,
 ) -> list[dict]:
     """Cards that match a picked interest, highest rank_score first.
 
     The diversity pass runs after the score sort. `limit` is applied by the
-    caller. Live points come from cached rows only.
+    caller. Live points come from cached rows only. A collaborative lift is
+    added only when FUND_COLLAB_SIGNALS is exactly "1".
     """
     from app.services.ranking import build_ranked_cards
 
@@ -200,4 +206,6 @@ def order_feed_cards(
         liked,
         disliked,
         earnings_by_ticker,
+        db=db,
+        user_id=user_id,
     )

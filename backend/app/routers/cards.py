@@ -117,5 +117,7 @@ def get_cards(
         liked,
         disliked,
         earnings,
+        db=db,
+        user_id=user_id,
     )
     return CardsOut(cards=[CardOut(**card) for card in ordered[:limit]])
