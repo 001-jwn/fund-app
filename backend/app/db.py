@@ -107,6 +107,7 @@ def init_db() -> None:
 # Columns added after the first release. create_all does not alter an existing table.
 _MISSING_COMPANY_COLUMNS = (
     ("short_name", "TEXT"),
+    ("sub_theme", "VARCHAR(64)"),
     ("latest_quote_at", "DATETIME"),
     ("latest_news_source", "TEXT"),
     ("latest_news_url", "TEXT"),

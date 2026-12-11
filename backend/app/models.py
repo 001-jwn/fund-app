@@ -17,6 +17,8 @@ class Company(Base):
     company_name: Mapped[str] = mapped_column(String(255))
     # Nullable. Older fund.db files gain this column at startup; blank falls back to company_name.
     short_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Nullable. Older fund.db files gain this column at startup. Blank means no sub-theme.
+    sub_theme: Mapped[str | None] = mapped_column(String(64), nullable=True)
     short_description: Mapped[str | None] = mapped_column(Text, nullable=True)
     current_price: Mapped[float | None] = mapped_column(Float, nullable=True)
     price_change_percent: Mapped[float | None] = mapped_column(Float, nullable=True)

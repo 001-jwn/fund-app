@@ -15,6 +15,7 @@
   "companies": [
     {
       "ticker": "NVDA",
+      "sub_theme": "gaming_chips",
       "company_name": "NVIDIA Corporation",
       "short_name": "NVIDIA",
       "short_description": "NVIDIA makes the graphics chips that power many gaming PCs and the big computers that train AI. If you play on a high-end PC or see AI tools everywhere, NVIDIA is usually behind the scenes.",
@@ -49,6 +50,7 @@
     },
     {
       "ticker": "AMD",
+      "sub_theme": "gaming_chips",
       "company_name": "Advanced Micro Devices, Inc.",
       "short_name": "AMD",
       "short_description": "AMD makes processors and graphics chips for PCs, game consoles, and data centers. You may know its Ryzen chips in laptops or Radeon graphics in gaming PCs.",
@@ -82,6 +84,7 @@
     },
     {
       "ticker": "RBLX",
+      "sub_theme": "gaming_studios",
       "company_name": "Roblox Corporation",
       "short_name": "Roblox",
       "short_description": "Roblox is a free app where millions of people play games that other players build, and spend real money on Robux, its in-game currency, for outfits and extras.",
@@ -116,6 +119,7 @@
     },
     {
       "ticker": "TTWO",
+      "sub_theme": "gaming_studios",
       "company_name": "Take-Two Interactive Software, Inc.",
       "short_name": "Take-Two",
       "short_description": "Take-Two makes popular video games such as Grand Theft Auto, NBA 2K, and Red Dead Redemption. It publishes games for consoles, PCs, and phones.",
@@ -149,6 +153,7 @@
     },
     {
       "ticker": "NTES",
+      "sub_theme": "gaming_studios",
       "company_name": "NetEase, Inc.",
       "short_name": "NetEase",
       "short_description": "NetEase makes and runs popular mobile and PC games in China and around the world, including long-running hits and newer titles people play on phones and computers.",
@@ -184,6 +189,7 @@
     },
     {
       "ticker": "U",
+      "sub_theme": "gaming_studios",
       "company_name": "Unity Software Inc.",
       "short_name": "Unity",
       "short_description": "Unity makes the software tools many studios use to build video games for phones, PCs, and consoles. If a game feels smooth across devices, Unity may be behind it.",
@@ -217,6 +223,7 @@
     },
     {
       "ticker": "MSFT",
+      "sub_theme": "gaming_platforms",
       "company_name": "Microsoft Corporation",
       "short_name": "Microsoft",
       "short_description": "Microsoft makes Windows, Office, Xbox, and cloud services many people use at work and at home. Xbox games, Game Pass, and Azure are part of everyday tech for millions.",
@@ -250,6 +257,7 @@
     },
     {
       "ticker": "SONY",
+      "sub_theme": "gaming_platforms",
       "company_name": "Sony Group Corporation",
       "short_name": "Sony",
       "short_description": "Sony makes PlayStation consoles and games, plus headphones, cameras, and entertainment. If you play on a PS5 or listen with Sony earbuds, you already know the brand.",
@@ -284,6 +292,7 @@
     },
     {
       "ticker": "BKNG",
+      "sub_theme": "travel_booking",
       "company_name": "Booking Holdings Inc.",
       "short_name": "Booking Holdings",
       "short_description": "Booking Holdings runs Booking.com, Priceline, and Kayak — websites people use to reserve hotels, flights, and vacation stays around the world.",
@@ -319,6 +328,7 @@
     },
     {
       "ticker": "ABNB",
+      "sub_theme": "travel_booking",
       "company_name": "Airbnb, Inc.",
       "short_name": "Airbnb",
       "short_description": "Airbnb is the app people use to rent homes, apartments, and unique stays from hosts in cities and vacation spots worldwide.",
@@ -352,6 +362,7 @@
     },
     {
       "ticker": "MAR",
+      "sub_theme": "travel_hotels",
       "company_name": "Marriott International, Inc.",
       "short_name": "Marriott",
       "short_description": "Marriott runs hotel brands such as Marriott, Courtyard, Westin, and Ritz-Carlton, and lets other owners run hotels under its names, for travelers around the world.",
@@ -385,6 +396,7 @@
     },
     {
       "ticker": "HLT",
+      "sub_theme": "travel_hotels",
       "company_name": "Hilton Worldwide Holdings Inc.",
       "short_name": "Hilton",
       "short_description": "Hilton is behind hotel brands such as Hilton, Hampton, DoubleTree, and Embassy Suites that travelers book for business and vacations.",
@@ -418,6 +430,7 @@
     },
     {
       "ticker": "DAL",
+      "sub_theme": "travel_transport",
       "company_name": "Delta Air Lines, Inc.",
       "short_name": "Delta",
       "short_description": "Delta is a major U.S. airline people fly for trips across the country and overseas. Its hubs include Atlanta, New York, and Los Angeles.",
@@ -451,6 +464,7 @@
     },
     {
       "ticker": "LUV",
+      "sub_theme": "travel_transport",
       "company_name": "Southwest Airlines Co.",
       "short_name": "Southwest",
       "short_description": "Southwest is a popular U.S. airline known for domestic flights and a more casual boarding style. Many people use it for city-to-city trips.",
@@ -484,6 +498,7 @@
     },
     {
       "ticker": "EXPE",
+      "sub_theme": "travel_booking",
       "company_name": "Expedia Group, Inc.",
       "short_name": "Expedia",
       "short_description": "Expedia Group runs Expedia, Hotels.com, and Vrbo — apps and sites people use to book flights, hotels, and vacation rentals.",
@@ -517,6 +532,7 @@
     },
     {
       "ticker": "UBER",
+      "sub_theme": "travel_transport",
       "company_name": "Uber Technologies, Inc.",
       "short_name": "Uber",
       "short_description": "Uber is the app people open for rides across town and for food delivery. It also helps move freight for businesses.",
@@ -550,6 +566,7 @@
     },
     {
       "ticker": "LYV",
+      "sub_theme": "music_live",
       "company_name": "Live Nation Entertainment, Inc.",
       "short_name": "Live Nation",
       "short_description": "Live Nation puts on concerts worldwide and owns Ticketmaster, the ticketing site many people use to buy seats for shows.",
@@ -583,6 +600,7 @@
     },
     {
       "ticker": "SPOT",
+      "sub_theme": "music_streaming_labels",
       "company_name": "Spotify Technology S.A.",
       "short_name": "Spotify",
       "short_description": "Spotify is the streaming app millions use to listen to music, podcasts, and audiobooks on phones and speakers.",
@@ -617,6 +635,7 @@
     },
     {
       "ticker": "WMG",
+      "sub_theme": "music_streaming_labels",
       "company_name": "Warner Music Group Corp.",
       "short_name": "Warner Music",
       "short_description": "Warner Music is a major record company behind artists and song catalogs people hear on streaming apps, radio, and in movies.",
@@ -651,6 +670,7 @@
     },
     {
       "ticker": "AAPL",
+      "sub_theme": "music_tech",
       "company_name": "Apple Inc.",
       "short_name": "Apple",
       "short_description": "Apple makes the iPhone, Mac, and AirPods, and runs Apple Music, where people stream songs and playlists on their devices.",
@@ -684,6 +704,7 @@
     },
     {
       "ticker": "AMZN",
+      "sub_theme": "music_tech",
       "company_name": "Amazon.com, Inc.",
       "short_name": "Amazon",
       "short_description": "Amazon is the online store and Prime Video/Amazon Music company many people shop and stream with. Alexa speakers and Kindle sit in lots of homes too.",
@@ -717,6 +738,7 @@
     },
     {
       "ticker": "SIRI",
+      "sub_theme": "music_streaming_labels",
       "company_name": "Sirius XM Holdings Inc.",
       "short_name": "SiriusXM",
       "short_description": "Sirius XM is the satellite and streaming audio service many people listen to in the car for music, sports talk, and podcasts.",
@@ -751,6 +773,7 @@
     },
     {
       "ticker": "SPHR",
+      "sub_theme": "music_live",
       "company_name": "Sphere Entertainment Co.",
       "short_name": "Sphere Entertainment",
       "short_description": "Sphere Entertainment runs the giant Sphere venue in Las Vegas, where people go for immersive shows and concert residencies, and also operates regional sports TV networks.",
@@ -784,6 +807,7 @@
     },
     {
       "ticker": "TSLA",
+      "sub_theme": "auto_ev",
       "company_name": "Tesla, Inc.",
       "short_name": "Tesla",
       "short_description": "Tesla makes electric cars like the Model 3 and Model Y, plus home batteries and solar. Its cars are a common sight on highways and in cities.",
@@ -818,6 +842,7 @@
     },
     {
       "ticker": "TM",
+      "sub_theme": "auto_carmakers",
       "company_name": "Toyota Motor Corporation",
       "short_name": "Toyota",
       "short_description": "Toyota makes cars and trucks people drive every day, from Camrys and RAV4s to hybrids. It is one of the world's largest car companies.",
@@ -851,6 +876,7 @@
     },
     {
       "ticker": "F",
+      "sub_theme": "auto_carmakers",
       "company_name": "Ford Motor Company",
       "short_name": "Ford",
       "short_description": "Ford makes trucks, SUVs, and cars such as the F-150, Mustang, and Bronco that many people drive for work and weekends.",
@@ -884,6 +910,7 @@
     },
     {
       "ticker": "GM",
+      "sub_theme": "auto_carmakers",
       "company_name": "General Motors Company",
       "short_name": "GM",
       "short_description": "General Motors makes Chevrolet, GMC, Cadillac, and Buick vehicles, from everyday trucks to electric models.",
@@ -917,6 +944,7 @@
     },
     {
       "ticker": "RIVN",
+      "sub_theme": "auto_ev",
       "company_name": "Rivian Automotive, Inc.",
       "short_name": "Rivian",
       "short_description": "Rivian builds electric trucks and SUVs, including the R1T, R1S, and the newer R2, aimed at outdoor and everyday driving.",
@@ -950,6 +978,7 @@
     },
     {
       "ticker": "RACE",
+      "sub_theme": "auto_carmakers",
       "company_name": "Ferrari N.V.",
       "short_name": "Ferrari",
       "short_description": "Ferrari makes luxury sports cars that enthusiasts dream about and collect. Its cars are known for racing heritage and high price tags.",
@@ -983,6 +1012,7 @@
     },
     {
       "ticker": "APTV",
+      "sub_theme": "auto_parts",
       "company_name": "Aptiv PLC",
       "short_name": "Aptiv",
       "short_description": "Aptiv makes the electronics, wiring, and safety systems that go inside modern cars, helping vehicles connect, steer, and brake smarter.",
@@ -1016,6 +1046,7 @@
     },
     {
       "ticker": "BWA",
+      "sub_theme": "auto_parts",
       "company_name": "BorgWarner Inc.",
       "short_name": "BorgWarner",
       "short_description": "BorgWarner makes engines, transmissions, and electric-drive parts that carmakers put into both gas and electric vehicles.",
