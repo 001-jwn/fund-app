@@ -104,12 +104,24 @@ export function collectionsModel(data) {
   return visible;
 }
 
+export const EMPTY_COLLECTIONS = { sections: [] };
+
+// /cards reports a missing user with 404. /collections 404 means there is no
+// list to show, including when that route is not on the server yet.
+export function collectionsAfterFailure(err) {
+  if (err && err.status === 404) {
+    return { data: EMPTY_COLLECTIONS, error: false };
+  }
+  return { data: null, error: true };
+}
+
 export function collectionsViewState({ loading, error, cardsError, data }) {
   const sections = collectionsModel(data);
   if (cardsError && (loading || error || sections.length === 0)) {
     return { mode: "hidden", sections: [] };
   }
-  if (loading) return { mode: "loading", sections: [] };
+  // Keep lists that are already on screen while a refresh runs.
+  if (loading && sections.length === 0) return { mode: "loading", sections: [] };
   if (error) return { mode: "error", sections: [] };
   if (sections.length === 0) return { mode: "hidden", sections: [] };
   return { mode: "ready", sections };

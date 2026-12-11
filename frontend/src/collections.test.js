@@ -9,7 +9,9 @@ import { NETWORK_ERROR, getCollections } from "./api.js";
 import {
   COLLECTIONS_ERROR,
   COLLECTIONS_LOADING,
+  collectionsAfterFailure,
   collectionsModel,
+  collectionsViewState,
   safeNewsUrl,
 } from "./collectionsView.js";
 
@@ -399,6 +401,11 @@ test("loading and error states, and no second error when cards already failed", 
 
   const stillThere = render({ data: payload(), loading: false, error: false, cardsError: true, onRetry() {} });
   assert.equal(stillThere.includes("Gaming"), true);
+
+  const refresh = render({ data: payload(), loading: true, error: false, cardsError: false, onRetry() {} });
+  assert.equal(refresh.includes(COLLECTIONS_LOADING), false);
+  assert.equal(refresh.includes("Gaming"), true);
+  assert.equal(refresh.includes("Electronic Arts"), true);
 });
 
 test("the iPhone lists use the same copy", async () => {
@@ -437,12 +444,54 @@ test("the iPhone lists use the same copy", async () => {
   const hidden = render({ data: null, loading: false, error: true, cardsError: true });
   assert.equal(hidden, "");
 
+  const refresh = render({ data: payload(), loading: true, error: false, cardsError: false });
+  assert.equal(refresh.includes(COLLECTIONS_LOADING), false);
+  assert.equal(refresh.includes("Electronic Arts"), true);
+
   const phoneSource = fs.readFileSync(path.join(repoRoot, "mobile/Collections.js"), "utf8");
   assert.match(phoneSource, /Linking\.openURL\(url\)/);
   assert.match(phoneSource, /accessibilityRole="link"/);
   const webSource = fs.readFileSync(path.join(repoRoot, "frontend/src/Collections.jsx"), "utf8");
   assert.match(webSource, /target="_blank"/);
   assert.match(webSource, /rel="noopener noreferrer"/);
+});
+
+test("a collections 404 is an empty list and does not log the user out", () => {
+  assert.deepEqual(collectionsAfterFailure({ status: 404, message: "Not Found" }), {
+    data: { sections: [] },
+    error: false,
+  });
+  assert.deepEqual(collectionsAfterFailure({ status: 500 }), { data: null, error: true });
+  assert.deepEqual(collectionsAfterFailure(null), { data: null, error: true });
+
+  const first = collectionsViewState({ loading: true, error: false, cardsError: false, data: null });
+  assert.equal(first.mode, "loading");
+  const again = collectionsViewState({
+    loading: true,
+    error: false,
+    cardsError: false,
+    data: payload(),
+  });
+  assert.equal(again.mode, "ready");
+  assert.equal(again.sections[0].interest, "Gaming");
+
+  const empty = collectionsViewState({
+    loading: false,
+    error: false,
+    cardsError: false,
+    data: { sections: [] },
+  });
+  assert.equal(empty.mode, "hidden");
+
+  for (const relative of ["frontend/src/App.jsx", "mobile/App.js"]) {
+    const source = fs.readFileSync(path.join(repoRoot, relative), "utf8");
+    const start = source.indexOf("getCollections(userId)");
+    const end = source.indexOf(".finally", start);
+    const block = source.slice(start, end);
+    assert.equal(block.includes("forgetUser"), false, relative);
+    assert.match(block, /collectionsAfterFailure\(err\)/);
+    assert.match(source, /getCards\([\s\S]*forgetUser\(SESSION_MISSING\)/);
+  }
 });
 
 test("getCollections calls /collections with user_id and an optional interest", async (t) => {

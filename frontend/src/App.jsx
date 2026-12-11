@@ -9,6 +9,7 @@ import {
   updatesNavLabel,
 } from "./alertView";
 import CollectionsSection from "./Collections";
+import { collectionsAfterFailure } from "./collectionsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
   dislikeCompany,
@@ -216,11 +217,9 @@ export default function App() {
       })
       .catch((err) => {
         if (cancelled) return;
-        if (err.status === 404) {
-          forgetUser(SESSION_MISSING);
-        } else {
-          setCollectionsError(true);
-        }
+        const next = collectionsAfterFailure(err);
+        if (next.data) setCollections(next.data);
+        setCollectionsError(next.error);
       })
       .finally(() => {
         if (!cancelled) setCollectionsLoading(false);
