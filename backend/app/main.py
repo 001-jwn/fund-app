@@ -20,7 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import db as dbmod
 from app.db import configure_engine, init_db
 from app.errors import UnhandledErrorMiddleware, register_exception_handlers
-from app.routers import alerts, cards, matches, onboarding, swipes, updates
+from app.routers import alerts, cards, collections, matches, onboarding, swipes, updates
 from app.schemas import API_SERVER_RESPONSES, HealthOut
 from app.services.live import finnhub_mode_label, start_refresher, stop_refresher
 
@@ -74,6 +74,7 @@ def create_app() -> FastAPI:
     app.include_router(matches.router)
     app.include_router(updates.router)
     app.include_router(alerts.router)
+    app.include_router(collections.router)
 
     @app.get("/health", response_model=HealthOut, responses=API_SERVER_RESPONSES)
     def health() -> HealthOut:
