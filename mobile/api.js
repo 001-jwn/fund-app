@@ -143,6 +143,12 @@ export function getUpdates(userId) {
   return request(`/updates?${params.toString()}`);
 }
 
+export function getCollections(userId, interest) {
+  const params = new URLSearchParams({ user_id: userId });
+  if (typeof interest === "string" && interest) params.set("interest", interest);
+  return request(`/collections?${params.toString()}`);
+}
+
 export function markAlertsSeen(userId) {
   return request("/alerts/seen", {
     method: "POST",
