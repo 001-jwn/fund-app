@@ -13,6 +13,8 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("FINNHUB_API_KEY", "")
     monkeypatch.setenv("FUN_D_FINNHUB_LIVE", "0")
     monkeypatch.setenv("SEC_USER_AGENT", "")
+    # Hidden collaborative signals stay off unless a test sets this to exactly "1".
+    monkeypatch.delenv("FUND_COLLAB_SIGNALS", raising=False)
 
     from app.main import create_app
 
