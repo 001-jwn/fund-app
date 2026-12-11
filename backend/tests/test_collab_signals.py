@@ -318,11 +318,12 @@ def test_pair_points_follow_the_locked_thresholds():
     assert pair_collab_points(0, 0, 0) == 0
 
 
-def test_active_seed_universe_is_the_locked_31():
+def test_active_seed_universe_is_the_locked_catalog():
     from app.services.collab import active_seed_tickers
 
-    assert active_seed_tickers() == GAMING | TRAVEL | MUSIC | AUTO
-    assert len(active_seed_tickers()) == 31
+    seeds = active_seed_tickers()
+    assert GAMING | TRAVEL | MUSIC | AUTO <= seeds
+    assert len(seeds) == 80
 
 
 def test_flag_off_matches_r1_bytes_and_skips_the_peer_query(client, monkeypatch):
@@ -622,7 +623,7 @@ def test_non_seed_tickers_are_not_anchors_or_candidates(client, monkeypatch):
 
     seeded = _onboard(client, ["automobile"])
     _like(client, seeded, "TSLA")
-    # Fake Motors shares Automobile, but it is not one of the 31 seeds, so it stays A–Z.
+    # Fake Motors shares Automobile, but it is not one of the seed tickers, so it stays A–Z.
     assert _tickers(client, seeded) == ["RIVN", "APTV", "BWA", "F", "FAKE", "GM", "RACE", "TM"]
     assert _score_map(seeded, ["automobile"], ["TSLA"], {"FAKE", "RIVN"}).get("FAKE", 0) == 0
     assert _score_map(seeded, ["automobile"], ["TSLA"], {"RIVN"}).get("RIVN", 0) == 2

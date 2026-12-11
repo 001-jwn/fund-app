@@ -13,14 +13,12 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 from sqlalchemy.orm import Session
 
+from app.interests import INTERESTS, label_for_interest, slug_for_label
 from app.models import Company, CompanyInterest, Dislike, EarningsCalendar, UserInterest
 from app.services.cards import liked_display_name
 from app.services.catalysts import NEW_YORK, SKEW
 from app.services.news import NO_RECENT_NEWS_MESSAGE, NO_RECENT_NEWS_SENTINEL
 from app.services.sec_text import _ADVICE
-
-# Public labels. company_interests and user_interests store the lowercase form.
-LOCKED_INTERESTS = ("Gaming", "Travel", "Music", "Automobile")
 
 MIN_ITEMS = 2
 MAX_ITEMS = 5
@@ -55,14 +53,16 @@ def current_time() -> datetime:
 
 
 def resolve_interest(raw: str | None) -> str | None:
-    """Map a query value onto a locked interest. None means all picked interests."""
+    """Map a query value onto a canonical interest label.
+
+    None means all picked interests. A slug or a display label both work.
+    """
     if raw is None:
         return None
-    key = raw.strip().casefold()
-    for name in LOCKED_INTERESTS:
-        if name.casefold() == key:
-            return name
-    raise ValueError
+    label = label_for_interest(raw)
+    if label is None:
+        raise ValueError
+    return label
 
 
 def build_collections(
@@ -80,7 +80,7 @@ def build_collections(
             .filter(UserInterest.user_id == user_id)
             .all()
         }
-        names = [name for name in LOCKED_INTERESTS if name.lower() in picked]
+        names = [label for slug, label in INTERESTS if slug in picked]
     else:
         names = [interest]
     disliked = {
@@ -120,7 +120,7 @@ def _collections_for_interest(
     disliked: set[str],
     moment: datetime,
 ) -> list[dict]:
-    companies = _active_companies(session, interest.lower(), disliked)
+    companies = _active_companies(session, slug_for_label(interest), disliked)
     if not companies:
         return []
     calendars = _calendars(session, [company.ticker for company in companies])

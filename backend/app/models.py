@@ -40,6 +40,14 @@ class Company(Base):
     logo_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="active")
     data_updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # Curated card copy. Nullable so a database from before Milestone 5
+    # can gain the columns without a rebuild.
+    how_they_make_money: Mapped[str | None] = mapped_column(Text, nullable=True)
+    bull_case: Mapped[str | None] = mapped_column(Text, nullable=True)
+    bear_case: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # JSON array of daily closes, oldest first. The refresher fills it.
+    sparkline_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sparkline_updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class CompanyInterest(Base):

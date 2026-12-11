@@ -9,6 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from zoneinfo import ZoneInfo
 
 from app.errors import BAD_REQUEST, UNKNOWN_INTEREST, USER_NOT_FOUND
+from app.interests import INTEREST_LABELS
 from app.services.catalysts import SKEW
 from app.services.news import NO_RECENT_NEWS_MESSAGE, NO_RECENT_NEWS_SENTINEL
 
@@ -149,7 +150,7 @@ def _assert_generated_copy(body):
     extra = re.compile(r"\b(?:top|best|hot|winners|losers)\b", re.IGNORECASE)
     relative = re.compile(r"\b(?:today|tomorrow)\b", re.IGNORECASE)
     for section in body["sections"]:
-        assert section["interest"] in {"Gaming", "Travel", "Music", "Automobile"}
+        assert section["interest"] in set(INTEREST_LABELS)
         for collection in section["collections"]:
             chunks = [collection["name"], collection["subtitle"], collection["updated_label"]]
             if collection["helper"] is not None:

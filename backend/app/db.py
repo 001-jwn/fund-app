@@ -114,6 +114,11 @@ _MISSING_COMPANY_COLUMNS = (
     ("latest_news_url", "TEXT"),
     ("latest_news_id", "TEXT"),
     ("latest_news_unix", "FLOAT"),
+    ("how_they_make_money", "TEXT"),
+    ("bull_case", "TEXT"),
+    ("bear_case", "TEXT"),
+    ("sparkline_json", "TEXT"),
+    ("sparkline_updated_at", "DATETIME"),
 )
 
 

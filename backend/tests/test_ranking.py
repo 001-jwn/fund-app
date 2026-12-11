@@ -668,19 +668,22 @@ def test_every_seed_company_has_its_locked_sub_theme(client):
 
     payload = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     file_themes = {row["ticker"]: row["sub_theme"] for row in payload["companies"]}
-    assert file_themes == SUB_THEME
-    assert len(file_themes) == 31
+    assert {ticker: file_themes[ticker] for ticker in SUB_THEME} == SUB_THEME
+    assert len(file_themes) == 80
 
     session = SessionLocal()
     companies = session.query(Company).all()
-    assert {company.ticker for company in companies} == set(SUB_THEME)
-    for company in companies:
-        assert company.sub_theme == SUB_THEME[company.ticker]
+    by_ticker = {company.ticker: company for company in companies}
+    assert set(SUB_THEME) <= set(by_ticker)
+    assert len(by_ticker) == 80
+    for ticker, theme in SUB_THEME.items():
+        company = by_ticker[ticker]
+        assert company.sub_theme == theme
         interests = [
             row.interest
             for row in session.query(CompanyInterest).filter(CompanyInterest.ticker == company.ticker).all()
         ]
-        assert interests == [THEME_INTEREST[company.sub_theme]]
+        assert interests == [THEME_INTEREST[theme]]
     session.close()
     # The request above only touches the database. Startup already loaded the seed.
     assert client.get("/health").status_code == 200
@@ -824,11 +827,11 @@ def test_old_sqlite_file_gains_sub_theme_and_the_loader_fills_it(tmp_path, monke
         assert nvda.company_name == "NVIDIA Corporation"
         assert nvda.sub_theme == "gaming_chips"
         assert amd.sub_theme == "gaming_chips"
-        assert session.query(Company).filter(Company.sub_theme.isnot(None)).count() == 31
+        assert session.query(Company).filter(Company.sub_theme.isnot(None)).count() == 80
         nvda.sub_theme = None
         session.commit()
         session.close()
-        assert load_seed() == 31
+        assert load_seed() == 80
         session = SessionLocal()
         assert session.get(Company, "NVDA").sub_theme == "gaming_chips"
         assert session.get(Company, "NVDA").holder_count == 7

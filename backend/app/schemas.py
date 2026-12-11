@@ -89,7 +89,8 @@ class CardOut(BaseModel):
     interest: str
     logo_url: str | None = None
     because_liked: str | None = None
-    # Empty until a later pass fills the locked card copy and sparkline.
+    # Curated sentences from the seed. The sparkline is cached daily closes,
+    # or [] when fewer than two real points are stored.
     how_they_make_money: str | None = None
     bull_case: str | None = None
     bear_case: str | None = None
@@ -201,7 +202,7 @@ class CollectionsOut(BaseModel):
     sections: list[CollectionSectionOut]
 
 
-# GET /collections returns 400 for an interest outside the locked four.
+# GET /collections returns 400 for an interest outside the canonical ten.
 COLLECTIONS_ERROR_RESPONSES = {
     400: {"model": ApiErrorOut},
     **API_ERROR_RESPONSES,
