@@ -46,7 +46,10 @@ def liked_display_name(company: Company) -> str:
 
 
 def public_card(company: Company, link: CompanyInterest) -> dict:
-    price_ok = company.current_price is not None
+    # updates imports this module, so the shared check is imported on use.
+    from app.services.updates import price_for_display
+
+    price_ok = price_for_display(company) is not None
     raw_headline = (company.latest_news_headline or "").strip()
     if raw_headline == NO_RECENT_NEWS_SENTINEL:
         news_status = "none"
