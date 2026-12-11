@@ -161,3 +161,39 @@ class AlertsSeenOut(BaseModel):
 class HealthOut(BaseModel):
     status: str
     finnhub: str
+
+
+class CollectionItemOut(BaseModel):
+    ticker: str
+    name: str
+    fact_line: str
+    headline: str | None = None
+    news_source: str | None = None
+    news_date_label: str | None = None
+    news_url: str | None = None
+
+
+class CollectionOut(BaseModel):
+    id: Literal["earnings_week", "moving", "in_news"]
+    name: str
+    subtitle: str
+    updated_label: str
+    updated_at: str
+    helper: str | None = None
+    items: list[CollectionItemOut]
+
+
+class CollectionSectionOut(BaseModel):
+    interest: str
+    collections: list[CollectionOut]
+
+
+class CollectionsOut(BaseModel):
+    sections: list[CollectionSectionOut]
+
+
+# GET /collections returns 400 for an interest outside the locked four.
+COLLECTIONS_ERROR_RESPONSES = {
+    400: {"model": ApiErrorOut},
+    **API_ERROR_RESPONSES,
+}
