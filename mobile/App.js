@@ -6,6 +6,7 @@ import {
   Alert,
   Animated,
   Dimensions,
+  Image,
   Linking,
   PanResponder,
   Pressable,
@@ -42,6 +43,7 @@ import {
 import {
   LIVE_DATA_BANNER,
   becauseLikedText,
+  companyLogoSrc,
   nextQueueAfterLike,
   priceLine,
   showLiveDataBanner,
@@ -186,6 +188,17 @@ function createStyles(colors, appearance) {
       justifyContent: "center",
     },
     monogramText: { color: "#FFFFFF", fontSize: 16, fontWeight: "700" },
+    logoBadge: {
+      backgroundColor: "#FFFFFF",
+      borderRadius: 11,
+      width: 36,
+      height: 36,
+      padding: 4,
+      overflow: "hidden",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    logoImage: { width: 28, height: 28 },
     kicker: { color: "#FFFFFF", fontSize: 12, fontWeight: "700", flexShrink: 1 },
     pricePill: {
       marginLeft: "auto",
@@ -430,6 +443,36 @@ function MiniSparkline({ card }) {
   );
 }
 
+function logoAlt(card) {
+  const name = companyLabel(card);
+  return name ? `${name} logo` : "";
+}
+
+function CompanyMark({ card }) {
+  const { styles } = useTheme();
+  const [failed, setFailed] = useState(null);
+  const src = companyLogoSrc(card, failed);
+  if (!src) {
+    return (
+      <View style={styles.monogram}>
+        <Text style={styles.monogramText}>{monogramLetter(card)}</Text>
+      </View>
+    );
+  }
+  const ticker = card && typeof card.ticker === "string" ? card.ticker : "";
+  return (
+    <View style={styles.logoBadge}>
+      <Image
+        source={{ uri: src }}
+        accessibilityLabel={logoAlt(card) || undefined}
+        resizeMode="contain"
+        onError={() => setFailed({ ticker, url: src })}
+        style={styles.logoImage}
+      />
+    </View>
+  );
+}
+
 function SinceLiked({ card }) {
   const { appearance, styles } = useTheme();
   const model = sinceLikedModel(card);
@@ -454,9 +497,7 @@ function CompanyCard({ card, showNews, onLinkError, children }) {
     <View style={styles.cardShell}>
       <HeroBanner from={gradient.from} to={gradient.to}>
         <View style={styles.heroTop}>
-          <View style={styles.monogram}>
-            <Text style={styles.monogramText}>{monogramLetter(card)}</Text>
-          </View>
+          <CompanyMark card={card} />
           <Text style={styles.kicker} numberOfLines={2}>{categoryKicker(card, userInterests)}</Text>
           {price ? (
             <View style={styles.pricePill}>
@@ -675,7 +716,7 @@ export default function App() {
   userIdRef.current = userId;
   const [busy, setBusy] = useState(false);
   const [scrollEnabled, setScrollEnabled] = useState(true);
-  const scrollRef = useRef(null);
+  const swipeScrollRef = useRef(null);
   const [error, setError] = useState("");
   const [finnhub, setFinnhub] = useState("off");
   const [unliking, setUnliking] = useState("");
@@ -712,7 +753,7 @@ export default function App() {
   }
 
   function setSwipeScrollEnabled(enabled) {
-    const view = scrollRef.current;
+    const view = swipeScrollRef.current;
     if (view != null && typeof view.setNativeProps === "function") {
       view.setNativeProps({ scrollEnabled: enabled });
     } else {
@@ -1060,6 +1101,7 @@ export default function App() {
           setQueue(rest);
         }
       }
+      swipeScrollRef.current?.scrollTo({ y: 0, animated: true });
       return true;
     } catch (err) {
       setSwipeScrollEnabled(true);
@@ -1094,7 +1136,7 @@ export default function App() {
             <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
           </View>
           <ScrollView
-            ref={scrollRef}
+            ref={swipeScrollRef}
             style={styles.scroll}
             scrollEnabled={scrollEnabled}
             contentContainerStyle={styles.content}

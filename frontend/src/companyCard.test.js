@@ -147,7 +147,70 @@ test("the swipe card renders with news and without news", async () => {
   assert.equal(hiddenBadge.includes("Since you liked it"), false);
   assert.equal(hiddenBadge.includes("How they make money"), false);
   assert.equal(hiddenBadge.includes("NaN"), false);
+
+  const logoUrl = "https://cdn.example/nvda.png";
+  const withLogo = render({ card: baseCard({ logo_url: logoUrl }), showNews: true });
+  assert.match(withLogo, /<img\b/);
+  assert.match(withLogo, new RegExp(`src="${logoUrl}"`));
+  assert.match(withLogo, /alt="NVIDIA \(NVDA\) logo"/);
+  assert.match(withLogo, /object-fit:contain/);
+  assert.match(withLogo, /background-color:#FFFFFF/);
+  assert.match(withLogo, /border-radius:11px/);
+  assert.match(withLogo, /width:36px/);
+  assert.match(withLogo, /height:36px/);
+  assert.match(withLogo, /padding:4px/);
+  assert.match(withLogo, /overflow:hidden/);
+  assert.match(withLogo, /align-items:center/);
+  assert.match(withLogo, /justify-content:center/);
+  assert.equal(withLogo.includes('class="monogram"'), false);
+  assert.equal(withLogo.includes("javascript:"), false);
+
+  const httpLogo = render({
+    card: baseCard({ logo_url: " http://cdn.example/amd.png " }),
+    showNews: false,
+  });
+  assert.match(httpLogo, /src="http:\/\/cdn\.example\/amd\.png"/);
+  assert.equal(httpLogo.includes('class="monogram"'), false);
+
+  for (const logo_url of ["", null, undefined, "javascript:alert(1)", "data:image/png;base64,aaaa", "ftp://cdn.example/a.png"]) {
+    const fallback = render({ card: baseCard({ logo_url }), showNews: true });
+    assert.match(fallback, /class="monogram"[^>]*>N</, String(logo_url));
+    assert.equal(fallback.includes("<img"), false, String(logo_url));
+    assert.equal(fallback.includes("javascript:"), false, String(logo_url));
+    assert.equal(fallback.includes("data:image"), false, String(logo_url));
+  }
   } finally {
     fs.rmSync(outfile, { force: true });
   }
+});
+
+test("a successful like or dislike scrolls the next card to the top", () => {
+  const web = fs.readFileSync(path.join(repoRoot, "frontend/src/App.jsx"), "utf8");
+  const phone = fs.readFileSync(path.join(repoRoot, "mobile/App.js"), "utf8");
+  const webSwipe = web.slice(web.indexOf("async function swipe("), web.indexOf("const showBanner"));
+  const phoneSwipe = phone.slice(phone.indexOf("async function swipe("), phone.indexOf("function askReset("));
+  for (const body of [webSwipe, phoneSwipe]) {
+    assert.match(body, /return true/);
+    const success = body.slice(0, body.lastIndexOf("return true"));
+    const failure = body.slice(body.lastIndexOf("} catch"));
+    assert.equal(failure.includes("scrollTo"), false);
+    assert.match(success, /scrollTo/);
+  }
+  assert.match(webSwipe, /typeof window !== "undefined"/);
+  assert.match(webSwipe, /window\.scrollTo\?\.\(\{ top: 0, behavior: "smooth" \}\)/);
+  assert.match(phone, /const swipeScrollRef = useRef\(null\)/);
+  assert.match(phone, /ref=\{swipeScrollRef\}/);
+  assert.match(phoneSwipe, /swipeScrollRef\.current\?\.scrollTo\(\{ y: 0, animated: true \}\)/);
+  assert.match(phone, /resizeMode="contain"/);
+  assert.match(phone, /backgroundColor: "#FFFFFF"/);
+  assert.match(phone, /borderRadius: 11/);
+  assert.match(phone, /width: 36/);
+  assert.match(phone, /height: 36/);
+  assert.match(phone, /padding: 4/);
+  assert.match(phone, /overflow: "hidden"/);
+  assert.match(phone, /alignItems: "center"/);
+  assert.match(phone, /justifyContent: "center"/);
+  assert.match(web, /objectFit: "contain"/);
+  assert.match(web, /onError=\{\(\) => setFailed\(\{ ticker, url: src \}\)\}/);
+  assert.match(phone, /onError=\{\(\) => setFailed\(\{ ticker, url: src \}\)\}/);
 });
