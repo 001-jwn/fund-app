@@ -1,9 +1,10 @@
 """Load seed_companies.json into the database.
 
 Interests and why lines come only from each company's `interests` list.
-`interest_tags` is ignored. Live fields in the file stay null; this loader
-never writes prices, news, or logos, and it never writes the file back.
-Running it twice updates curated text and leaves cached live fields alone.
+`interest_tags` is ignored. `sub_theme` is stored on the company row.
+Live fields in the file stay null; this loader never writes prices, news,
+or logos, and it never writes the file back. Running it twice updates
+curated text, including `sub_theme`, and leaves cached live fields alone.
 """
 
 from __future__ import annotations
@@ -52,6 +53,7 @@ def _upsert_company(session, raw: dict) -> None:
             ticker=ticker,
             company_name=str(raw.get("company_name") or ticker),
             short_name=_text(raw.get("short_name")),
+            sub_theme=_text(raw.get("sub_theme")),
             short_description=_text(raw.get("short_description")),
             current_price=None,
             price_change_percent=None,
@@ -72,6 +74,7 @@ def _upsert_company(session, raw: dict) -> None:
         # just because the seed file keeps those fields null on purpose.
         company.company_name = str(raw.get("company_name") or company.company_name)
         company.short_name = _text(raw.get("short_name"))
+        company.sub_theme = _text(raw.get("sub_theme"))
         company.short_description = _text(raw.get("short_description"))
         company.quarterly_summary = _text(raw.get("quarterly_summary"))
         company.last_quarter_date = _text(raw.get("last_quarter_date"))

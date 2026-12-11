@@ -101,6 +101,14 @@ class LikedCompany(NamedTuple):
     company_name: str
     created_at: datetime | None
     tags: frozenset[str]
+    sub_theme: str | None = None
+
+
+class DislikedCompany(NamedTuple):
+    ticker: str
+    created_at: datetime | None
+    tags: frozenset[str]
+    sub_theme: str | None = None
 
 
 def index_company_interests(
@@ -113,14 +121,6 @@ def index_company_interests(
         links_by_ticker.setdefault(row.ticker, []).append(row)
         tags_by_ticker.setdefault(row.ticker, set()).add(row.interest)
     return links_by_ticker, tags_by_ticker
-
-
-def feed_score(tags: set[str], liked: list[LikedCompany]) -> int:
-    """Add up, for each liked company, how many interest tags the two companies share.
-
-    Every tag counts, including tags the user did not pick.
-    """
-    return sum(len(tags & like.tags) for like in liked)
 
 
 def because_liked_name(
@@ -182,23 +182,22 @@ def order_feed_cards(
     tags_by_ticker: dict[str, set[str]],
     user_interests: set[str],
     liked: list[LikedCompany],
+    disliked: list[DislikedCompany] | None = None,
+    earnings_by_ticker: dict | None = None,
 ) -> list[dict]:
-    """Cards that match a picked interest, highest score first, then ticker A to Z."""
-    single_interest = len(user_interests) == 1
-    scored: list[tuple[int, str, dict]] = []
-    for company in companies:
-        links = links_by_ticker.get(company.ticker, [])
-        link = choose_interest_link(links, user_interests)
-        if link is None:
-            continue
-        tags = tags_by_ticker.get(company.ticker, set())
-        card = public_card(company, link)
-        card["because_liked"] = because_liked_name(
-            tags,
-            link.interest,
-            liked,
-            single_interest=single_interest,
-        )
-        scored.append((feed_score(tags, liked), company.ticker, card))
-    scored.sort(key=lambda item: (-item[0], item[1]))
-    return [item[2] for item in scored]
+    """Cards that match a picked interest, highest rank_score first.
+
+    The diversity pass runs after the score sort. `limit` is applied by the
+    caller. Live points come from cached rows only.
+    """
+    from app.services.ranking import build_ranked_cards
+
+    return build_ranked_cards(
+        companies,
+        links_by_ticker,
+        tags_by_ticker,
+        user_interests,
+        liked,
+        disliked,
+        earnings_by_ticker,
+    )
