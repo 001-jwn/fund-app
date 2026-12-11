@@ -17,7 +17,7 @@ TRAVEL = {"BKNG", "ABNB", "MAR", "HLT", "DAL", "LUV", "EXPE", "UBER"}
 MUSIC = {"LYV", "SPOT", "WMG", "AAPL", "AMZN", "SIRI", "SPHR"}
 AUTO = {"TSLA", "TM", "F", "GM", "RIVN", "RACE", "APTV", "BWA"}
 
-# CardOut is unchanged. Collaborative points are not a response field.
+# Collaborative points are not a response field.
 CARD_KEYS = {
     "ticker",
     "company_name",
@@ -40,6 +40,10 @@ CARD_KEYS = {
     "interest",
     "logo_url",
     "because_liked",
+    "how_they_make_money",
+    "bull_case",
+    "bear_case",
+    "sparkline_points",
 }
 
 # R1 after a Tesla like, Rivian still on auto_ev: Rivian, then the rest A–Z.
@@ -692,7 +696,7 @@ def test_no_new_fields_on_cards_health_or_matches(client, monkeypatch, caplog):
     for card in cards.json()["cards"]:
         assert set(card) == CARD_KEYS
     for match in matches.json()["matches"]:
-        assert set(match) == CARD_KEYS | {"matched_at"}
+        assert set(match) == CARD_KEYS | {"matched_at", "liked_price", "pct_since_liked"}
         assert match["ticker"] == "TSLA"
     logged = "\n".join(record.getMessage() for record in caplog.records)
     blob = cards.text + health.text + matches.text + logged

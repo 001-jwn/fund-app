@@ -89,6 +89,11 @@ class CardOut(BaseModel):
     interest: str
     logo_url: str | None = None
     because_liked: str | None = None
+    # Empty until a later pass fills the locked card copy and sparkline.
+    how_they_make_money: str | None = None
+    bull_case: str | None = None
+    bear_case: str | None = None
+    sparkline_points: list[float] = Field(default_factory=list)
 
 
 class CardsOut(BaseModel):
@@ -97,6 +102,10 @@ class CardsOut(BaseModel):
 
 class MatchOut(CardOut):
     matched_at: str
+    # Snapshot from the like, and the percent move versus the price on the card.
+    # None when that price was not stored or cannot be shown.
+    liked_price: float | None = None
+    pct_since_liked: float | None = None
 
 
 class MatchesOut(BaseModel):

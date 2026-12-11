@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -49,6 +51,15 @@ def _known_user_and_company(db: Session, user_id: str, ticker: str) -> tuple[Use
     return user, company, ticker
 
 
+def _snapshot_liked_price(price: object) -> float | None:
+    """Cached price stored on a new like. None unless it is finite and above zero."""
+    if isinstance(price, bool) or not isinstance(price, (int, float)):
+        return None
+    if not math.isfinite(price) or price <= 0:
+        return None
+    return float(price)
+
+
 def _require_user_interest(db: Session, user_id: str, ticker: str) -> None:
     user_interests = {
         row.interest for row in db.query(UserInterest).filter(UserInterest.user_id == user_id).all()
@@ -62,13 +73,22 @@ def _require_user_interest(db: Session, user_id: str, ticker: str) -> None:
 
 @router.post("/like", response_model=SwipeOut, responses=API_SWIPE_RESPONSES)
 def like(body: SwipeIn, db: Session = Depends(get_db)) -> SwipeOut:
-    _user, _company, ticker = _user_and_company(db, body.user_id, body.ticker)
+    _user, company, ticker = _user_and_company(db, body.user_id, body.ticker)
 
     db.query(Dislike).filter(Dislike.user_id == body.user_id, Dislike.ticker == ticker).delete(
         synchronize_session=False
     )
+    # A repeat like keeps the original snapshot. Unlike or dislike deletes the
+    # row, so the next like stores whatever the cache says then.
     if db.get(Like, (body.user_id, ticker)) is None:
-        db.add(Like(user_id=body.user_id, ticker=ticker, created_at=utcnow()))
+        db.add(
+            Like(
+                user_id=body.user_id,
+                ticker=ticker,
+                created_at=utcnow(),
+                liked_price=_snapshot_liked_price(company.current_price),
+            )
+        )
     if db.get(Match, (body.user_id, ticker)) is None:
         db.add(Match(user_id=body.user_id, ticker=ticker, created_at=utcnow()))
     db.commit()

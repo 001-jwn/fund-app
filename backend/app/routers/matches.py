@@ -2,16 +2,58 @@
 
 from __future__ import annotations
 
+import math
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.errors import USER_NOT_FOUND
-from app.models import Company, CompanyInterest, Match, User, UserInterest
+from app.models import Company, CompanyInterest, Like, Match, User, UserInterest
 from app.schemas import API_ERROR_RESPONSES, MatchOut, MatchesOut
 from app.services.cards import choose_interest_link, public_card
 
 router = APIRouter()
+
+
+def _finite_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def stored_liked_price(value: object) -> float | None:
+    """The snapshot as stored, when it is a finite number.
+
+    Zero and negative stay visible so a bad row is not rewritten into a price.
+    Missing and non-finite values stay None.
+    """
+    if not _finite_number(value):
+        return None
+    return float(value)
+
+
+def pct_since_liked(
+    liked_price: float | None,
+    current_price: float | None,
+    price_available: bool,
+) -> float | None:
+    """Percent move from the like snapshot to the price shown on the card.
+
+    None unless the snapshot and the shown price are both finite and above
+    zero and the card says the price is available. A hidden price is not
+    turned into a percent, and a missing snapshot is not treated as zero.
+    """
+    if price_available is not True:
+        return None
+    if not _finite_number(liked_price) or not _finite_number(current_price):
+        return None
+    liked = float(liked_price)
+    current = float(current_price)
+    if liked <= 0 or current <= 0:
+        return None
+    moved = ((current - liked) / liked) * 100
+    if not math.isfinite(moved):
+        return None
+    return round(moved, 2)
 
 
 @router.get("/matches", response_model=MatchesOut, responses=API_ERROR_RESPONSES)
@@ -29,6 +71,10 @@ def get_matches(user_id: str = Query(...), db: Session = Depends(get_db)) -> Mat
         .order_by(Match.created_at.desc(), Match.ticker)
         .all()
     )
+    liked_prices = {
+        row.ticker: row.liked_price
+        for row in db.query(Like).filter(Like.user_id == user_id).all()
+    }
 
     matches: list[MatchOut] = []
     for match in rows:
@@ -43,6 +89,14 @@ def get_matches(user_id: str = Query(...), db: Session = Depends(get_db)) -> Mat
             continue
         payload = public_card(company, link)
         payload["matched_at"] = match.created_at.isoformat() if match.created_at else ""
+        # The card price is already hidden when it cannot be shown. Do not
+        # read company.current_price again, or a stale cache would become a percent.
+        payload["liked_price"] = stored_liked_price(liked_prices.get(match.ticker))
+        payload["pct_since_liked"] = pct_since_liked(
+            payload["liked_price"],
+            payload["current_price"],
+            payload["price_available"],
+        )
         matches.append(MatchOut(**payload))
 
     return MatchesOut(matches=matches)

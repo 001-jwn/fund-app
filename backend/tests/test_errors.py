@@ -311,7 +311,7 @@ def test_reserved_rate_limited_and_data_unavailable_codes(client):
 
 
 def test_omitted_limit_matches_main_bytes(client):
-    """GET /cards with no limit is the same body main returned at 40891e1."""
+    """GET /cards with no limit matches the locked gaming body, including empty insight fields."""
     user_id = _onboard(client, ["gaming"])
     omitted = client.get("/cards", params={"user_id": user_id})
     explicit = client.get("/cards", params={"user_id": user_id, "limit": 10})
