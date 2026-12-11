@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, createContext, useContext } from "react";
 import { StatusBar } from "expo-status-bar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -6,12 +6,13 @@ import {
   Alert,
   Animated,
   Dimensions,
-  Image,
+  Linking,
   PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  useColorScheme,
   View,
 } from "react-native";
 import {
@@ -24,7 +25,7 @@ import {
   updatesNavLabel,
 } from "./alertView";
 import CollectionsSection from "./Collections";
-import { collectionsAfterFailure } from "./collectionsView";
+import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
   dislikeCompany,
@@ -46,6 +47,26 @@ import {
   showLiveDataBanner,
 } from "./cardText";
 import { SWIPE_DISTANCE_FRACTION, swipeDecision } from "./swipeDecision";
+import {
+  APPEARANCE,
+  INTERESTS_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  categoryGradient,
+  categoryKicker,
+  filledText,
+  mixHex,
+  monogramLetter,
+  parseStoredInterests,
+  priceChangeColor,
+  primaryCategory,
+  resolveAppearance,
+  sinceLikedColors,
+  sinceLikedModel,
+  sparklineSegments,
+  sparklineSeries,
+  sparklineStroke,
+  storedThemeMode,
+} from "./theme";
 
 const USER_KEY = "fund_user_id";
 const SESSION_MISSING = "We couldn't find your saved picks. Please choose your interests again.";
@@ -55,18 +76,6 @@ const LOAD_ERROR = {
   updates: "Couldn't load your updates. Try again.",
 };
 
-const ACCENT = "#0b6e56";
-const INK = "#1c1c1c";
-const PAPER = "#f6f5f2";
-const LINE = "#e3e0d8";
-const TYPE = { title: 22, body: 16, caption: 13 };
-const SPACE = { sm: 8, md: 16 };
-
-function loadErrorMessage(screenName, err) {
-  if (err && (err.network || err.specific) && err.message) return err.message;
-  return LOAD_ERROR[screenName] || LOAD_ERROR.updates;
-}
-
 const INTERESTS = [
   { id: "gaming", label: "Gaming" },
   { id: "travel", label: "Travel" },
@@ -74,88 +83,406 @@ const INTERESTS = [
   { id: "automobile", label: "Automobile" },
 ];
 
-function NewsBlock({ card }) {
+const THEME_OPTIONS = [
+  { id: "auto", label: "Auto" },
+  { id: "day", label: "Day" },
+  { id: "night", label: "Night" },
+];
+
+const HERO_BANDS = 8;
+
+function loadErrorMessage(screenName, err) {
+  if (err && (err.network || err.specific) && err.message) return err.message;
+  return LOAD_ERROR[screenName] || LOAD_ERROR.updates;
+}
+
+function createStyles(colors, appearance) {
+  const night = appearance === "night";
+  return StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.canvas },
+    topBar: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingHorizontal: 16,
+      paddingTop: 4,
+      paddingBottom: 8,
+      gap: 12,
+    },
+    brand: { fontSize: 22, fontWeight: "700", color: colors.text },
+    tagline: { fontSize: 12, color: colors.secondary, marginTop: 2 },
+    switcher: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: colors.switchBg,
+      borderColor: colors.switchBorder,
+      borderWidth: 1,
+      borderRadius: 999,
+      padding: 2,
+    },
+    switchBtn: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 4 },
+    switchBtnOn: { backgroundColor: colors.switchActiveBg },
+    switchText: { fontSize: 12, color: colors.switchInactive, fontWeight: "600" },
+    switchTextOn: { color: colors.switchActiveText, fontWeight: "700" },
+    scroll: { flex: 1 },
+    content: { paddingHorizontal: 16, paddingBottom: 28 },
+    tabBar: {
+      flexDirection: "row",
+      borderTopWidth: 1,
+      borderTopColor: colors.tabbarBorder,
+      backgroundColor: colors.card,
+    },
+    tabBtn: { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 12, paddingHorizontal: 4 },
+    tabText: { fontSize: 13, fontWeight: "600", color: colors.secondary, textAlign: "center" },
+    tabTextOn: { color: colors.activeTab, fontWeight: "700" },
+    heading: { fontSize: 22, fontWeight: "700", color: colors.text, marginTop: 12, marginBottom: 8 },
+    sectionLabel: { fontSize: 22, fontWeight: "700", color: colors.text, marginTop: 16 },
+    body: { fontSize: 16, color: colors.text, lineHeight: 22 },
+    subtitle: { fontSize: 16, color: colors.secondary, marginBottom: 8 },
+    banner: { marginVertical: 8, fontSize: 16, color: colors.text },
+    error: { color: colors.error, fontWeight: "700", fontSize: 16, marginVertical: 8 },
+    state: { marginTop: 8 },
+    choice: { borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 12, marginVertical: 6 },
+    choiceText: { fontSize: 16, color: colors.text },
+    deck: { marginTop: 4 },
+    peek: {
+      height: 15,
+      marginHorizontal: 18,
+      borderTopLeftRadius: 14,
+      borderTopRightRadius: 14,
+      backgroundColor: colors.deckPeek,
+    },
+    cardShell: {
+      borderRadius: 26,
+      overflow: "hidden",
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      backgroundColor: colors.card,
+      shadowColor: "#1A1714",
+      shadowOpacity: night ? 0 : 0.08,
+      shadowRadius: 14,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: night ? 0 : 2,
+    },
+    hero: { position: "relative", overflow: "hidden" },
+    heroContent: { padding: 18 },
+    heroTop: { flexDirection: "row", alignItems: "center", gap: 8 },
+    monogram: {
+      width: 34,
+      height: 34,
+      borderRadius: 11,
+      backgroundColor: "rgba(255,255,255,0.22)",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    monogramText: { color: "#FFFFFF", fontSize: 16, fontWeight: "700" },
+    kicker: { color: "#FFFFFF", fontSize: 12, fontWeight: "700", flexShrink: 1 },
+    pricePill: {
+      marginLeft: "auto",
+      maxWidth: "48%",
+      backgroundColor: "rgba(0,0,0,0.24)",
+      borderRadius: 999,
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+    },
+    pricePillText: { fontSize: 11, fontWeight: "700" },
+    heroMain: { flexDirection: "row", alignItems: "flex-start", marginTop: 14 },
+    heroCopy: { flex: 1, minWidth: 0 },
+    heroName: { color: "#FFFFFF", fontSize: 26, fontWeight: "700", lineHeight: 30 },
+    heroDesc: { color: "rgba(255,255,255,0.92)", fontSize: 12.5, lineHeight: 17, marginTop: 4 },
+    spark: {
+      marginLeft: 10,
+      backgroundColor: "rgba(0,0,0,0.22)",
+      borderRadius: 14,
+      paddingHorizontal: 8,
+      paddingTop: 6,
+      paddingBottom: 8,
+    },
+    sparkLabel: { color: "rgba(255,255,255,0.8)", fontSize: 9, fontWeight: "700", letterSpacing: 0.6, marginBottom: 4 },
+    sparkPlot: { width: 88, height: 36 },
+    bodyPad: { padding: 14, gap: 10 },
+    info: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
+    infoFill: { flex: 1, minWidth: 0 },
+    infoKicker: { fontSize: 11, fontWeight: "700", marginBottom: 4 },
+    infoText: { fontSize: 14, lineHeight: 19 },
+    split: { flexDirection: "row", gap: 10 },
+    since: { alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+    sinceText: { fontSize: 12, fontWeight: "700" },
+    whyFooter: { alignItems: "center", paddingTop: 2 },
+    whyLabel: { color: colors.secondary, fontSize: 12, fontWeight: "700", textAlign: "center" },
+    whyLine: { color: colors.text, fontSize: 14, lineHeight: 19, textAlign: "center", marginTop: 4 },
+    because: { color: colors.secondary, fontSize: 13, lineHeight: 18, textAlign: "center", marginTop: 4 },
+    detail: { fontSize: 15, lineHeight: 21, color: colors.text },
+    circles: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 28, marginTop: 16 },
+    passBtn: {
+      width: 54,
+      height: 54,
+      borderRadius: 27,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.passBg,
+      borderWidth: 1,
+      borderColor: colors.passBorder,
+    },
+    likeBtn: {
+      width: 54,
+      height: 54,
+      borderRadius: 27,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.likeBg,
+      shadowColor: "#EA580C",
+      shadowOpacity: 0.35,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 4,
+    },
+    passGlyph: { color: colors.passText, fontSize: 22, fontWeight: "700" },
+    likeGlyph: { color: colors.likeText, fontSize: 22 },
+    card: {
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      borderRadius: 16,
+      backgroundColor: colors.card,
+      padding: 16,
+      marginTop: 16,
+    },
+    company: { fontSize: 18, fontWeight: "700", color: colors.text },
+    row: { marginVertical: 8, fontSize: 16, color: colors.text },
+    bold: { fontWeight: "700" },
+    link: { color: colors.link, textDecorationLine: "underline" },
+    helper: { marginVertical: 8, fontSize: 13, fontStyle: "italic", color: colors.secondary },
+    alertCard: {
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      borderLeftWidth: 4,
+      borderLeftColor: colors.likeBg,
+      borderRadius: 16,
+      backgroundColor: colors.card,
+      padding: 16,
+      marginTop: 16,
+    },
+    alertLabel: { fontSize: 13, fontWeight: "700", color: colors.likeBg, marginBottom: 8 },
+    unseen: { fontWeight: "700" },
+    actions: { flexDirection: "row", gap: 8, marginTop: 8 },
+    actionBtn: {
+      minWidth: 0,
+      borderRadius: 10,
+      paddingVertical: 10,
+      paddingHorizontal: 8,
+      alignItems: "center",
+      marginTop: 8,
+    },
+    actionFill: { flex: 1 },
+    primaryBtn: { backgroundColor: colors.likeBg },
+    secondaryBtn: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder },
+    primaryBtnText: { color: "#FFFFFF", fontSize: 16, fontWeight: "700" },
+    secondaryBtnText: { color: colors.text, fontSize: 16 },
+    disabled: { opacity: 0.55 },
+    reset: { alignSelf: "center", marginTop: 20, paddingVertical: 8 },
+    resetText: { color: colors.secondary, fontSize: 13, fontWeight: "600" },
+  });
+}
+
+const ThemeContext = createContext({
+  appearance: "day",
+  colors: APPEARANCE.day,
+  styles: createStyles(APPEARANCE.day, "day"),
+  userInterests: [],
+});
+
+function useTheme() {
+  return useContext(ThemeContext);
+}
+
+function openNews(url, onLinkError) {
+  Linking.openURL(url).catch(() => {
+    if (onLinkError) onLinkError("Couldn't open that link. Try again.");
+  });
+}
+
+function NewsBlock({ card, onLinkError }) {
+  const { styles } = useTheme();
   if (card.news_status === "none") {
     return (
-      <Text style={styles.row}>
+      <Text style={styles.detail}>
         {card.news_message || "No recent news about this company yet."}
       </Text>
     );
   }
   if (!card.news_available || !card.latest_news_headline) {
     return (
-      <Text style={styles.row}>
+      <Text style={styles.detail}>
         <Text style={styles.bold}>Latest news:</Text> not available
       </Text>
     );
   }
+  const url = safeNewsUrl(card.latest_news_url || card.news_url);
   return (
-    <View style={styles.row}>
-      <Text>
-        <Text style={styles.bold}>Latest news:</Text> {card.latest_news_headline}
+    <View>
+      <Text style={styles.detail}>
+        <Text style={styles.bold}>Latest news:</Text>{" "}
+        {url ? (
+          <Text style={styles.link} accessibilityRole="link" onPress={() => openNews(url, onLinkError)}>
+            {card.latest_news_headline}
+          </Text>
+        ) : (
+          card.latest_news_headline
+        )}
       </Text>
-      {card.latest_news_summary ? <Text>{card.latest_news_summary}</Text> : null}
-      {card.news_date_label ? <Text>{card.news_date_label}</Text> : null}
+      {card.latest_news_summary ? <Text style={styles.detail}>{card.latest_news_summary}</Text> : null}
+      {card.news_date_label ? <Text style={styles.detail}>{card.news_date_label}</Text> : null}
     </View>
   );
 }
 
-function Why({ line }) {
+function WhyFooter({ card }) {
+  const { styles } = useTheme();
+  const because = becauseLikedText(card);
   return (
-    <View style={styles.why}>
+    <View style={styles.whyFooter}>
       <Text style={styles.whyLabel}>Why you're seeing this</Text>
-      <Text>{line}</Text>
+      {card.why_line ? <Text style={styles.whyLine}>{card.why_line}</Text> : null}
+      {because ? <Text style={styles.because}>{because}</Text> : null}
     </View>
   );
 }
 
-function BecauseLiked({ card }) {
-  const text = becauseLikedText(card);
-  if (!text) return null;
-  return <Text style={styles.row}>{text}</Text>;
+function InfoBox({ kind, kicker, body, fill }) {
+  const { colors, styles } = useTheme();
+  const palette = kind === "good"
+    ? { bg: colors.goodBg, border: colors.goodBorder, kicker: colors.goodKicker, text: colors.goodText }
+    : kind === "watch"
+      ? { bg: colors.watchBg, border: colors.watchBorder, kicker: colors.watchKicker, text: colors.watchText }
+      : { bg: colors.moneyBg, border: colors.moneyBorder, kicker: colors.moneyKicker, text: colors.moneyText };
+  return (
+    <View style={[styles.info, fill ? styles.infoFill : null, { backgroundColor: palette.bg, borderColor: palette.border }]}>
+      <Text style={[styles.infoKicker, { color: palette.kicker }]}>{kicker}</Text>
+      <Text style={[styles.infoText, { color: palette.text }]}>{body}</Text>
+    </View>
+  );
 }
 
-function Logo({ ticker, url }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    setFailed(false);
-  }, [url]);
-  const letter = (typeof ticker === "string" && ticker.trim().charAt(0).toUpperCase()) || "?";
-  if (!url || failed) {
-    return (
-      <View style={styles.logoFallback}>
-        <Text style={styles.logoLetter}>{letter}</Text>
-      </View>
+function HeroBanner({ from, to, children }) {
+  const { styles } = useTheme();
+  const bands = [];
+  for (let index = 0; index < HERO_BANDS; index += 1) {
+    bands.push(
+      <View
+        key={index}
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: `${(index / HERO_BANDS) * 100}%`,
+          width: `${100 / HERO_BANDS + 1.5}%`,
+          backgroundColor: mixHex(from, to, index / (HERO_BANDS - 1)),
+        }}
+      />
     );
   }
   return (
-    <Image
-      source={{ uri: url }}
-      style={styles.logo}
-      resizeMode="contain"
-      onError={() => setFailed(true)}
-    />
+    <View style={styles.hero}>
+      {bands}
+      <View style={styles.heroContent}>{children}</View>
+    </View>
   );
 }
 
-function CompanyFacts({ card, showNews }) {
-  // holder_count is omitted by the API and stays off the card, same as the website.
-  const price = priceLine(card);
+function MiniSparkline({ card }) {
+  const { appearance, styles } = useTheme();
+  const series = sparklineSeries(card && card.sparkline_points);
+  if (!series) return null;
+  const stroke = sparklineStroke(appearance, series.direction);
+  const { segments } = sparklineSegments(series, 88, 36);
   return (
-    <View>
-      <Logo ticker={card.ticker} url={card.logo_url} />
-      <Text style={styles.company}>{companyLabel(card)}</Text>
-      <Why line={card.why_line} />
-      <BecauseLiked card={card} />
-      {price ? <Text style={styles.row}>{price}</Text> : null}
-      <Text style={styles.row}>{card.short_description}</Text>
-      {showNews ? <NewsBlock card={card} /> : null}
-      {showNews ? (
-        <Text style={styles.row}>{card.quarterly_summary || "Latest quarter: not available"}</Text>
-      ) : null}
-      {showNews ? (
-        <Text style={styles.row}>{card.quarter_label || "Last quarter: not available"}</Text>
-      ) : null}
+    <View style={styles.spark}>
+      <Text style={styles.sparkLabel}>1M TREND</Text>
+      <View style={styles.sparkPlot}>
+        {segments.map((segment, index) => (
+          <View
+            key={index}
+            style={{
+              position: "absolute",
+              width: segment.length,
+              height: 2,
+              borderRadius: 1,
+              backgroundColor: stroke,
+              left: segment.x - segment.length / 2,
+              top: segment.y - 1,
+              transform: [{ rotate: `${segment.angle}rad` }],
+            }}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function SinceLiked({ card }) {
+  const { appearance, styles } = useTheme();
+  const model = sinceLikedModel(card);
+  if (!model) return null;
+  const colors = sinceLikedColors(appearance, model.tone);
+  return (
+    <View style={[styles.since, { backgroundColor: colors.bg }]}>
+      <Text style={[styles.sinceText, { color: colors.text }]}>{model.text}</Text>
+    </View>
+  );
+}
+
+function CompanyCard({ card, showNews, onLinkError, children }) {
+  const { appearance, colors, styles, userInterests } = useTheme();
+  const price = priceLine(card);
+  const gradient = categoryGradient(primaryCategory(card, userInterests), appearance);
+  const money = filledText(card.how_they_make_money);
+  const bull = filledText(card.bull_case);
+  const bear = filledText(card.bear_case);
+  const description = filledText(card.short_description);
+  return (
+    <View style={styles.cardShell}>
+      <HeroBanner from={gradient.from} to={gradient.to}>
+        <View style={styles.heroTop}>
+          <View style={styles.monogram}>
+            <Text style={styles.monogramText}>{monogramLetter(card)}</Text>
+          </View>
+          <Text style={styles.kicker} numberOfLines={2}>{categoryKicker(card, userInterests)}</Text>
+          {price ? (
+            <View style={styles.pricePill}>
+              <Text style={[styles.pricePillText, { color: priceChangeColor(appearance, card.price_change_percent) }]}>
+                {price}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        <View style={styles.heroMain}>
+          <View style={styles.heroCopy}>
+            <Text style={styles.heroName}>{companyLabel(card)}</Text>
+            {description ? <Text style={styles.heroDesc}>{description}</Text> : null}
+          </View>
+          <MiniSparkline card={card} />
+        </View>
+      </HeroBanner>
+      <View style={[styles.bodyPad, { backgroundColor: colors.card }]}>
+        <SinceLiked card={card} />
+        {money ? <InfoBox kind="money" kicker="How they make money" body={money} /> : null}
+        {bull || bear ? (
+          <View style={bull && bear ? styles.split : null}>
+            {bull ? <InfoBox kind="good" kicker="Good sign" body={bull} fill={Boolean(bear)} /> : null}
+            {bear ? <InfoBox kind="watch" kicker="Watch out" body={bear} fill={Boolean(bull)} /> : null}
+          </View>
+        ) : null}
+        {showNews ? <NewsBlock card={card} onLinkError={onLinkError} /> : null}
+        {showNews ? (
+          <Text style={styles.detail}>{card.quarterly_summary || "Latest quarter: not available"}</Text>
+        ) : null}
+        {showNews ? (
+          <Text style={styles.detail}>{card.quarter_label || "Last quarter: not available"}</Text>
+        ) : null}
+        <WhyFooter card={card} />
+        {children}
+      </View>
     </View>
   );
 }
@@ -224,10 +551,18 @@ function SwipeableCard({ busy, onSwipe, onSwipeStart, onSwipeEnd, children }) {
       duration: 160,
       useNativeDriver: false,
     }).start(() => {
-      Promise.resolve(onSwipeRef.current(action)).finally(() => {
-        locked.current = false;
-        pan.setValue({ x: 0, y: 0 });
-      });
+      // Leave a successful swipe off-screen. Putting the card back at center
+      // here paints the old company for a frame before the next card mounts.
+      Promise.resolve()
+        .then(() => onSwipeRef.current(action))
+        .then((ok) => {
+          locked.current = false;
+          if (ok === false) springBack();
+        })
+        .catch(() => {
+          locked.current = false;
+          springBack();
+        });
     });
   }
 
@@ -301,9 +636,12 @@ function SwipeableCard({ busy, onSwipe, onSwipeStart, onSwipeEnd, children }) {
 }
 
 export default function App() {
+  const systemScheme = useColorScheme();
   const [ready, setReady] = useState(false);
   const [screen, setScreen] = useState("onboarding");
   const [userId, setUserId] = useState("");
+  const [themeMode, setThemeMode] = useState("auto");
+  const [userInterests, setUserInterests] = useState([]);
   const [picked, setPicked] = useState([]);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -332,6 +670,19 @@ export default function App() {
   const [finnhub, setFinnhub] = useState("off");
   const [unliking, setUnliking] = useState("");
   const swipeLock = useRef(false);
+  const appearance = resolveAppearance(themeMode, systemScheme);
+  const colors = APPEARANCE[appearance];
+  const styles = useMemo(() => createStyles(colors, appearance), [colors, appearance]);
+  const themeValue = useMemo(
+    () => ({ appearance, colors, styles, userInterests }),
+    [appearance, colors, styles, userInterests]
+  );
+
+  function chooseTheme(mode) {
+    const next = storedThemeMode(mode);
+    setThemeMode(next);
+    AsyncStorage.setItem(THEME_STORAGE_KEY, next).catch(() => {});
+  }
 
   function retryLoad() {
     setLoadError("");
@@ -364,9 +715,16 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    AsyncStorage.getItem(USER_KEY)
-      .then((stored) => {
-        if (cancelled || !stored) return;
+    Promise.all([
+      AsyncStorage.getItem(USER_KEY),
+      AsyncStorage.getItem(THEME_STORAGE_KEY),
+      AsyncStorage.getItem(INTERESTS_STORAGE_KEY),
+    ])
+      .then(([stored, theme, interests]) => {
+        if (cancelled) return;
+        setThemeMode(storedThemeMode(theme));
+        setUserInterests(parseStoredInterests(interests));
+        if (!stored) return;
         setUserId(stored);
         setScreen("swipe");
       })
@@ -593,7 +951,9 @@ export default function App() {
 
   async function forgetUser(message) {
     await AsyncStorage.removeItem(USER_KEY);
+    await AsyncStorage.removeItem(INTERESTS_STORAGE_KEY);
     setUserId("");
+    setUserInterests([]);
     setQueue([]);
     setMatches([]);
     setUpdates([]);
@@ -642,6 +1002,7 @@ export default function App() {
     try {
       const result = await onboard(picked);
       await AsyncStorage.setItem(USER_KEY, result.user_id);
+      await AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(picked));
       setAlerts([]);
       setDigest(null);
       setFilings(null);
@@ -649,6 +1010,7 @@ export default function App() {
       setHasLikes(null);
       setHelpers({ price: false, earnings: false });
       setUserId(result.user_id);
+      setUserInterests(picked);
       setQueue([]);
       setScreen("swipe");
     } catch (err) {
@@ -659,7 +1021,7 @@ export default function App() {
   }
 
   async function swipe(action) {
-    if (!current || busy || swipeLock.current) return;
+    if (!current || busy || swipeLock.current) return false;
     swipeLock.current = true;
     const queueNow = queue;
     const ticker = current.ticker;
@@ -688,9 +1050,11 @@ export default function App() {
           setQueue(rest);
         }
       }
+      return true;
     } catch (err) {
       setSwipeScrollEnabled(true);
       setError(err.message);
+      return false;
     } finally {
       swipeLock.current = false;
       setBusy(false);
@@ -708,174 +1072,222 @@ export default function App() {
   const screenLoadError = loadErrorScreen === screen ? loadError : "";
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.screen} edges={["top", "bottom", "left", "right"]}>
-        <StatusBar style="dark" />
-        <ScrollView
-          ref={scrollRef}
-          scrollEnabled={scrollEnabled}
-          contentContainerStyle={styles.content}
-        >
-          <Text style={styles.title}>fun(d)</Text>
-          <Text style={styles.tagline}>better information, simply</Text>
-          <Text style={styles.body}>Swipe stocks that match what you already care about.</Text>
+    <ThemeContext.Provider value={themeValue}>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.screen} edges={["top", "bottom", "left", "right"]}>
+          <StatusBar style={appearance === "night" ? "light" : "dark"} />
+          <View style={styles.topBar}>
+            <View>
+              <Text style={styles.brand}>fun(d)</Text>
+              <Text style={styles.tagline}>better information, simply</Text>
+            </View>
+            <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+          </View>
+          <ScrollView
+            ref={scrollRef}
+            style={styles.scroll}
+            scrollEnabled={scrollEnabled}
+            contentContainerStyle={styles.content}
+          >
+            {showBanner ? <Text style={styles.banner}>{LIVE_DATA_BANNER}</Text> : null}
+            {error ? <Text style={styles.error}>{error}</Text> : null}
 
+            {ready && screen === "onboarding" ? (
+              <View>
+                <Text style={styles.heading}>What are you into?</Text>
+                <Text style={styles.subtitle}>Pick one or more. You can change this later by starting over.</Text>
+                {INTERESTS.map((interest) => {
+                  const selected = picked.includes(interest.id);
+                  const accent = categoryGradient(interest.label, appearance).accent;
+                  return (
+                    <Pressable
+                      key={interest.id}
+                      onPress={() => toggleInterest(interest.id)}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: selected }}
+                      style={[styles.choice, { borderColor: selected ? accent : colors.cardBorder, backgroundColor: colors.card }]}
+                    >
+                      <Text style={styles.choiceText}>
+                        {selected ? "[x]" : "[ ]"} {interest.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+                <Action label="Start" primary onPress={start} disabled={busy} />
+              </View>
+            ) : null}
+
+            {ready && screen === "swipe" ? (
+              <View>
+                <Text style={styles.heading}>Swipe</Text>
+                {loading && !current ? <Text style={styles.body}>Loading companies...</Text> : null}
+                {!loading && screenLoadError ? (
+                  <View style={styles.state}>
+                    <Text style={styles.body}>{screenLoadError}</Text>
+                    <Action label="Try again" primary onPress={retryLoad} />
+                  </View>
+                ) : null}
+                {!loading && !screenLoadError && !current ? (
+                  <View style={styles.state}>
+                    <Text style={styles.body}>No more companies right now for the interests you picked. Open Matches, or start over to pick different ones.</Text>
+                    <View style={styles.actions}>
+                      <Action label="Open Matches" primary fill onPress={() => setScreen("matches")} />
+                      <Action label="Start over" fill onPress={askReset} />
+                    </View>
+                  </View>
+                ) : null}
+                {current && !screenLoadError ? (
+                  <View style={styles.deck}>
+                    {queue.length > 1 ? <View style={styles.peek} /> : null}
+                    <SwipeableCard
+                      key={current.ticker}
+                      busy={busy}
+                      onSwipe={swipe}
+                      onSwipeStart={() => setSwipeScrollEnabled(false)}
+                      onSwipeEnd={() => setSwipeScrollEnabled(true)}
+                    >
+                      <CompanyCard card={current} showNews onLinkError={setError} />
+                    </SwipeableCard>
+                    <View style={styles.circles}>
+                      <Pressable
+                        style={[styles.passBtn, busy ? styles.disabled : null]}
+                        onPress={() => swipe("dislike")}
+                        disabled={busy}
+                        accessibilityRole="button"
+                        accessibilityLabel="Pass"
+                      >
+                        <Text style={styles.passGlyph}>✕</Text>
+                      </Pressable>
+                      <Pressable
+                        style={[styles.likeBtn, busy ? styles.disabled : null]}
+                        onPress={() => swipe("like")}
+                        disabled={busy}
+                        accessibilityRole="button"
+                        accessibilityLabel="Like"
+                      >
+                        <Text style={styles.likeGlyph}>♥</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                ) : null}
+                <CollectionsSection
+                  data={collections}
+                  loading={collectionsLoading}
+                  error={collectionsError}
+                  cardsError={Boolean(screenLoadError)}
+                  onRetry={retryCollections}
+                  styles={styles}
+                  onLinkError={setError}
+                />
+              </View>
+            ) : null}
+
+            {ready && screen === "matches" ? (
+              <View>
+                <Text style={styles.heading}>Matches</Text>
+                {loading ? <Text style={styles.body}>Loading matches...</Text> : null}
+                {!loading && screenLoadError ? (
+                  <View style={styles.state}>
+                    <Text style={styles.body}>{screenLoadError}</Text>
+                    <Action label="Try again" primary onPress={retryLoad} />
+                  </View>
+                ) : null}
+                {!loading && !screenLoadError && matches.length === 0 ? (
+                  <View style={styles.state}>
+                    <Text style={styles.body}>No matches yet. Swipe right or press Like to save a company here.</Text>
+                    <Action label="Start swiping" primary onPress={() => setScreen("swipe")} />
+                  </View>
+                ) : null}
+                {!screenLoadError ? matches.map((match) => (
+                  <View key={match.ticker} style={{ marginTop: 16 }}>
+                    <CompanyCard card={match} showNews={false} onLinkError={setError}>
+                      <Action
+                        label="Remove"
+                        onPress={() => unlikeMatch(match.ticker)}
+                        disabled={unliking === match.ticker}
+                      />
+                    </CompanyCard>
+                  </View>
+                )) : null}
+              </View>
+            ) : null}
+
+            {ready && screen === "updates" ? (
+              <View>
+                <Text style={styles.heading}>Updates</Text>
+                {loading ? <Text style={styles.body}>Loading updates...</Text> : null}
+                {!loading && screenLoadError ? (
+                  <View style={styles.state}>
+                    <Text style={styles.body}>{screenLoadError}</Text>
+                    <Action label="Try again" primary onPress={retryLoad} />
+                  </View>
+                ) : null}
+                {!loading && !screenLoadError ? (
+                  <UpdatesFeed
+                    updates={updates}
+                    alerts={alerts}
+                    hasLikes={hasLikes}
+                    digest={digest}
+                    filings={filings}
+                    helpers={helpers}
+                    styles={styles}
+                    onLinkError={setError}
+                    emptyAction={{ label: "Start swiping", onPress: () => setScreen("swipe") }}
+                  />
+                ) : null}
+              </View>
+            ) : null}
+
+            {ready && userId ? (
+              <Pressable style={styles.reset} onPress={askReset} accessibilityRole="button">
+                <Text style={styles.resetText}>Start over</Text>
+              </Pressable>
+            ) : null}
+          </ScrollView>
           {ready && userId ? (
-            <View style={styles.nav}>
-              <NavButton label="Swipe" selected={screen === "swipe"} onPress={() => setScreen("swipe")} />
-              <NavButton label="Matches" selected={screen === "matches"} onPress={() => setScreen("matches")} />
-              <NavButton
+            <View style={styles.tabBar}>
+              <TabButton label="Swipe" selected={screen === "swipe"} onPress={() => setScreen("swipe")} />
+              <TabButton label="Matches" selected={screen === "matches"} onPress={() => setScreen("matches")} />
+              <TabButton
                 label={updatesNavLabel(unseenCount)}
                 selected={screen === "updates"}
                 onPress={() => setScreen("updates")}
               />
-              <NavButton label="Start over" onPress={askReset} />
             </View>
           ) : null}
-
-          {showBanner ? <Text style={styles.banner}>{LIVE_DATA_BANNER}</Text> : null}
-
-          {error ? <Text style={styles.error}>{error}</Text> : null}
-
-          {ready && screen === "onboarding" ? (
-            <View>
-              <Text style={styles.heading}>What are you into?</Text>
-              <Text style={styles.body}>Pick one or more. You can change this later by starting over.</Text>
-              {INTERESTS.map((interest) => {
-                const selected = picked.includes(interest.id);
-                return (
-                  <Pressable
-                    key={interest.id}
-                    onPress={() => toggleInterest(interest.id)}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: selected }}
-                  >
-                    <Text style={styles.choice}>
-                      {selected ? "[x]" : "[ ]"} {interest.label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-              <Action label="Start" primary onPress={start} disabled={busy} />
-            </View>
-          ) : null}
-
-          {ready && screen === "swipe" ? (
-            <View>
-              <Text style={styles.heading}>Swipe</Text>
-              {loading && !current ? <Text style={styles.body}>Loading companies...</Text> : null}
-              {!loading && screenLoadError ? (
-                <View style={styles.state}>
-                  <Text style={styles.body}>{screenLoadError}</Text>
-                  <Action label="Try again" primary onPress={retryLoad} />
-                </View>
-              ) : null}
-              {!loading && !screenLoadError && !current ? (
-                <View style={styles.state}>
-                  <Text style={styles.body}>No more companies right now for the interests you picked. Open Matches, or start over to pick different ones.</Text>
-                    <View style={styles.actions}>
-                    <Action label="Open Matches" primary fill onPress={() => setScreen("matches")} />
-                    <Action label="Start over" fill onPress={askReset} />
-                  </View>
-                </View>
-              ) : null}
-              {current && !screenLoadError ? (
-                <SwipeableCard
-                  key={current.ticker}
-                  busy={busy}
-                  onSwipe={swipe}
-                  onSwipeStart={() => setSwipeScrollEnabled(false)}
-                  onSwipeEnd={() => setSwipeScrollEnabled(true)}
-                >
-                  <View style={styles.card}>
-                    <CompanyFacts card={current} showNews />
-                    <View style={styles.actions}>
-                      <Action label="Like" primary fill onPress={() => swipe("like")} disabled={busy} />
-                      <Action label="Pass" fill onPress={() => swipe("dislike")} disabled={busy} />
-                    </View>
-                  </View>
-                </SwipeableCard>
-              ) : null}
-              <CollectionsSection
-                data={collections}
-                loading={collectionsLoading}
-                error={collectionsError}
-                cardsError={Boolean(screenLoadError)}
-                onRetry={retryCollections}
-                styles={styles}
-                onLinkError={setError}
-              />
-            </View>
-          ) : null}
-
-          {ready && screen === "matches" ? (
-            <View>
-              <Text style={styles.heading}>Matches</Text>
-              {loading ? <Text style={styles.body}>Loading matches...</Text> : null}
-              {!loading && screenLoadError ? (
-                <View style={styles.state}>
-                  <Text style={styles.body}>{screenLoadError}</Text>
-                  <Action label="Try again" primary onPress={retryLoad} />
-                </View>
-              ) : null}
-              {!loading && !screenLoadError && matches.length === 0 ? (
-                <View style={styles.state}>
-                  <Text style={styles.body}>No matches yet. Swipe right or press Like to save a company here.</Text>
-                  <Action label="Start swiping" primary onPress={() => setScreen("swipe")} />
-                </View>
-              ) : null}
-              {!screenLoadError ? matches.map((match) => (
-                <View style={styles.card} key={match.ticker}>
-                  <CompanyFacts card={match} showNews={false} />
-                  <Action
-                    label="Remove"
-                    onPress={() => unlikeMatch(match.ticker)}
-                    disabled={unliking === match.ticker}
-                  />
-                </View>
-              )) : null}
-            </View>
-          ) : null}
-
-          {ready && screen === "updates" ? (
-            <View>
-              <Text style={styles.heading}>Updates</Text>
-              {loading ? <Text style={styles.body}>Loading updates...</Text> : null}
-              {!loading && screenLoadError ? (
-                <View style={styles.state}>
-                  <Text style={styles.body}>{screenLoadError}</Text>
-                  <Action label="Try again" primary onPress={retryLoad} />
-                </View>
-              ) : null}
-              {!loading && !screenLoadError ? (
-                <UpdatesFeed
-                  updates={updates}
-                  alerts={alerts}
-                  hasLikes={hasLikes}
-                  digest={digest}
-                  filings={filings}
-                  helpers={helpers}
-                  styles={styles}
-                  onLinkError={setError}
-                  emptyAction={{ label: "Start swiping", onPress: () => setScreen("swipe") }}
-                />
-              ) : null}
-            </View>
-          ) : null}
-        </ScrollView>
-      </SafeAreaView>
-    </SafeAreaProvider>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </ThemeContext.Provider>
   );
 }
 
-function NavButton({ label, selected, onPress }) {
+function ThemeSwitcher({ mode, onChange }) {
+  const { styles } = useTheme();
   return (
-    <Pressable
-      style={[styles.navBtn, selected ? styles.navBtnOn : null]}
-      onPress={onPress}
-      accessibilityRole="button"
-    >
-      <Text style={[styles.navBtnText, selected ? styles.navBtnTextOn : null]} numberOfLines={1}>
+    <View style={styles.switcher} accessibilityRole="tablist">
+      {THEME_OPTIONS.map((option) => {
+        const selected = mode === option.id;
+        return (
+          <Pressable
+            key={option.id}
+            onPress={() => onChange(option.id)}
+            style={[styles.switchBtn, selected ? styles.switchBtnOn : null]}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
+          >
+            <Text style={[styles.switchText, selected ? styles.switchTextOn : null]}>{option.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function TabButton({ label, selected, onPress }) {
+  const { styles } = useTheme();
+  return (
+    <Pressable style={styles.tabBtn} onPress={onPress} accessibilityRole="button">
+      <Text style={[styles.tabText, selected ? styles.tabTextOn : null]} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>
@@ -883,6 +1295,7 @@ function NavButton({ label, selected, onPress }) {
 }
 
 function Action({ label, onPress, disabled, primary, fill }) {
+  const { styles } = useTheme();
   return (
     <Pressable
       style={[
@@ -901,211 +1314,3 @@ function Action({ label, onPress, disabled, primary, fill }) {
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: PAPER,
-  },
-  content: {
-    padding: SPACE.md,
-    paddingBottom: 32,
-  },
-  title: {
-    fontSize: TYPE.title,
-    fontWeight: "700",
-    color: INK,
-  },
-  tagline: {
-    fontSize: TYPE.caption,
-    color: INK,
-    marginTop: SPACE.sm,
-    marginBottom: SPACE.sm,
-  },
-  body: {
-    fontSize: TYPE.body,
-    color: INK,
-  },
-  heading: {
-    fontSize: TYPE.title,
-    fontWeight: "700",
-    color: INK,
-    marginTop: SPACE.md,
-    marginBottom: SPACE.sm,
-  },
-  sectionLabel: {
-    fontSize: TYPE.title,
-    fontWeight: "700",
-    color: INK,
-    marginTop: SPACE.md,
-  },
-  alertCard: {
-    borderWidth: 1,
-    borderColor: LINE,
-    borderLeftWidth: 4,
-    borderLeftColor: ACCENT,
-    backgroundColor: "#fff",
-    padding: SPACE.md,
-    marginTop: SPACE.md,
-  },
-  alertLabel: {
-    fontSize: TYPE.caption,
-    fontWeight: "700",
-    color: ACCENT,
-    marginBottom: SPACE.sm,
-  },
-  unseen: {
-    fontWeight: "700",
-  },
-  helper: {
-    marginVertical: SPACE.sm,
-    fontSize: TYPE.caption,
-    fontStyle: "italic",
-    color: INK,
-  },
-  nav: {
-    flexDirection: "row",
-    flexWrap: "nowrap",
-    alignItems: "center",
-    gap: SPACE.sm,
-    marginTop: SPACE.md,
-  },
-  navBtn: {
-    flex: 1,
-    minWidth: 0,
-    paddingVertical: SPACE.sm,
-    paddingHorizontal: 2,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: LINE,
-    backgroundColor: "#fff",
-    alignItems: "center",
-  },
-  navBtnOn: {
-    backgroundColor: ACCENT,
-    borderColor: ACCENT,
-  },
-  navBtnText: {
-    fontSize: TYPE.caption,
-    color: INK,
-    textAlign: "center",
-  },
-  navBtnTextOn: {
-    color: "#fff",
-    fontWeight: "700",
-  },
-  choice: {
-    fontSize: TYPE.body,
-    marginVertical: SPACE.sm,
-    color: INK,
-  },
-  card: {
-    borderWidth: 1,
-    borderColor: LINE,
-    borderRadius: 8,
-    backgroundColor: "#fff",
-    padding: SPACE.md,
-    marginTop: SPACE.md,
-  },
-  company: {
-    fontSize: TYPE.title,
-    fontWeight: "700",
-    color: INK,
-  },
-  why: {
-    borderLeftWidth: 4,
-    borderLeftColor: ACCENT,
-    backgroundColor: "rgba(11, 110, 86, 0.12)",
-    paddingVertical: SPACE.sm,
-    paddingHorizontal: 12,
-    marginVertical: SPACE.sm,
-  },
-  whyLabel: {
-    fontSize: TYPE.caption,
-    fontWeight: "700",
-    color: ACCENT,
-    marginBottom: 4,
-  },
-  row: {
-    marginVertical: SPACE.sm,
-    fontSize: TYPE.body,
-    color: INK,
-  },
-  link: {
-    textDecorationLine: "underline",
-    color: ACCENT,
-  },
-  bold: {
-    fontWeight: "700",
-  },
-  logo: {
-    height: 48,
-    width: 96,
-    marginBottom: SPACE.sm,
-  },
-  logoFallback: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#e7e5e0",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: SPACE.sm,
-  },
-  logoLetter: {
-    fontSize: TYPE.body,
-    fontWeight: "700",
-    color: "#333",
-  },
-  banner: {
-    marginTop: SPACE.md,
-    fontSize: TYPE.body,
-    color: INK,
-  },
-  state: {
-    marginTop: SPACE.sm,
-  },
-  actions: {
-    flexDirection: "row",
-    flexWrap: "nowrap",
-    gap: SPACE.sm,
-    marginTop: SPACE.sm,
-  },
-  actionBtn: {
-    minWidth: 0,
-    borderRadius: 6,
-    paddingVertical: 10,
-    paddingHorizontal: 8,
-    alignItems: "center",
-    marginTop: SPACE.sm,
-  },
-  actionFill: {
-    flex: 1,
-  },
-  primaryBtn: {
-    backgroundColor: ACCENT,
-  },
-  secondaryBtn: {
-    backgroundColor: "#fff",
-    borderWidth: 1,
-    borderColor: LINE,
-  },
-  primaryBtnText: {
-    color: "#fff",
-    fontSize: TYPE.body,
-    fontWeight: "700",
-  },
-  secondaryBtnText: {
-    color: INK,
-    fontSize: TYPE.body,
-  },
-  disabled: {
-    opacity: 0.55,
-  },
-  error: {
-    color: ACCENT,
-    fontWeight: "700",
-    fontSize: TYPE.body,
-    marginVertical: SPACE.sm,
-  },
-});
