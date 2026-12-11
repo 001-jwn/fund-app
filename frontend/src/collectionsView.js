@@ -1,10 +1,12 @@
 // Same file in frontend/src and mobile. Keep the two copies identical.
 
+import { CANONICAL_INTERESTS } from "./theme.js";
+
 export const COLLECTIONS_LOADING = "Loading lists...";
 
 export const COLLECTIONS_ERROR = "Couldn't load these lists. Try again.";
 
-const INTERESTS = new Set(["Gaming", "Travel", "Music", "Automobile"]);
+const INTERESTS = new Set(CANONICAL_INTERESTS.map((item) => item.label));
 
 function textOf(value) {
   return typeof value === "string" ? value.trim() : "";

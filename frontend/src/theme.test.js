@@ -158,11 +158,7 @@ test("a finished swipe does not snap the old card back to center", () => {
   assert.match(web, /localStorage\.setItem\(key, value\)/);
   assert.match(web, /THEME_STORAGE_KEY/);
   for (const source of [web, phone]) {
-    const start = source.indexOf("const INTERESTS = [");
-    const block = source.slice(start, source.indexOf("];", start));
-    assert.match(block, /gaming/);
-    assert.match(block, /automobile/);
-    assert.equal(block.includes("food_drink"), false);
-    assert.equal(block.includes("Food & Drink"), false);
+    assert.match(source, /CANONICAL_INTERESTS\.map\(\(interest\)/);
+    assert.equal(source.includes("const INTERESTS = ["), false);
   }
 });

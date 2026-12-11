@@ -281,15 +281,47 @@ a {
   font-weight: 700;
 }
 
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
 .interest {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  border: 1px solid var(--card-border);
+  justify-content: center;
+  min-height: 52px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--card-border);
+  border-radius: 999px;
   background: var(--card);
-  border-radius: 14px;
-  padding: 12px;
-  margin: var(--space-sm) 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.interest input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.interest:has(input:focus-visible) {
+  outline: 2px solid var(--active-tab);
+  outline-offset: 2px;
 }
 
 .banner,
