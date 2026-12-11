@@ -34,10 +34,7 @@ async function loadCard() {
   const loaded = await import(pathToFileURL(outfile).href);
   const { createElement } = await import("react");
   const { renderToStaticMarkup } = await import("react-dom/server");
-  return (props) => {
-    const html = renderToStaticMarkup(createElement(loaded.CompanyCard, props));
-    return visibleText(html);
-  };
+  return (props) => renderToStaticMarkup(createElement(loaded.CompanyCard, props));
 }
 
 function baseCard(overrides) {
@@ -66,14 +63,16 @@ test("the swipe card renders with news and without news", async () => {
   let render;
   try {
   render = await loadCard();
-  const withNews = render({ card: baseCard(), showNews: true });
+  const withNewsHtml = render({ card: baseCard(), showNews: true });
+  const withNews = visibleText(withNewsHtml);
+  assert.equal(withNewsHtml.includes("1M TREND"), false);
   assert.equal(withNews.includes("NVIDIA (NVDA)"), true);
   assert.equal(withNews.includes("NVIDIA ships a new chip"), true);
   assert.equal(withNews.includes("The chip is for games."), true);
   assert.equal(withNews.includes("Nov 5"), true);
   assert.equal(withNews.includes("Price: US$210.50, up 1.3%"), true);
 
-  const quiet = render({
+  const quietHtml = render({
     card: baseCard({
       ticker: "AMD",
       short_name: "AMD",
@@ -90,13 +89,16 @@ test("the swipe card renders with news and without news", async () => {
     }),
     showNews: true,
   });
+  const quiet = visibleText(quietHtml);
+  assert.equal(quietHtml.includes("1M TREND"), false);
+  assert.equal(quietHtml.includes("Since you liked it"), false);
   assert.equal(quiet.includes("No recent news about this company yet."), true);
   assert.equal(quiet.includes("AMD"), true);
   assert.equal(quiet.includes("AMD (AMD)"), false);
   assert.equal(quiet.includes("Price:"), false);
   assert.equal(quiet.includes("Price: not available"), false);
 
-  const missing = render({
+  const missingHtml = render({
     card: baseCard({
       news_available: false,
       news_status: "unavailable",
@@ -106,8 +108,45 @@ test("the swipe card renders with news and without news", async () => {
     }),
     showNews: true,
   });
+  const missing = visibleText(missingHtml);
   assert.equal(missing.join(" ").includes("Latest news: not available"), true);
   assert.equal(missing.includes("NVIDIA ships a new chip"), false);
+
+  const rich = render({
+    card: baseCard({
+      interest: "food_drink",
+      interest_tags: ["music", "food_drink"],
+      how_they_make_money: "They sell coffee.",
+      bull_case: "Stores stay busy.",
+      bear_case: "Beans cost more.",
+      sparkline_points: [{ close: 10 }, { price: 12 }, 11],
+      pct_since_liked: 4.2,
+      liked_price: 123.45,
+    }),
+    showNews: true,
+    appearance: "night",
+    userInterests: ["food_drink"],
+  });
+  const richText = visibleText(rich);
+  assert.equal(richText.includes("Food & Drink · NVDA"), true);
+  assert.equal(richText.includes("How they make money"), true);
+  assert.equal(richText.includes("They sell coffee."), true);
+  assert.equal(richText.includes("Good sign"), true);
+  assert.equal(richText.includes("Watch out"), true);
+  assert.equal(richText.includes("1M TREND"), true);
+  assert.match(rich, /<polyline\b/);
+  assert.equal(rich.includes("NaN"), false);
+  assert.equal(rich.includes("#34D399"), true);
+  assert.equal(richText.includes("Since you liked it: +4.2% · liked at $123.45"), true);
+
+  const hiddenBadge = render({
+    card: baseCard({ sparkline_points: [3], pct_since_liked: Number.NaN, how_they_make_money: "   " }),
+    showNews: false,
+  });
+  assert.equal(hiddenBadge.includes("1M TREND"), false);
+  assert.equal(hiddenBadge.includes("Since you liked it"), false);
+  assert.equal(hiddenBadge.includes("How they make money"), false);
+  assert.equal(hiddenBadge.includes("NaN"), false);
   } finally {
     fs.rmSync(outfile, { force: true });
   }

@@ -9,7 +9,7 @@ import {
   updatesNavLabel,
 } from "./alertView";
 import CollectionsSection from "./Collections";
-import { collectionsAfterFailure } from "./collectionsView";
+import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
   dislikeCompany,
@@ -30,6 +30,24 @@ import {
   priceLine,
   showLiveDataBanner,
 } from "./cardText";
+import {
+  INTERESTS_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  categoryGradient,
+  categoryKicker,
+  filledText,
+  monogramLetter,
+  parseStoredInterests,
+  priceChangeColor,
+  primaryCategory,
+  resolveAppearance,
+  sinceLikedColors,
+  sinceLikedModel,
+  sparklinePolyline,
+  sparklineSeries,
+  sparklineStroke,
+  storedThemeMode,
+} from "./theme";
 
 const USER_KEY = "fund_user_id";
 const SESSION_MISSING = "We couldn't find your saved picks. Please choose your interests again.";
@@ -46,6 +64,33 @@ const INTERESTS = [
   { id: "automobile", label: "Automobile" },
 ];
 
+const THEME_OPTIONS = [
+  { id: "auto", label: "Auto" },
+  { id: "day", label: "Day" },
+  { id: "night", label: "Night" },
+];
+
+function readStored(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (_err) {
+    return null;
+  }
+}
+
+function writeStored(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (_err) {
+    // The choice still applies for this visit.
+  }
+}
+
+function currentSystemScheme() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return null;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
 function loadErrorMessage(screenName, err) {
   if (err && (err.network || err.specific) && err.message) return err.message;
   return LOAD_ERROR[screenName] || LOAD_ERROR.updates;
@@ -58,69 +103,154 @@ function NewsBlock({ card }) {
   if (!card.news_available || !card.latest_news_headline) {
     return <p className="row"><b>Latest news:</b> not available</p>;
   }
+  const url = safeNewsUrl(card.latest_news_url || card.news_url);
   return (
     <div className="row">
-      <p><b>Latest news:</b> {card.latest_news_headline}</p>
+      <p>
+        <b>Latest news:</b>{" "}
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer">{card.latest_news_headline}</a>
+        ) : (
+          card.latest_news_headline
+        )}
+      </p>
       {card.latest_news_summary ? <p>{card.latest_news_summary}</p> : null}
       {card.news_date_label ? <p>{card.news_date_label}</p> : null}
     </div>
   );
 }
 
-function Why({ line }) {
+function WhyFooter({ card }) {
+  const because = becauseLikedText(card);
   return (
-    <div className="why">
+    <div className="why-footer">
       <div className="why-label">Why you're seeing this</div>
-      <p>{line}</p>
+      {card.why_line ? <p className="why-line">{card.why_line}</p> : null}
+      {because ? <p className="because">{because}</p> : null}
     </div>
   );
 }
 
-function BecauseLiked({ card }) {
-  const text = becauseLikedText(card);
-  if (!text) return null;
-  return <p className="row">{text}</p>;
-}
-
-function Logo({ ticker, url }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    setFailed(false);
-  }, [url]);
-  const letter = (typeof ticker === "string" && ticker.trim().charAt(0).toUpperCase()) || "?";
-  if (!url || failed) {
-    return <span className="logo-fallback" aria-hidden="true">{letter}</span>;
-  }
-  return <img className="logo" src={url} alt="" onError={() => setFailed(true)} />;
-}
-
-export function CompanyCard({ card, showNews, children }) {
-  const price = priceLine(card);
+function InfoBox({ kind, kicker, body }) {
   return (
-    <article className="card">
-      <Logo ticker={card.ticker} url={card.logo_url} />
-      <h3>{companyLabel(card)}</h3>
-      <Why line={card.why_line} />
-      <BecauseLiked card={card} />
-      {price ? <p className="row">{price}</p> : null}
-      <p className="row">{card.short_description}</p>
-      {showNews ? <NewsBlock card={card} /> : null}
-      {showNews ? (
-        <p className="row">{card.quarterly_summary || "Latest quarter: not available"}</p>
-      ) : null}
-      {showNews ? (
-        <p className="row">{card.quarter_label || "Last quarter: not available"}</p>
-      ) : null}
-      {children}
+    <div className={`info info-${kind}`}>
+      <div className="info-kicker">{kicker}</div>
+      <p className="info-text">{body}</p>
+    </div>
+  );
+}
+
+function MiniSparkline({ card, appearance }) {
+  const series = sparklineSeries(card && card.sparkline_points);
+  if (!series) return null;
+  const stroke = sparklineStroke(appearance, series.direction);
+  const points = sparklinePolyline(series, 88, 36);
+  return (
+    <div className="spark">
+      <div className="spark-label">1M TREND</div>
+      <svg className="spark-svg" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+        <polyline
+          points={points}
+          fill="none"
+          stroke={stroke}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function SinceLiked({ card, appearance }) {
+  const model = sinceLikedModel(card);
+  if (!model) return null;
+  const colors = sinceLikedColors(appearance, model.tone);
+  return (
+    <p className="since" style={{ background: colors.bg, color: colors.text }}>{model.text}</p>
+  );
+}
+
+export function CompanyCard({ card, showNews, children, appearance = "day", userInterests = [] }) {
+  const price = priceLine(card);
+  const category = primaryCategory(card, userInterests);
+  const gradient = categoryGradient(category, appearance);
+  const money = filledText(card.how_they_make_money);
+  const bull = filledText(card.bull_case);
+  const bear = filledText(card.bear_case);
+  const description = filledText(card.short_description);
+  return (
+    <article className="deck-card">
+      <div
+        className="hero"
+        style={{ background: `linear-gradient(145deg, ${gradient.from} 0%, ${gradient.to} 100%)` }}
+      >
+        <div className="hero-top">
+          <div className="monogram" aria-hidden="true">{monogramLetter(card)}</div>
+          <div className="kicker">{categoryKicker(card, userInterests)}</div>
+          {price ? (
+            <div className="price-pill" style={{ color: priceChangeColor(appearance, card.price_change_percent) }}>
+              {price}
+            </div>
+          ) : null}
+        </div>
+        <div className="hero-main">
+          <div className="hero-copy">
+            <h3 className="hero-name">{companyLabel(card)}</h3>
+            {description ? <p className="hero-desc">{description}</p> : null}
+          </div>
+          <MiniSparkline card={card} appearance={appearance} />
+        </div>
+      </div>
+      <div className="card-body">
+        <SinceLiked card={card} appearance={appearance} />
+        {money ? <InfoBox kind="money" kicker="How they make money" body={money} /> : null}
+        {bull || bear ? (
+          <div className={bull && bear ? "split" : undefined}>
+            {bull ? <InfoBox kind="good" kicker="Good sign" body={bull} /> : null}
+            {bear ? <InfoBox kind="watch" kicker="Watch out" body={bear} /> : null}
+          </div>
+        ) : null}
+        {showNews ? <NewsBlock card={card} /> : null}
+        {showNews ? (
+          <p className="row">{card.quarterly_summary || "Latest quarter: not available"}</p>
+        ) : null}
+        {showNews ? (
+          <p className="row">{card.quarter_label || "Last quarter: not available"}</p>
+        ) : null}
+        <WhyFooter card={card} />
+        {children}
+      </div>
     </article>
+  );
+}
+
+function ThemeSwitcher({ mode, onChange }) {
+  return (
+    <div className="switcher" role="group" aria-label="Appearance">
+      {THEME_OPTIONS.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          className={mode === option.id ? "active" : ""}
+          aria-pressed={mode === option.id}
+          onClick={() => onChange(option.id)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
   );
 }
 
 export default function App() {
   const [screen, setScreen] = useState(() =>
-    localStorage.getItem(USER_KEY) ? "swipe" : "onboarding"
+    readStored(USER_KEY) ? "swipe" : "onboarding"
   );
-  const [userId, setUserId] = useState(() => localStorage.getItem(USER_KEY) || "");
+  const [userId, setUserId] = useState(() => readStored(USER_KEY) || "");
+  const [themeMode, setThemeMode] = useState(() => storedThemeMode(readStored(THEME_STORAGE_KEY)));
+  const [systemScheme, setSystemScheme] = useState(currentSystemScheme);
+  const [userInterests, setUserInterests] = useState(() => parseStoredInterests(readStored(INTERESTS_STORAGE_KEY)));
   const [picked, setPicked] = useState([]);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -147,6 +277,13 @@ export default function App() {
   const [finnhub, setFinnhub] = useState("off");
   const [confirmReset, setConfirmReset] = useState(false);
   const [unliking, setUnliking] = useState("");
+  const appearance = resolveAppearance(themeMode, systemScheme);
+
+  function chooseTheme(mode) {
+    const next = storedThemeMode(mode);
+    setThemeMode(next);
+    writeStored(THEME_STORAGE_KEY, next);
+  }
 
   function retryLoad() {
     setLoadError("");
@@ -164,6 +301,22 @@ export default function App() {
     setLoadError(loadErrorMessage(which, err));
     setLoadErrorScreen(which);
   }
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => setSystemScheme(media.matches ? "dark" : "light");
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    document.documentElement.dataset.theme = appearance;
+    document.documentElement.style.colorScheme = appearance === "night" ? "dark" : "light";
+    return undefined;
+  }, [appearance]);
 
   useEffect(() => {
     let cancelled = false;
@@ -372,7 +525,9 @@ export default function App() {
 
   function forgetUser(message) {
     localStorage.removeItem(USER_KEY);
+    localStorage.removeItem(INTERESTS_STORAGE_KEY);
     setUserId("");
+    setUserInterests([]);
     setQueue([]);
     setMatches([]);
     setUpdates([]);
@@ -422,6 +577,7 @@ export default function App() {
     try {
       const result = await onboard(picked);
       localStorage.setItem(USER_KEY, result.user_id);
+      writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(picked));
       setAlerts([]);
       setDigest(null);
       setFilings(null);
@@ -429,6 +585,7 @@ export default function App() {
       setHasLikes(null);
       setHelpers({ price: false, earnings: false });
       setUserId(result.user_id);
+      setUserInterests(picked);
       setQueue([]);
       setScreen("swipe");
     } catch (err) {
@@ -439,7 +596,7 @@ export default function App() {
   }
 
   async function swipe(action) {
-    if (!current || busy) return;
+    if (!current || busy) return false;
     const queueNow = queue;
     const ticker = current.ticker;
     setBusy(true);
@@ -467,8 +624,10 @@ export default function App() {
           setQueue(rest);
         }
       }
+      return true;
     } catch (err) {
       setError(err.message);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -479,12 +638,16 @@ export default function App() {
 
   return (
     <main>
-      <h1>fun(d)</h1>
-      <p className="tagline">better information, simply</p>
-      <p className="subtitle">Swipe stocks that match what you already care about.</p>
+      <header className="topbar">
+        <div>
+          <h1 className="brand">fun(d)</h1>
+          <p className="tagline">better information, simply</p>
+        </div>
+        <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+      </header>
 
       {userId ? (
-        <nav>
+        <nav className="tabbar">
           <button
             type="button"
             className={screen === "swipe" ? "active" : ""}
@@ -506,7 +669,6 @@ export default function App() {
           >
             {updatesNavLabel(unseenCount)}
           </button>
-          <button type="button" onClick={() => setConfirmReset(true)}>Start over</button>
         </nav>
       ) : null}
 
@@ -527,17 +689,25 @@ export default function App() {
       {screen === "onboarding" ? (
         <section>
           <h2>What are you into?</h2>
-          <p>Pick one or more. You can change this later by starting over.</p>
-          {INTERESTS.map((interest) => (
-            <label key={interest.id}>
-              <input
-                type="checkbox"
-                checked={picked.includes(interest.id)}
-                onChange={() => toggleInterest(interest.id)}
-              />{" "}
-              {interest.label}
-            </label>
-          ))}
+          <p className="subtitle">Pick one or more. You can change this later by starting over.</p>
+          {INTERESTS.map((interest) => {
+            const selected = picked.includes(interest.id);
+            const accent = categoryGradient(interest.label, appearance).accent;
+            return (
+              <label
+                key={interest.id}
+                className="interest"
+                style={selected ? { borderColor: accent } : undefined}
+              >
+                <input
+                  type="checkbox"
+                  checked={picked.includes(interest.id)}
+                  onChange={() => toggleInterest(interest.id)}
+                />{" "}
+                {interest.label}
+              </label>
+            );
+          })}
           <button type="button" className="primary" onClick={start} disabled={busy}>
             Start
           </button>
@@ -564,16 +734,30 @@ export default function App() {
             </div>
           ) : null}
           {current && !screenLoadError ? (
-            <CompanyCard card={current} showNews>
-              <div className="actions">
-                <button type="button" className="primary" onClick={() => swipe("like")} disabled={busy}>
-                  Like
+            <div className="deck">
+              {queue.length > 1 ? <div className="deck-peek" /> : null}
+              <CompanyCard card={current} showNews appearance={appearance} userInterests={userInterests} />
+              <div className="swipe-actions">
+                <button
+                  type="button"
+                  className="circle pass"
+                  aria-label="Pass"
+                  onClick={() => swipe("dislike")}
+                  disabled={busy}
+                >
+                  ✕
                 </button>
-                <button type="button" onClick={() => swipe("dislike")} disabled={busy}>
-                  Pass
+                <button
+                  type="button"
+                  className="circle like"
+                  aria-label="Like"
+                  onClick={() => swipe("like")}
+                  disabled={busy}
+                >
+                  ♥
                 </button>
               </div>
-            </CompanyCard>
+            </div>
           ) : null}
           <CollectionsSection
             data={collections}
@@ -586,7 +770,7 @@ export default function App() {
       ) : null}
 
       {screen === "matches" ? (
-        <section>
+        <section className="matches">
           <h2>Matches</h2>
           {loading ? <p>Loading matches...</p> : null}
           {!loading && screenLoadError ? (
@@ -602,7 +786,13 @@ export default function App() {
             </div>
           ) : null}
           {!screenLoadError ? matches.map((match) => (
-            <CompanyCard card={match} showNews={false} key={match.ticker}>
+            <CompanyCard
+              card={match}
+              showNews={false}
+              key={match.ticker}
+              appearance={appearance}
+              userInterests={userInterests}
+            >
               <button
                 type="button"
                 onClick={() => unlikeMatch(match.ticker)}
@@ -637,6 +827,12 @@ export default function App() {
             />
           ) : null}
         </section>
+      ) : null}
+
+      {userId ? (
+        <div className="reset-row">
+          <button type="button" className="texty" onClick={() => setConfirmReset(true)}>Start over</button>
+        </div>
       ) : null}
     </main>
   );
