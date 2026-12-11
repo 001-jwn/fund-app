@@ -15,6 +15,7 @@ from app.services.news import (
     format_news_date_label,
     format_quarter_label,
 )
+from app.services.sparklines import points_for_card
 
 
 def choose_interest_link(
@@ -23,9 +24,8 @@ def choose_interest_link(
 ) -> CompanyInterest | None:
     """Pick the why-line for one interest the user actually picked.
 
-    If several of the user's interests match, use the app's fixed order
-    (gaming, travel, music, automobile). The line is that row's why_line
-    only — lines are never combined.
+    If several of the user's interests match, use the canonical interest
+    order. The line is that row's why_line only — lines are never combined.
     """
     matching = [link for link in links if link.interest in user_interests]
     if not matching:
@@ -95,12 +95,18 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         "why_line": link.why_line,
         "interest": link.interest,
         "logo_url": company.logo_url or None,
-        # Card copy and the sparkline stay empty until they are filled in.
-        "how_they_make_money": None,
-        "bull_case": None,
-        "bear_case": None,
-        "sparkline_points": [],
+        "how_they_make_money": _copy_text(company.how_they_make_money),
+        "bull_case": _copy_text(company.bull_case),
+        "bear_case": _copy_text(company.bear_case),
+        "sparkline_points": points_for_card(company.sparkline_json),
     }
+
+
+def _copy_text(value: str | None) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
 
 
 class LikedCompany(NamedTuple):

@@ -7,6 +7,9 @@ A pass fetches every quote first, then every news list, then every profile,
 so prices show up before logos. The Finnhub client caches each response on
 disk under backend/cache/finnhub, so a restart does not repeat a fresh call
 until that cache entry expires. Calls stay about 1.1 seconds apart.
+
+After that pass, 1-month sparklines are refreshed from Yahoo when live
+sparklines are enabled. A sparkline failure leaves the last stored series.
 """
 
 from __future__ import annotations
@@ -68,21 +71,24 @@ def refresh_passes(tickers: list[str] | None = None, respect_stop: bool = False)
         return
     if tickers is None:
         tickers = _active_tickers()
-    for phase in PHASES:
-        for ticker in tickers:
-            if not should_fetch_live():
-                _detect_after_refresh()
-                return
-            if respect_stop and _stop.is_set():
-                _detect_after_refresh()
-                return
-            _refresh_phase(ticker, phase)
-    if should_fetch_live():
-        for ticker in tickers:
-            if respect_stop and _stop.is_set():
-                break
-            _warm_earnings_calendar(ticker)
-    _detect_after_refresh()
+    try:
+        for phase in PHASES:
+            for ticker in tickers:
+                if not should_fetch_live():
+                    _detect_after_refresh()
+                    return
+                if respect_stop and _stop.is_set():
+                    _detect_after_refresh()
+                    return
+                _refresh_phase(ticker, phase)
+        if should_fetch_live():
+            for ticker in tickers:
+                if respect_stop and _stop.is_set():
+                    break
+                _warm_earnings_calendar(ticker)
+        _detect_after_refresh()
+    finally:
+        _refresh_sparklines(tickers, respect_stop)
 
 
 def refresh_ticker(ticker: str) -> None:
@@ -272,6 +278,16 @@ def _earnings_from_payload(payload, ticker: str) -> tuple[str | None, str | None
     return best_date, best_hour
 
 
+def _refresh_sparklines(tickers: list[str], respect_stop: bool) -> None:
+    """Store Yahoo daily closes. A failure here does not undo the Finnhub pass."""
+    try:
+        from app.services.sparklines import refresh_sparklines
+
+        refresh_sparklines(tickers, respect_stop=respect_stop, stop_event=_stop)
+    except Exception:
+        logger.exception("Sparkline refresh failed")
+
+
 def _detect_after_refresh() -> None:
     """Read the database only. A Finnhub failure must not block this."""
     from app.services.catalysts import detect_for_liked_users
@@ -320,7 +336,7 @@ def _loop() -> None:
             refresh_liked_8k_filings()
         except Exception:
             logger.exception("SEC 8-K refresh failed")
-        # Quotes expire after ~5 minutes. A warm disk cache makes the next
+        # Quotes expire after ~10 minutes. A warm disk cache makes the next
         # pass skip network calls that are still fresh.
         _stop.wait(60)
 

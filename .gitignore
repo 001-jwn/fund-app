@@ -27,9 +27,9 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Finnhub cache. The client writes cached quotes, profiles, and news
-# under a cache/ directory (backend/cache/finnhub). Cached market data
-# must never be committed.
+# Finnhub cache and Yahoo sparkline cache. Clients write under
+# backend/cache/finnhub and backend/cache/sparklines.
+# Cached market data must never be committed.
 cache/
 **/cache/
 backend/cache/

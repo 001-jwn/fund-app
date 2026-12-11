@@ -41,7 +41,11 @@ def test_onboarding_creates_user_and_rejects_bad_input(client):
     unknown = client.post("/onboarding", json={"interests": ["crypto"]})
     assert unknown.status_code == 400
     assert unknown.json() == {
-        "detail": "That interest isn't available. Please pick from Gaming, Travel, Music, or Automobile.",
+        "detail": (
+            "That interest isn't available. Please pick from Gaming, Travel, Music, "
+            "Automobile, Food & Drink, Tech & AI, Retail & Apparel, Sports & Fitness, "
+            "Streaming & Media, or Health & Wellness."
+        ),
         "code": "bad_request",
     }
     assert "crypto" not in unknown.text
@@ -345,7 +349,7 @@ def test_refresh_stores_live_fields_and_keeps_seed_quarter_date(client, monkeypa
     from app.seed.load_seed import SEED_PATH, load_seed
 
     before = SEED_PATH.read_bytes()
-    assert load_seed() == 31
+    assert load_seed() == 80
     assert SEED_PATH.read_bytes() == before
     session = SessionLocal()
     assert session.get(Company, "NVDA").current_price == 210.5
@@ -446,11 +450,11 @@ def test_seed_file_location_and_contents(client):
 
     session = SessionLocal()
     tickers = {row.ticker for row in session.query(Company).all()}
-    assert len(tickers) == 31
+    assert len(tickers) == 80
     assert "NTES" in tickers and "SPHR" in tickers
     assert "EA" not in tickers and "EB" not in tickers
     assert session.query(Company).filter(Company.status != "active").count() == 0
-    assert session.query(CompanyInterest).count() == 31
+    assert session.query(CompanyInterest).count() == 80
     assert session.query(Company).filter(Company.holder_count.isnot(None)).count() == 0
     assert session.query(Company).filter(Company.current_price.isnot(None)).count() == 0
     session.close()

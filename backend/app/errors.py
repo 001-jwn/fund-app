@@ -21,14 +21,24 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.interests import INTEREST_LABELS
+
 logger = logging.getLogger("fund.errors")
 
 USER_NOT_FOUND = "We couldn't find your saved picks. Please choose your interests again."
 COMPANY_NOT_FOUND = "We couldn't find that company."
 COMPANY_NOT_ACTIVE = "That company isn't available right now."
 OUTSIDE_INTERESTS = "That company doesn't match the interests you picked."
+def _interest_choices(labels: tuple[str, ...]) -> str:
+    if len(labels) == 1:
+        return labels[0]
+    return ", ".join(labels[:-1]) + ", or " + labels[-1]
+
+
 UNKNOWN_INTEREST = (
-    "That interest isn't available. Please pick from Gaming, Travel, Music, or Automobile."
+    "That interest isn't available. Please pick from "
+    + _interest_choices(INTEREST_LABELS)
+    + "."
 )
 PICK_ONE_INTEREST = "Pick at least one interest."
 

@@ -19,7 +19,9 @@ COMPANY_NOT_FOUND = "We couldn't find that company."
 COMPANY_NOT_ACTIVE = "That company isn't available right now."
 OUTSIDE_INTERESTS = "That company doesn't match the interests you picked."
 UNKNOWN_INTEREST = (
-    "That interest isn't available. Please pick from Gaming, Travel, Music, or Automobile."
+    "That interest isn't available. Please pick from Gaming, Travel, Music, "
+    "Automobile, Food & Drink, Tech & AI, Retail & Apparel, Sports & Fitness, "
+    "Streaming & Media, or Health & Wellness."
 )
 PICK_ONE = "Pick at least one interest."
 NOT_FOUND = "We couldn't find that. Please try again."

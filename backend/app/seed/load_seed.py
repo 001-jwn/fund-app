@@ -1,10 +1,11 @@
 """Load seed_companies.json into the database.
 
 Interests and why lines come only from each company's `interests` list.
-`interest_tags` is ignored. `sub_theme` is stored on the company row.
-Live fields in the file stay null; this loader never writes prices, news,
-or logos, and it never writes the file back. Running it twice updates
-curated text, including `sub_theme`, and leaves cached live fields alone.
+`interest_tags` is ignored. `sub_theme` and the three card-insight sentences
+are stored on the company row. Live fields in the file stay null; this
+loader never writes prices, news, logos, or sparkline series, and it never
+writes the file back. Running it twice updates curated text, including
+`sub_theme` and the insight sentences, and leaves cached live fields alone.
 """
 
 from __future__ import annotations
@@ -63,6 +64,9 @@ def _upsert_company(session, raw: dict) -> None:
             latest_news_date=None,
             quarterly_summary=_text(raw.get("quarterly_summary")),
             last_quarter_date=_text(raw.get("last_quarter_date")),
+            how_they_make_money=_text(raw.get("how_they_make_money")),
+            bull_case=_text(raw.get("bull_case")),
+            bear_case=_text(raw.get("bear_case")),
             logo_url=None,
             status=status,
             data_updated_at=None,
@@ -78,6 +82,9 @@ def _upsert_company(session, raw: dict) -> None:
         company.short_description = _text(raw.get("short_description"))
         company.quarterly_summary = _text(raw.get("quarterly_summary"))
         company.last_quarter_date = _text(raw.get("last_quarter_date"))
+        company.how_they_make_money = _text(raw.get("how_they_make_money"))
+        company.bull_case = _text(raw.get("bull_case"))
+        company.bear_case = _text(raw.get("bear_case"))
         company.status = status
 
     session.query(CompanyInterest).filter(CompanyInterest.ticker == ticker).delete(

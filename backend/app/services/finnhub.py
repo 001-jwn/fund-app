@@ -11,7 +11,7 @@ Adapted from the teammate client:
   FUN_D_FINNHUB_LIVE is 0. Direct use of this class still defaults to
   dry-run unless FUN_D_FINNHUB_LIVE=1 or allow_live=True.
 
-Quote cache is 5 minutes, news 45 minutes, profile 7 days.
+Quote cache is 10 minutes, news 45 minutes, profile 7 days.
 """
 
 from __future__ import annotations
@@ -36,8 +36,9 @@ DEFAULT_CACHE_DIR = Path(__file__).resolve().parents[2] / "cache" / "finnhub"
 # Stay under 60/min: ~1.1s between calls ≈ 54/min. Also << 30/sec.
 DEFAULT_MIN_INTERVAL_SEC = 1.1
 
-# TTLs (seconds). Prices ~5 min, news 30–60 min, profile ~weekly.
-TTL_QUOTE = 5 * 60
+# TTLs (seconds). Prices ~10 min, news 30–60 min, profile ~weekly.
+# 10 minutes keeps an 80-stock cold start from refreshing quotes before it finishes.
+TTL_QUOTE = 10 * 60
 TTL_PROFILE = 7 * 24 * 60 * 60
 TTL_NEWS = 45 * 60
 TTL_EARNINGS = 7 * 24 * 60 * 60

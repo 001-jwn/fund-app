@@ -45,7 +45,7 @@ def collab_signals_enabled() -> bool:
 
 
 def active_seed_tickers() -> frozenset[str]:
-    """The 31 active seed tickers. Collaborative lifts never leave this set."""
+    """The active seed tickers. Collaborative lifts never leave this set."""
     global _SEEDS
     if _SEEDS is None:
         _SEEDS = _load_active_seed_tickers()

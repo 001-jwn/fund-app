@@ -1,4 +1,4 @@
-"""BE5-1: snapshot liked_price, report the move since the like, and leave card copy empty.
+"""BE5-1: snapshot liked_price and report the move since the like.
 
 Prices below are fixtures, not market data. These tests do not call Finnhub or SEC.
 """
@@ -292,7 +292,10 @@ def test_pre_m5_database_keeps_existing_likes_null(tmp_path, monkeypatch):
             assert item["pct_since_liked"] is None
             assert item["price_available"] is True
             assert item["current_price"] == price
-            _assert_empty_copy(item)
+            assert item["sparkline_points"] == []
+            assert item["how_they_make_money"]
+            assert item["bull_case"]
+            assert item["bear_case"]
 
         _set_company("MSFT", **_quote(80.0))
         _like(client, "pre-m5", "MSFT")
@@ -585,7 +588,7 @@ def test_cards_and_matches_include_empty_insight_fields(client, monkeypatch):
     body = cards.json()["cards"]
     assert body
     for item in body:
-        _assert_empty_copy(item)
+        assert isinstance(item["sparkline_points"], list)
         assert "liked_price" not in item
         assert "pct_since_liked" not in item
         assert set(item) == set(CardOut.model_fields)
@@ -593,7 +596,8 @@ def test_cards_and_matches_include_empty_insight_fields(client, monkeypatch):
     _set_company("NVDA", **_quote(100.0))
     _like(client, user_id, "NVDA")
     match = _match(client, user_id, "NVDA")
-    _assert_empty_copy(match)
+    assert match["sparkline_points"] == []
+    assert match["how_they_make_money"]
     assert match["liked_price"] == 100.0
     assert match["pct_since_liked"] == 0.0
     assert set(match) == set(MatchOut.model_fields)
