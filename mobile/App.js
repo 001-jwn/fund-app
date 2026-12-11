@@ -49,6 +49,7 @@ import {
 import { SWIPE_DISTANCE_FRACTION, swipeDecision } from "./swipeDecision";
 import {
   APPEARANCE,
+  CANONICAL_INTERESTS,
   INTERESTS_STORAGE_KEY,
   THEME_STORAGE_KEY,
   categoryGradient,
@@ -75,13 +76,6 @@ const LOAD_ERROR = {
   matches: "Couldn't load your matches. Try again.",
   updates: "Couldn't load your updates. Try again.",
 };
-
-const INTERESTS = [
-  { id: "gaming", label: "Gaming" },
-  { id: "travel", label: "Travel" },
-  { id: "music", label: "Music" },
-  { id: "automobile", label: "Automobile" },
-];
 
 const THEME_OPTIONS = [
   { id: "auto", label: "Auto" },
@@ -142,8 +136,24 @@ function createStyles(colors, appearance) {
     banner: { marginVertical: 8, fontSize: 16, color: colors.text },
     error: { color: colors.error, fontWeight: "700", fontSize: 16, marginVertical: 8 },
     state: { marginTop: 8 },
-    choice: { borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 12, marginVertical: 6 },
-    choiceText: { fontSize: 16, color: colors.text },
+    interestGrid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      marginTop: 4,
+      marginBottom: 8,
+    },
+    interestCell: { width: "50%", padding: 5 },
+    choice: {
+      flexGrow: 1,
+      minHeight: 52,
+      borderWidth: 2,
+      borderRadius: 999,
+      paddingVertical: 12,
+      paddingHorizontal: 10,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    choiceText: { fontSize: 15, fontWeight: "600", lineHeight: 20, color: colors.text, textAlign: "center" },
     deck: { marginTop: 4 },
     peek: {
       height: 15,
@@ -1096,23 +1106,33 @@ export default function App() {
               <View>
                 <Text style={styles.heading}>What are you into?</Text>
                 <Text style={styles.subtitle}>Pick one or more. You can change this later by starting over.</Text>
-                {INTERESTS.map((interest) => {
-                  const selected = picked.includes(interest.id);
-                  const accent = categoryGradient(interest.label, appearance).accent;
-                  return (
-                    <Pressable
-                      key={interest.id}
-                      onPress={() => toggleInterest(interest.id)}
-                      accessibilityRole="checkbox"
-                      accessibilityState={{ checked: selected }}
-                      style={[styles.choice, { borderColor: selected ? accent : colors.cardBorder, backgroundColor: colors.card }]}
-                    >
-                      <Text style={styles.choiceText}>
-                        {selected ? "[x]" : "[ ]"} {interest.label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+                <View style={styles.interestGrid}>
+                  {CANONICAL_INTERESTS.map((interest) => {
+                    const selected = picked.includes(interest.id);
+                    const accent = categoryGradient(interest.id, appearance).accent;
+                    return (
+                      <View key={interest.id} style={styles.interestCell}>
+                        <Pressable
+                          onPress={() => toggleInterest(interest.id)}
+                          accessibilityRole="checkbox"
+                          accessibilityState={{ checked: selected }}
+                          accessibilityLabel={interest.label}
+                          style={[
+                            styles.choice,
+                            {
+                              borderColor: selected ? accent : colors.cardBorder,
+                              backgroundColor: selected
+                                ? mixHex(colors.card, accent, appearance === "night" ? 0.34 : 0.16)
+                                : colors.card,
+                            },
+                          ]}
+                        >
+                          <Text style={styles.choiceText}>{interest.label}</Text>
+                        </Pressable>
+                      </View>
+                    );
+                  })}
+                </View>
                 <Action label="Start" primary onPress={start} disabled={busy} />
               </View>
             ) : null}

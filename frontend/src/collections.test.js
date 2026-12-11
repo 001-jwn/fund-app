@@ -140,7 +140,7 @@ function payload() {
           collection({
             id: "moving",
             name: "Should not appear",
-            subtitle: "Outside the four interests.",
+            subtitle: "Outside the canonical interests.",
             items: [item({ ticker: "AAPL", name: "Apple", fact_line: "Should not appear." })],
           }),
         ],

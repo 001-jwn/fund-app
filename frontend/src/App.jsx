@@ -31,11 +31,13 @@ import {
   showLiveDataBanner,
 } from "./cardText";
 import {
+  CANONICAL_INTERESTS,
   INTERESTS_STORAGE_KEY,
   THEME_STORAGE_KEY,
   categoryGradient,
   categoryKicker,
   filledText,
+  mixHex,
   monogramLetter,
   parseStoredInterests,
   priceChangeColor,
@@ -56,13 +58,6 @@ const LOAD_ERROR = {
   matches: "Couldn't load your matches. Try again.",
   updates: "Couldn't load your updates. Try again.",
 };
-
-const INTERESTS = [
-  { id: "gaming", label: "Gaming" },
-  { id: "travel", label: "Travel" },
-  { id: "music", label: "Music" },
-  { id: "automobile", label: "Automobile" },
-];
 
 const THEME_OPTIONS = [
   { id: "auto", label: "Auto" },
@@ -690,24 +685,32 @@ export default function App() {
         <section>
           <h2>What are you into?</h2>
           <p className="subtitle">Pick one or more. You can change this later by starting over.</p>
-          {INTERESTS.map((interest) => {
-            const selected = picked.includes(interest.id);
-            const accent = categoryGradient(interest.label, appearance).accent;
-            return (
-              <label
-                key={interest.id}
-                className="interest"
-                style={selected ? { borderColor: accent } : undefined}
-              >
-                <input
-                  type="checkbox"
-                  checked={picked.includes(interest.id)}
-                  onChange={() => toggleInterest(interest.id)}
-                />{" "}
-                {interest.label}
-              </label>
-            );
-          })}
+          <div className="interest-grid">
+            {CANONICAL_INTERESTS.map((interest) => {
+              const selected = picked.includes(interest.id);
+              const accent = categoryGradient(interest.id, appearance).accent;
+              const chip = selected
+                ? {
+                    borderColor: accent,
+                    background: mixHex(
+                      appearance === "night" ? "#111318" : "#FFFFFF",
+                      accent,
+                      appearance === "night" ? 0.34 : 0.16,
+                    ),
+                  }
+                : undefined;
+              return (
+                <label key={interest.id} className="interest" style={chip}>
+                  <input
+                    type="checkbox"
+                    checked={selected}
+                    onChange={() => toggleInterest(interest.id)}
+                  />
+                  <span>{interest.label}</span>
+                </label>
+              );
+            })}
+          </div>
           <button type="button" className="primary" onClick={start} disabled={busy}>
             Start
           </button>

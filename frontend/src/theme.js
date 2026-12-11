@@ -93,11 +93,12 @@ export const APPEARANCE = {
   },
 };
 
-// ids are the locked canonical slugs. Labels are what the card shows.
+// ids are the locked canonical slugs, in the order onboarding shows them.
+// Labels are what the card and living collections show.
 const CATALOG = [
-  { id: "music", label: "Music", day: ["#F97316", "#DC4C13"], night: ["#C2410C", "#7C2D12"] },
   { id: "gaming", label: "Gaming", day: ["#6366F1", "#4F46E5"], night: ["#4338CA", "#312E81"] },
   { id: "travel", label: "Travel", day: ["#0284C7", "#0369A1"], night: ["#0369A1", "#0C4A6E"] },
+  { id: "music", label: "Music", day: ["#F97316", "#DC4C13"], night: ["#C2410C", "#7C2D12"] },
   { id: "automobile", label: "Automobile", day: ["#DC2626", "#B91C1C"], night: ["#991B1B", "#7F1D1D"] },
   { id: "food_drink", label: "Food & Drink", day: ["#D97706", "#B45309"], night: ["#92400E", "#78350F"] },
   { id: "tech_ai", label: "Tech & AI", day: ["#0D9488", "#0F766E"], night: ["#115E59", "#134E4A"] },
@@ -108,6 +109,8 @@ const CATALOG = [
 ];
 
 export const CATEGORY_LABELS = CATALOG.map((item) => item.label);
+
+export const CANONICAL_INTERESTS = CATALOG.map(({ id, label }) => ({ id, label }));
 
 const FALLBACK_CATEGORY = {
   id: "company",
