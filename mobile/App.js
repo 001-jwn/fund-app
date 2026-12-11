@@ -23,10 +23,13 @@ import {
   updatesFrom,
   updatesNavLabel,
 } from "./alertView";
+import CollectionsSection from "./Collections";
+import { collectionsAfterFailure } from "./collectionsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
   dislikeCompany,
   getCards,
+  getCollections,
   getHealth,
   getMatches,
   getUpdates,
@@ -315,6 +318,10 @@ export default function App() {
   const [loadError, setLoadError] = useState("");
   const [loadErrorScreen, setLoadErrorScreen] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [collections, setCollections] = useState(null);
+  const [collectionsLoading, setCollectionsLoading] = useState(false);
+  const [collectionsError, setCollectionsError] = useState(false);
+  const [collectionsReloadKey, setCollectionsReloadKey] = useState(0);
   const updatesFetchId = useRef(0);
   const userIdRef = useRef(userId);
   userIdRef.current = userId;
@@ -331,6 +338,11 @@ export default function App() {
     setLoadErrorScreen("");
     setError("");
     setReloadKey((value) => value + 1);
+  }
+
+  function retryCollections() {
+    setCollectionsError(false);
+    setCollectionsReloadKey((value) => value + 1);
   }
 
   function failLoad(which, err) {
@@ -414,6 +426,29 @@ export default function App() {
       cancelled = true;
     };
   }, [ready, screen, userId, reloadKey]);
+
+  useEffect(() => {
+    if (!ready || screen !== "swipe" || !userId) return undefined;
+    let cancelled = false;
+    setCollectionsLoading(true);
+    setCollectionsError(false);
+    getCollections(userId)
+      .then((data) => {
+        if (!cancelled) setCollections(data);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        const next = collectionsAfterFailure(err);
+        if (next.data) setCollections(next.data);
+        setCollectionsError(next.error);
+      })
+      .finally(() => {
+        if (!cancelled) setCollectionsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, screen, userId, reloadKey, collectionsReloadKey]);
 
   useEffect(() => {
     if (!ready || screen !== "matches" || !userId) return undefined;
@@ -571,6 +606,9 @@ export default function App() {
     setLoading(false);
     setLoadError("");
     setLoadErrorScreen("");
+    setCollections(null);
+    setCollectionsLoading(false);
+    setCollectionsError(false);
     setPicked([]);
     setScreen("onboarding");
     setError(message || "");
@@ -639,6 +677,7 @@ export default function App() {
         }
       } else {
         await dislikeCompany(userId, ticker);
+        setCollectionsReloadKey((value) => value + 1);
         const rest = queueNow.slice(1);
         if (rest.length < 3) {
           const data = await getCards(userId, 10);
@@ -757,6 +796,15 @@ export default function App() {
                   </View>
                 </SwipeableCard>
               ) : null}
+              <CollectionsSection
+                data={collections}
+                loading={collectionsLoading}
+                error={collectionsError}
+                cardsError={Boolean(screenLoadError)}
+                onRetry={retryCollections}
+                styles={styles}
+                onLinkError={setError}
+              />
             </View>
           ) : null}
 
