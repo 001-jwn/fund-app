@@ -67,7 +67,7 @@ THEME_INTEREST = {
     "auto_parts": "automobile",
 }
 
-# CardOut is unchanged: these keys, and no rank or sub_theme field.
+# Public card keys. rank_score and sub_theme stay off the response.
 CARD_KEYS = {
     "ticker",
     "company_name",
@@ -90,6 +90,10 @@ CARD_KEYS = {
     "interest",
     "logo_url",
     "because_liked",
+    "how_they_make_money",
+    "bull_case",
+    "bear_case",
+    "sparkline_points",
 }
 
 NY = ZoneInfo("America/New_York")

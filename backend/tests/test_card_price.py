@@ -54,7 +54,7 @@ def _assert_same_price_fields(card, match):
     assert match["current_price"] is None
     assert match["price_change_percent"] is None
     assert match["price_available"] is False
-    assert set(match) == set(card) | {"matched_at"}
+    assert set(match) == set(card) | {"matched_at", "liked_price", "pct_since_liked"}
     for key, value in card.items():
         assert match[key] == value
     assert match["matched_at"]

@@ -102,6 +102,7 @@ def init_db() -> None:
     Base.metadata.create_all(ENGINE)
     _add_missing_company_columns()
     _add_missing_sec_filing_columns()
+    _add_missing_like_columns()
 
 
 # Columns added after the first release. create_all does not alter an existing table.
@@ -170,6 +171,31 @@ def _add_missing_sec_filing_columns() -> None:
             if name in present:
                 continue
             conn.exec_driver_sql(f"ALTER TABLE sec_filings ADD COLUMN {name} {column_type}")
+
+
+# Columns added for the like-price snapshot. create_all does not alter an existing table.
+_MISSING_LIKE_COLUMNS = (
+    ("liked_price", "FLOAT"),
+)
+
+
+def _add_missing_like_columns() -> None:
+    """Add like columns on a SQLite file created before them.
+
+    Do not drop or recreate the table. Rows already in the file stay, and
+    liked_price stays NULL until a new like snapshots a cached price.
+    """
+    if ENGINE is None or ENGINE.dialect.name != "sqlite":
+        return
+    with ENGINE.begin() as conn:
+        rows = conn.exec_driver_sql("PRAGMA table_info(likes)").fetchall()
+        if not rows:
+            return
+        present = {row[1] for row in rows}
+        for name, column_type in _MISSING_LIKE_COLUMNS:
+            if name in present:
+                continue
+            conn.exec_driver_sql(f"ALTER TABLE likes ADD COLUMN {name} {column_type}")
 
 
 def get_db() -> Generator[Session, None, None]:

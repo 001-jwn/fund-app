@@ -95,6 +95,11 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         "why_line": link.why_line,
         "interest": link.interest,
         "logo_url": company.logo_url or None,
+        # Card copy and the sparkline stay empty until they are filled in.
+        "how_they_make_money": None,
+        "bull_case": None,
+        "bear_case": None,
+        "sparkline_points": [],
     }
 
 

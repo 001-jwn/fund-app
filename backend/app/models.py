@@ -70,6 +70,10 @@ class Like(Base):
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
     ticker: Mapped[str] = mapped_column(ForeignKey("companies.ticker"), primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # Nullable. Older fund.db files gain this column at startup. NULL means the
+    # like was saved before a price was snapshotted, or the cached price was
+    # missing or not a positive finite number.
+    liked_price: Mapped[float | None] = mapped_column(Float, nullable=True)
 
 
 class Dislike(Base):
