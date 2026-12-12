@@ -200,6 +200,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: var(--space-sm);
 }
@@ -812,4 +813,176 @@ button.discover-liked {
 
 .discover-result > button {
   margin-top: var(--space-sm);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+button.alerts-entry {
+  background: transparent;
+  border: 1px solid var(--switch-border);
+  color: var(--secondary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(26, 23, 20, 0.45);
+}
+
+.sheet {
+  width: min(560px, 100%);
+  max-height: min(86vh, 680px);
+  overflow: auto;
+  background: var(--canvas);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 16px 16px 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheet-title,
+.quiet-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.quiet-title {
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+button.sheet-close {
+  background: transparent;
+  border: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 2px;
+}
+
+button.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+
+button.pref-row:disabled {
+  opacity: 0.42;
+}
+
+.pref-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pref-help,
+.quiet-help,
+.calm-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.knob-track {
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--deck-peek);
+  padding: 3px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.pref-row.on .knob-track {
+  background: var(--like);
+  justify-content: flex-end;
+}
+
+.knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.quiet-label {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button.pill {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+}
+
+button.pill.on {
+  background: var(--switch-active-bg);
+  border-color: var(--switch-active-bg);
+  color: var(--switch-active-text);
+}
+
+.status-note {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.calm-note {
+  margin-top: 12px;
+}
+
+button.sheet-retry {
+  margin-top: 16px;
 }

@@ -1,4 +1,4 @@
-const BASE = "/api";
+import { normalizeApiBase, preferencesPutBody } from "./alertsView.js";
 
 export const NETWORK_ERROR = "Can't reach the server right now. Check your connection and try again.";
 
@@ -48,10 +48,25 @@ function errorFromResponse(status, body) {
   return error;
 }
 
+function readViteApiUrl() {
+  try {
+    const value = import.meta.env && import.meta.env.VITE_API_URL;
+    return typeof value === "string" ? value : "";
+  } catch (_err) {
+    return "";
+  }
+}
+
+// A hosted origin when VITE_API_URL is set. Blank falls back to the Vite /api proxy.
+export function webApiBase(configured = readViteApiUrl()) {
+  return normalizeApiBase(configured) || "/api";
+}
+
 async function request(path, options = {}) {
+  const base = webApiBase();
   let response;
   try {
-    response = await fetch(`${BASE}${path}`, {
+    response = await fetch(`${base}${path}`, {
       ...options,
       headers: {
         "Content-Type": "application/json",
@@ -153,4 +168,29 @@ export function discoverBarcode(code, userId) {
   const path = `/discover/barcode/${encodeURIComponent(code == null ? "" : String(code))}`;
   const query = params.toString();
   return request(query ? `${path}?${query}` : path);
+}
+
+export function getNotificationPreferences(userId) {
+  const params = new URLSearchParams({ user_id: userId == null ? "" : String(userId) });
+  return request(`/notifications/preferences?${params.toString()}`);
+}
+
+export function putNotificationPreferences(userId, patch) {
+  return request("/notifications/preferences", {
+    method: "PUT",
+    body: JSON.stringify(preferencesPutBody(userId, patch)),
+  });
+}
+
+// Resolves without a request when no token is available. Never asks for permission.
+export function registerPushToken(userId, expoPushToken) {
+  const user = typeof userId === "string" ? userId.trim() : "";
+  const token = typeof expoPushToken === "string" ? expoPushToken.trim() : "";
+  if (!user || !token) {
+    return Promise.resolve({ ok: true, user_id: user, registered: false });
+  }
+  return request("/notifications/register", {
+    method: "POST",
+    body: JSON.stringify({ user_id: user, expo_push_token: token }),
+  });
 }

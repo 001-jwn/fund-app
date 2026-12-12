@@ -1,15 +1,15 @@
-// Phone copy of frontend/src/api.js.
+// Phone copy of the request helpers in frontend/src/api.js.
 // The website calls "/api" and Vite forwards that to the backend.
 // This app calls the backend directly. EXPO_PUBLIC_API_URL is the full
-// origin, for example http://192.168.1.20:8000. Set it in mobile/.env.
-// This file never reads an API key.
+// origin, for example https://your-service.onrender.com. Set it in mobile/.env.
+// When that value is blank, Expo Go uses the dev host on port 8000,
+// then http://localhost:8000. This file never reads an API key.
+
+import { normalizeApiBase, preferencesPutBody, resolveDevApiBase } from "./alertsView.js";
 
 export const NETWORK_ERROR = "Can't reach the server right now. Check your connection and try again.";
 
 export const GENERIC_ERROR = "Something went wrong. Try again.";
-
-export const ADDRESS_ERROR =
-  "The server address isn't set. In mobile/.env, set EXPO_PUBLIC_API_URL to your Mac, then start Expo again.";
 
 const CODE_FALLBACKS = {
   not_found: "We couldn't find that. Please try again.",
@@ -19,8 +19,58 @@ const CODE_FALLBACKS = {
   server_error: GENERIC_ERROR,
 };
 
-function serverBase() {
-  return (process.env.EXPO_PUBLIC_API_URL || "").replace(/\/$/, "");
+function hostUriFromNative(native) {
+  if (!native || typeof native !== "object") return "";
+  let manifest = native.manifest;
+  if (typeof manifest === "string") {
+    try {
+      manifest = JSON.parse(manifest);
+    } catch (_err) {
+      manifest = null;
+    }
+  }
+  const extra = manifest && manifest.extra && typeof manifest.extra === "object" ? manifest.extra : null;
+  const client = extra && extra.expoClient && typeof extra.expoClient === "object" ? extra.expoClient : null;
+  const go = extra && extra.expoGo && typeof extra.expoGo === "object" ? extra.expoGo : null;
+  const candidates = [
+    client && client.hostUri,
+    manifest && manifest.hostUri,
+    go && go.debuggerHost,
+    native.experienceUrl,
+  ];
+  for (const value of candidates) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+// Expo Go installs ExponentConstants on the runtime global. Reading it
+// never prompts and never throws into the app. Node tests have no global.
+function readExpoHostUri() {
+  try {
+    const modules = globalThis.expo && globalThis.expo.modules;
+    const native = modules && modules.ExponentConstants;
+    return hostUriFromNative(native);
+  } catch (_err) {
+    return "";
+  }
+}
+
+// Hosted origin first. Blank falls back to the Expo dev host, then localhost.
+export function phoneApiBase(overrides) {
+  const options = overrides && typeof overrides === "object" ? overrides : {};
+  const configured = Object.prototype.hasOwnProperty.call(options, "configured")
+    ? options.configured
+    : process.env.EXPO_PUBLIC_API_URL;
+  const fromEnv = normalizeApiBase(configured);
+  const hostUri = fromEnv
+    ? ""
+    : (Object.prototype.hasOwnProperty.call(options, "hostUri") ? options.hostUri : readExpoHostUri());
+  return resolveDevApiBase({
+    configured,
+    hostUri,
+    localFallback: "http://localhost:8000",
+  });
 }
 
 // Today's errors are {"detail": string}. Newer errors add "code".
@@ -60,14 +110,7 @@ function errorFromResponse(status, body) {
 }
 
 async function request(path, options = {}) {
-  const base = serverBase();
-  if (!base) {
-    const error = new Error(ADDRESS_ERROR);
-    error.network = false;
-    error.specific = true;
-    throw error;
-  }
-
+  const base = phoneApiBase();
   let response;
   try {
     response = await fetch(`${base}${path}`, {
@@ -172,4 +215,30 @@ export function discoverBarcode(code, userId) {
   const path = `/discover/barcode/${encodeURIComponent(code == null ? "" : String(code))}`;
   const query = params.toString();
   return request(query ? `${path}?${query}` : path);
+}
+
+export function getNotificationPreferences(userId) {
+  const params = new URLSearchParams({ user_id: userId == null ? "" : String(userId) });
+  return request(`/notifications/preferences?${params.toString()}`);
+}
+
+export function putNotificationPreferences(userId, patch) {
+  return request("/notifications/preferences", {
+    method: "PUT",
+    body: JSON.stringify(preferencesPutBody(userId, patch)),
+  });
+}
+
+// Expo Go on iPhone has no remote push token here. An empty token is a no-op
+// and does not ask for notification permission.
+export function registerPushToken(userId, expoPushToken) {
+  const user = typeof userId === "string" ? userId.trim() : "";
+  const token = typeof expoPushToken === "string" ? expoPushToken.trim() : "";
+  if (!user || !token) {
+    return Promise.resolve({ ok: true, user_id: user, registered: false });
+  }
+  return request("/notifications/register", {
+    method: "POST",
+    body: JSON.stringify({ user_id: user, expo_push_token: token }),
+  });
 }

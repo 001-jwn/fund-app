@@ -25,6 +25,8 @@ import {
   updatesFrom,
   updatesNavLabel,
 } from "./alertView";
+import { ALERTS_ENTRY_LABEL } from "./alertsView";
+import CalmAlerts from "./CalmAlerts";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
 import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
@@ -93,6 +95,15 @@ function loadErrorMessage(screenName, err) {
   return LOAD_ERROR[screenName] || LOAD_ERROR.updates;
 }
 
+function liveQuoteMode(health) {
+  if (!health || typeof health !== "object") return "off";
+  for (const [key, value] of Object.entries(health)) {
+    if (key === "status") continue;
+    if (value === "on" || value === "off") return value;
+  }
+  return "off";
+}
+
 function createStyles(colors, appearance) {
   const night = appearance === "night";
   return StyleSheet.create({
@@ -106,8 +117,19 @@ function createStyles(colors, appearance) {
       paddingBottom: 8,
       gap: 12,
     },
+    brandBlock: { flex: 1, minWidth: 0 },
     brand: { fontSize: 22, fontWeight: "700", color: colors.text },
     tagline: { fontSize: 12, color: colors.secondary, marginTop: 2 },
+    headerActions: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 0 },
+    alertsEntry: {
+      borderWidth: 1,
+      borderColor: colors.switchBorder,
+      borderRadius: 999,
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      backgroundColor: "transparent",
+    },
+    alertsEntryText: { fontSize: 12, fontWeight: "700", color: colors.secondary },
     switcher: {
       flexDirection: "row",
       alignItems: "center",
@@ -719,7 +741,8 @@ export default function App() {
   const [scrollEnabled, setScrollEnabled] = useState(true);
   const swipeScrollRef = useRef(null);
   const [error, setError] = useState("");
-  const [finnhub, setFinnhub] = useState("off");
+  const [liveQuotes, setLiveQuotes] = useState("off");
+  const [alertsOpen, setAlertsOpen] = useState(false);
   const [unliking, setUnliking] = useState("");
   const swipeLock = useRef(false);
   const appearance = resolveAppearance(themeMode, systemScheme);
@@ -796,14 +819,11 @@ export default function App() {
     let cancelled = false;
     getHealth()
       .then((health) => {
-        if (!cancelled) setFinnhub(health.finnhub || "off");
+        if (!cancelled) setLiveQuotes(liveQuoteMode(health));
       })
-      .catch((err) => {
+      .catch(() => {
         if (cancelled) return;
-        setFinnhub("off");
-        if (!process.env.EXPO_PUBLIC_API_URL) {
-          setError(err.message);
-        }
+        setLiveQuotes("off");
       });
     return () => {
       cancelled = true;
@@ -985,7 +1005,7 @@ export default function App() {
   const current = queue[0];
 
   useEffect(() => {
-    if (screen !== "swipe" || !userId || finnhub !== "on" || !current) return undefined;
+    if (screen !== "swipe" || !userId || liveQuotes !== "on" || !current) return undefined;
     const newsSettled = current.news_available || current.news_status === "none";
     if (current.price_available && newsSettled && current.logo_url) return undefined;
     const ticker = current.ticker;
@@ -999,7 +1019,7 @@ export default function App() {
         .catch(() => {});
     }, 8000);
     return () => clearInterval(timer);
-  }, [screen, userId, finnhub, current]);
+  }, [screen, userId, liveQuotes, current]);
 
   async function forgetUser(message) {
     await AsyncStorage.removeItem(USER_KEY);
@@ -1022,6 +1042,7 @@ export default function App() {
     setCollectionsLoading(false);
     setCollectionsError(false);
     setPicked([]);
+    setAlertsOpen(false);
     setScreen("onboarding");
     setError(message || "");
   }
@@ -1146,11 +1167,24 @@ export default function App() {
         <SafeAreaView style={styles.screen} edges={["top", "bottom", "left", "right"]}>
           <StatusBar style={appearance === "night" ? "light" : "dark"} />
           <View style={styles.topBar}>
-            <View>
+            <View style={styles.brandBlock}>
               <Text style={styles.brand}>fun(d)</Text>
               <Text style={styles.tagline}>better information, simply</Text>
             </View>
-            <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+            <View style={styles.headerActions}>
+              {userId ? (
+                <Pressable
+                  onPress={() => setAlertsOpen(true)}
+                  style={styles.alertsEntry}
+                  accessibilityRole="button"
+                  accessibilityLabel={ALERTS_ENTRY_LABEL}
+                  hitSlop={8}
+                >
+                  <Text style={styles.alertsEntryText}>{ALERTS_ENTRY_LABEL}</Text>
+                </Pressable>
+              ) : null}
+              <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+            </View>
           </View>
           <ScrollView
             ref={swipeScrollRef}
@@ -1350,6 +1384,12 @@ export default function App() {
               />
             </View>
           ) : null}
+          <CalmAlerts
+            open={alertsOpen}
+            userId={userId}
+            appearance={appearance}
+            onClose={() => setAlertsOpen(false)}
+          />
         </SafeAreaView>
       </SafeAreaProvider>
     </ThemeContext.Provider>

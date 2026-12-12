@@ -8,6 +8,8 @@ import {
   updatesFrom,
   updatesNavLabel,
 } from "./alertView";
+import { ALERTS_ENTRY_LABEL } from "./alertsView";
+import CalmAlerts from "./CalmAlerts";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
 import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
@@ -91,6 +93,15 @@ function currentSystemScheme() {
 function loadErrorMessage(screenName, err) {
   if (err && (err.network || err.specific) && err.message) return err.message;
   return LOAD_ERROR[screenName] || LOAD_ERROR.updates;
+}
+
+function liveQuoteMode(health) {
+  if (!health || typeof health !== "object") return "off";
+  for (const [key, value] of Object.entries(health)) {
+    if (key === "status") continue;
+    if (value === "on" || value === "off") return value;
+  }
+  return "off";
 }
 
 function NewsBlock({ card }) {
@@ -308,7 +319,8 @@ export default function App() {
   userIdRef.current = userId;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [finnhub, setFinnhub] = useState("off");
+  const [liveQuotes, setLiveQuotes] = useState("off");
+  const [alertsOpen, setAlertsOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [unliking, setUnliking] = useState("");
   const appearance = resolveAppearance(themeMode, systemScheme);
@@ -356,10 +368,10 @@ export default function App() {
     let cancelled = false;
     getHealth()
       .then((health) => {
-        if (!cancelled) setFinnhub(health.finnhub || "off");
+        if (!cancelled) setLiveQuotes(liveQuoteMode(health));
       })
       .catch(() => {
-        if (!cancelled) setFinnhub("off");
+        if (!cancelled) setLiveQuotes("off");
       });
     return () => {
       cancelled = true;
@@ -541,7 +553,7 @@ export default function App() {
   const current = queue[0];
 
   useEffect(() => {
-    if (screen !== "swipe" || !userId || finnhub !== "on" || !current) return undefined;
+    if (screen !== "swipe" || !userId || liveQuotes !== "on" || !current) return undefined;
     const newsSettled = current.news_available || current.news_status === "none";
     if (current.price_available && newsSettled && current.logo_url) return undefined;
     const ticker = current.ticker;
@@ -555,7 +567,7 @@ export default function App() {
         .catch(() => {});
     }, 8000);
     return () => clearInterval(timer);
-  }, [screen, userId, finnhub, current]);
+  }, [screen, userId, liveQuotes, current]);
 
   function forgetUser(message) {
     localStorage.removeItem(USER_KEY);
@@ -579,6 +591,7 @@ export default function App() {
     setCollectionsError(false);
     setPicked([]);
     setConfirmReset(false);
+    setAlertsOpen(false);
     setScreen("onboarding");
     setError(message || "");
   }
@@ -696,7 +709,14 @@ export default function App() {
           <h1 className="brand">fun(d)</h1>
           <p className="tagline">better information, simply</p>
         </div>
-        <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+        <div className="top-actions">
+          {userId ? (
+            <button type="button" className="alerts-entry" onClick={() => setAlertsOpen(true)}>
+              {ALERTS_ENTRY_LABEL}
+            </button>
+          ) : null}
+          <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+        </div>
       </header>
 
       {userId ? (
@@ -921,6 +941,7 @@ export default function App() {
           <button type="button" className="texty" onClick={() => setConfirmReset(true)}>Start over</button>
         </div>
       ) : null}
+      <CalmAlerts open={alertsOpen} userId={userId} onClose={() => setAlertsOpen(false)} />
     </main>
   );
 }
