@@ -986,3 +986,76 @@ button.pill.on {
 button.sheet-retry {
   margin-top: 16px;
 }
+
+.broker-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 4px 0 12px;
+}
+
+button.broker-pill {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+.broker-menu {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 4px;
+  min-width: 220px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+.broker-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.broker-menu button[aria-selected="true"] {
+  background: var(--money-bg);
+  color: var(--money-kicker);
+  font-weight: 700;
+}
+
+.broker-open-block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+a.broker-open {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--link);
+  border: 1px solid var(--card-border);
+}
+
+.broker-note {
+  margin: 0;
+  color: var(--secondary);
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+}

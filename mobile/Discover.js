@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { Image, Linking, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { BrokerOpenButton } from "./BrokerControls";
 import { discoverBarcode, discoverSearch, likeCompany } from "./api";
+import { DEFAULT_BROKER_ID, isPublicDiscoverMatch } from "./brokers";
 import { PRICE_UNAVAILABLE, priceLine, safeLogoUrl } from "./cardText";
 import {
   DISCOVER_COPY,
@@ -314,6 +316,7 @@ export function DiscoverResults({
   model,
   results,
   appearance = "day",
+  brokerId = DEFAULT_BROKER_ID,
   renderCard,
   onLike,
   onSearchAnother,
@@ -321,6 +324,7 @@ export function DiscoverResults({
   onTryAgain,
   onScanAnother,
   likingTicker,
+  onLinkError,
   colors,
   styles,
 }) {
@@ -407,6 +411,14 @@ export function DiscoverResults({
                 <Text style={item.alreadyLiked ? styles.likedText : styles.primaryText}>{item.likeLabel}</Text>
               </Pressable>
             ) : null}
+            {isPublicDiscoverMatch(item) ? (
+              <BrokerOpenButton
+                brokerId={brokerId}
+                ticker={item.ticker}
+                appearance={appearance}
+                onError={onLinkError}
+              />
+            ) : null}
             {item.actionLabel ? (
               <Pressable onPress={onSearchAnother} accessibilityRole="button" style={styles.quiet}>
                 <Text style={styles.quietText}>{item.actionLabel}</Text>
@@ -419,7 +431,16 @@ export function DiscoverResults({
   );
 }
 
-export default function DiscoverScreen({ userId, likedTickers = [], onLiked, renderCard, appearance = "day", active = true }) {
+export default function DiscoverScreen({
+  userId,
+  likedTickers = [],
+  onLiked,
+  renderCard,
+  appearance = "day",
+  brokerId = DEFAULT_BROKER_ID,
+  onLinkError,
+  active = true,
+}) {
   const colors = APPEARANCE[appearance === "night" ? "night" : "day"];
   const styles = useMemo(() => createStyles(colors), [appearance]);
   const [permission, requestPermission] = useCameraPermissions();
@@ -703,7 +724,9 @@ export default function DiscoverScreen({ userId, likedTickers = [], onLiked, ren
         model={status === "ready" ? model : null}
         results={status === "ready" ? payloadResults(payload, origin) : []}
         appearance={appearance === "night" ? "night" : "day"}
+        brokerId={brokerId}
         renderCard={renderCard}
+        onLinkError={onLinkError}
         onLike={like}
         onSearchAnother={searchAnother}
         onSearchBrand={searchBrand}
