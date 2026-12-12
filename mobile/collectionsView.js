@@ -1,12 +1,18 @@
 // Same file in frontend/src and mobile. Keep the two copies identical.
 
+import { pillDisplayLabels } from "./interestPills.js";
 import { CANONICAL_INTERESTS } from "./theme.js";
 
 export const COLLECTIONS_LOADING = "Loading lists...";
 
 export const COLLECTIONS_ERROR = "Couldn't load these lists. Try again.";
 
-const INTERESTS = new Set(CANONICAL_INTERESTS.map((item) => item.label));
+// Canonical theme labels, plus each pill and theme-group display label.
+// "Tech" and "Sports" stay unknown and are still dropped.
+const INTERESTS = new Set([
+  ...CANONICAL_INTERESTS.map((item) => item.label),
+  ...pillDisplayLabels(),
+]);
 
 function textOf(value) {
   return typeof value === "string" ? value.trim() : "";
