@@ -153,29 +153,27 @@ def test_upgrade_from_80_preserves_users_likes_matches_and_promotes_curated(tmp_
     session.add(Like(user_id="upgrade-user", ticker="NVDA", liked_price=188.25))
     session.add(Match(user_id="upgrade-user", ticker="NVDA"))
     session.add(Dislike(user_id="upgrade-user", ticker="AMD"))
+    session.add(
+        Company(
+            ticker="CELH",
+            company_name="Discover Celsius",
+            status="active",
+            is_curated=False,
+        )
+    )
+    session.add(
+        Company(
+            ticker="ZZZZ",
+            company_name="Not In Catalog",
+            status="active",
+            is_curated=False,
+        )
+    )
+    session.flush()
+    session.add(Like(user_id="upgrade-user", ticker="CELH", liked_price=42.0))
+    session.add(Match(user_id="upgrade-user", ticker="CELH"))
     session.commit()
     session.close()
-
-    with ENGINE.begin() as connection:
-        connection.exec_driver_sql(
-            "ALTER TABLE companies ADD COLUMN is_curated INTEGER NOT NULL DEFAULT 1"
-        )
-        connection.exec_driver_sql(
-            "INSERT INTO companies (ticker, company_name, status, is_curated) "
-            "VALUES ('CELH', 'Discover Celsius', 'active', 0)"
-        )
-        connection.exec_driver_sql(
-            "INSERT INTO companies (ticker, company_name, status, is_curated) "
-            "VALUES ('ZZZZ', 'Not In Catalog', 'active', 0)"
-        )
-        connection.exec_driver_sql(
-            "INSERT INTO likes (user_id, ticker, created_at, liked_price) "
-            "VALUES ('upgrade-user', 'CELH', '2026-12-01 12:00:00', 42.0)"
-        )
-        connection.exec_driver_sql(
-            "INSERT INTO matches (user_id, ticker, created_at) "
-            "VALUES ('upgrade-user', 'CELH', '2026-12-01 12:00:00')"
-        )
 
     assert load_seed() == 160
     session = SessionLocal()
@@ -230,31 +228,41 @@ def test_upgrade_from_80_preserves_users_likes_matches_and_promotes_curated(tmp_
     with TestClient(create_app()) as client:
         health = client.get("/health")
         assert health.status_code == 200
-        assert health.json()["companies_seeded"] == 161
+        assert health.json()["companies_seeded"] == 160
         assert health.json()["db_backend"] == "sqlite"
 
     ENGINE.dispose()
 
 
-def test_health_companies_seeded_counts_active_companies(client):
-    from app.db import SessionLocal
-    from app.models import Company
+def test_health_companies_seeded_ignores_discover_saves(client, monkeypatch):
+    def boom(*_args, **_kwargs):
+        raise AssertionError("network call during discover like")
 
+    monkeypatch.setattr("urllib.request.urlopen", boom)
+    user_id = client.post("/onboarding", json={"interests": ["gaming"]}).json()["user_id"]
     first = client.get("/health")
     assert first.status_code == 200
     assert first.json()["companies_seeded"] == 160
 
-    session = SessionLocal()
-    session.add(
-        Company(
-            ticker="GONE",
-            company_name="Delisted Example",
-            status="delisted",
-        )
+    saved = client.post(
+        "/like",
+        json={"user_id": user_id, "ticker": "wen", "source": "discover", "current_price": 18.5},
     )
-    session.commit()
-    assert session.query(Company).count() == 161
-    session.close()
+    assert saved.status_code == 200, saved.text
+
+    from app.db import SessionLocal
+    from app.models import Company
+
+    session = SessionLocal()
+    try:
+        wendy = session.get(Company, "WEN")
+        assert wendy is not None
+        assert wendy.is_curated is False
+        assert wendy.status == "active"
+        assert session.query(Company).count() == 161
+        assert session.query(Company).filter(Company.is_curated.is_(True)).count() == 160
+    finally:
+        session.close()
 
     again = client.get("/health")
     assert again.json()["companies_seeded"] == 160

@@ -537,7 +537,10 @@ def search_brands(
         raise HTTPException(status_code=400, detail=BAD_REQUEST)
     view = _user_view(db, user_id)
     companies = (
-        db.query(Company).filter(Company.status == "active").order_by(Company.ticker.asc()).all()
+        db.query(Company)
+        .filter(Company.status == "active", Company.is_curated.is_(True))
+        .order_by(Company.ticker.asc())
+        .all()
     )
     hits = _search_hits(text, companies, limit)
     by_ticker = {company.ticker: company for company in companies}
@@ -1435,7 +1438,11 @@ def _fallback_lookup(
 
 
 def _active_companies(db: Session) -> dict[str, Company]:
-    rows = db.query(Company).filter(Company.status == "active").all()
+    rows = (
+        db.query(Company)
+        .filter(Company.status == "active", Company.is_curated.is_(True))
+        .all()
+    )
     return {company.ticker: company for company in rows}
 
 
@@ -1519,3 +1526,39 @@ def _hydrate_directory_quotes(db: Session, results: list[dict], skip_live: set[s
         price, pct = resolved[symbol]
         result["current_price"] = price
         result["price_change_percent"] = pct
+
+
+def other_public_for_ticker(ticker: str) -> DirectoryEntry | None:
+    """First directory row for this other_public ticker, or None."""
+    symbol = (ticker or "").strip().upper()
+    if not symbol:
+        return None
+    for entry in load_directory():
+        if entry.state == "other_public" and entry.ticker == symbol:
+            return entry
+    return None
+
+
+def private_name_hit(*values: str | None) -> bool:
+    """True when any value is a private brand, alias, parent, or ticker."""
+    forms: set[str] = set()
+    for value in values:
+        if not isinstance(value, str) or not value.strip():
+            continue
+        forms.add(value.strip().upper())
+        forms.update(_name_forms(value))
+    if not forms:
+        return False
+    private: set[str] = set()
+    for entry in load_directory():
+        if entry.state != "private":
+            continue
+        texts = [entry.brand, entry.parent_name, *entry.aliases]
+        if entry.ticker:
+            texts.append(entry.ticker)
+        for text in texts:
+            if not text:
+                continue
+            private.add(text.strip().upper())
+            private.update(_name_forms(text))
+    return bool(forms & private)

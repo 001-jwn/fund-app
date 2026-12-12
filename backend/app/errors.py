@@ -29,6 +29,8 @@ USER_NOT_FOUND = "We couldn't find your saved picks. Please choose your interest
 COMPANY_NOT_FOUND = "We couldn't find that company."
 COMPANY_NOT_ACTIVE = "That company isn't available right now."
 OUTSIDE_INTERESTS = "That company doesn't match the interests you picked."
+INVALID_TICKER = "That ticker isn't valid."
+PRIVATE_COMPANY = "That company is private and can't be saved."
 def _interest_choices(labels: tuple[str, ...]) -> str:
     if len(labels) == 1:
         return labels[0]
@@ -63,6 +65,8 @@ _ALLOWED_DETAILS = {
     COMPANY_NOT_FOUND,
     COMPANY_NOT_ACTIVE,
     OUTSIDE_INTERESTS,
+    INVALID_TICKER,
+    PRIVATE_COMPANY,
     UNKNOWN_INTEREST,
     PICK_ONE_INTEREST,
     *FALLBACKS.values(),

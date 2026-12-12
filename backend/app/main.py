@@ -94,16 +94,12 @@ def create_app() -> FastAPI:
 
 
 def _companies_seeded(session) -> int:
-    """Curated companies when that column exists, otherwise active companies.
+    """Curated companies only.
 
-    Discover can save a stock that is not in the curated catalog. Counting
-    `is_curated` keeps this number on the seeded catalog once the column
-    exists. Without the column, active companies are the seeded catalog.
+    A Discover like can store an active company with is_curated False.
+    Those rows stay out of this count.
     """
-    query = session.query(Company)
-    if hasattr(Company, "is_curated"):
-        return query.filter(Company.is_curated.is_(True)).count()
-    return query.filter(Company.status == "active").count()
+    return session.query(Company).filter(Company.is_curated.is_(True)).count()
 
 
 def _health() -> HealthOut:

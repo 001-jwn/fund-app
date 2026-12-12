@@ -14,7 +14,8 @@ import { BrokerOpenLink, BrokerPicker } from "./BrokerControls";
 import { BROKER_STORAGE_KEY, normalizeBrokerId } from "./brokers";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
-import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
+import { collectionsAfterFailure } from "./collectionsView";
+import { newsViewModel } from "./newsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
   dislikeCompany,
@@ -110,23 +111,22 @@ function NewsBlock({ card }) {
   if (card.news_status === "none") {
     return <p className="row">{card.news_message || "No recent news about this company yet."}</p>;
   }
-  if (!card.news_available || !card.latest_news_headline) {
+  const news = newsViewModel(card);
+  if (!news) {
     return <p className="row"><b>Latest news:</b> not available</p>;
   }
-  const url = safeNewsUrl(card.latest_news_url || card.news_url);
+  const body = (
+    <>
+      <p className="news-headline"><b>{news.headline}</b></p>
+      {news.meta ? <p className="news-meta">{news.meta}</p> : null}
+      {news.summary ? <p className="news-summary">{news.summary}</p> : null}
+    </>
+  );
+  if (!news.url) return <div className="news-block">{body}</div>;
   return (
-    <div className="row">
-      <p>
-        <b>Latest news:</b>{" "}
-        {url ? (
-          <a href={url} target="_blank" rel="noopener noreferrer">{card.latest_news_headline}</a>
-        ) : (
-          card.latest_news_headline
-        )}
-      </p>
-      {card.latest_news_summary ? <p>{card.latest_news_summary}</p> : null}
-      {card.news_date_label ? <p>{card.news_date_label}</p> : null}
-    </div>
+    <a className="news-block" href={news.url} target="_blank" rel="noopener noreferrer">
+      {body}
+    </a>
   );
 }
 
@@ -218,7 +218,7 @@ function SinceLiked({ card, appearance }) {
   );
 }
 
-export function CompanyCard({ card, showNews, children, appearance = "day", userInterests = [] }) {
+export function CompanyCard({ card, showNews, showQuarter = true, children, appearance = "day", userInterests = [] }) {
   const price = priceLine(card);
   const category = primaryCategory(card, userInterests);
   const gradient = categoryGradient(category, appearance);
@@ -259,10 +259,10 @@ export function CompanyCard({ card, showNews, children, appearance = "day", user
           </div>
         ) : null}
         {showNews ? <NewsBlock card={card} /> : null}
-        {showNews ? (
+        {showNews && showQuarter ? (
           <p className="row">{card.quarterly_summary || "Latest quarter: not available"}</p>
         ) : null}
-        {showNews ? (
+        {showNews && showQuarter ? (
           <p className="row">{card.quarter_label || "Last quarter: not available"}</p>
         ) : null}
         <WhyFooter card={card} />
@@ -299,6 +299,9 @@ export default function App() {
   const [systemScheme, setSystemScheme] = useState(currentSystemScheme);
   const [userInterests, setUserInterests] = useState(() => parseStoredInterests(readStored(INTERESTS_STORAGE_KEY)));
   const [brokerId, setBrokerId] = useState(() => normalizeBrokerId(readStored(BROKER_STORAGE_KEY)));
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [matchesPane, setMatchesPane] = useState("saved");
+  const [interestDraft, setInterestDraft] = useState([]);
   const [picked, setPicked] = useState([]);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -310,6 +313,7 @@ export default function App() {
   const [hasLikes, setHasLikes] = useState(null);
   const [helpers, setHelpers] = useState({ price: false, earnings: false });
   const [loading, setLoading] = useState(false);
+  const [updatesLoading, setUpdatesLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [loadErrorScreen, setLoadErrorScreen] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -415,7 +419,7 @@ export default function App() {
   }, [screen, userId, reloadKey]);
 
   useEffect(() => {
-    if (screen !== "swipe" || !userId) return undefined;
+    if (screen !== "categories" || !userId) return undefined;
     let cancelled = false;
     setCollectionsLoading(true);
     setCollectionsError(false);
@@ -436,6 +440,21 @@ export default function App() {
       cancelled = true;
     };
   }, [screen, userId, reloadKey, collectionsReloadKey]);
+
+  useEffect(() => {
+    if (screen !== "profile") return undefined;
+    setInterestDraft(userInterests);
+    return undefined;
+  }, [screen, userInterests]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    function onKey(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (screen !== "matches" || !userId) return undefined;
@@ -485,11 +504,11 @@ export default function App() {
   }, [userId]);
 
   useEffect(() => {
-    if (screen !== "updates" || !userId) return undefined;
+    if (screen !== "matches" || matchesPane !== "updates" || !userId) return undefined;
     const fetchId = ++updatesFetchId.current;
     let cancelled = false;
     const latest = () => fetchId === updatesFetchId.current && userIdRef.current === userId;
-    setLoading(true);
+    setUpdatesLoading(true);
     setLoadError("");
     setLoadErrorScreen("");
     setError("");
@@ -551,13 +570,13 @@ export default function App() {
           failLoad("updates", err);
         }
       } finally {
-        if (!cancelled && latest()) setLoading(false);
+        if (!cancelled && latest()) setUpdatesLoading(false);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [screen, userId, reloadKey]);
+  }, [screen, matchesPane, userId, reloadKey]);
 
   const current = queue[0];
 
@@ -599,8 +618,11 @@ export default function App() {
     setCollectionsLoading(false);
     setCollectionsError(false);
     setPicked([]);
+    setInterestDraft([]);
     setConfirmReset(false);
     setAlertsOpen(false);
+    setMenuOpen(false);
+    setMatchesPane("saved");
     setScreen("onboarding");
     setError(message || "");
   }
@@ -623,32 +645,62 @@ export default function App() {
     setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   }
 
-  async function start() {
-    if (picked.length === 0) {
+  function sameInterests(left, right) {
+    if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
+    const chosen = new Set(right);
+    return left.every((id) => chosen.has(id));
+  }
+
+  async function beginWithInterests(interests, nextScreen) {
+    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interests.includes(id));
+    if (next.length === 0) {
       setError("Pick at least one interest.");
       return;
     }
     setBusy(true);
     setError("");
     try {
-      const result = await onboard(picked);
+      const result = await onboard(next);
       localStorage.setItem(USER_KEY, result.user_id);
-      writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(picked));
+      writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(next));
       setAlerts([]);
       setDigest(null);
       setFilings(null);
+      setUpdates([]);
       setUnseenCount(0);
       setHasLikes(null);
       setHelpers({ price: false, earnings: false });
+      setMatches([]);
       setUserId(result.user_id);
-      setUserInterests(picked);
+      setUserInterests(next);
+      setInterestDraft(next);
       setQueue([]);
-      setScreen("swipe");
+      setScreen(nextScreen);
     } catch (err) {
       setError(err.message);
     } finally {
       setBusy(false);
     }
+  }
+
+  function start() {
+    beginWithInterests(picked, "swipe");
+  }
+
+  function saveInterests() {
+    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interestDraft.includes(id));
+    if (sameInterests(next, userInterests)) return;
+    beginWithInterests(interestDraft, "profile");
+  }
+
+  function toggleDraft(id) {
+    setInterestDraft((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  }
+
+  function openScreen(next) {
+    setScreen(next);
+    setMenuOpen(false);
+    setError("");
   }
 
   async function swipe(action) {
@@ -693,7 +745,9 @@ export default function App() {
   }
 
   const showBanner = showLiveDataBanner({ screen, card: current, matches });
-  const screenLoadError = loadErrorScreen === screen ? loadError : "";
+  const screenLoadError = screen === "matches"
+    ? ((matchesPane === "updates" ? loadErrorScreen === "updates" : loadErrorScreen === "matches") ? loadError : "")
+    : (loadErrorScreen === screen ? loadError : "");
 
   async function onDiscoverLiked(card) {
     const ticker = card && card.ticker;
@@ -714,51 +768,71 @@ export default function App() {
   return (
     <main>
       <header className="topbar">
-        <div>
-          <h1 className="brand">fun(d)</h1>
-          <p className="tagline">better information, simply</p>
-        </div>
-        <div className="top-actions">
+        <div className="top-lead">
           {userId ? (
-            <button type="button" className="alerts-entry" onClick={() => setAlertsOpen(true)}>
-              {ALERTS_ENTRY_LABEL}
+            <button
+              type="button"
+              className="menu-button"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+            >
+              ☰
             </button>
           ) : null}
-          <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+          <div>
+            <h1 className="brand">fun(d)</h1>
+            <p className="tagline">better information, simply</p>
+          </div>
         </div>
       </header>
 
-      {userId ? (
-        <nav className="tabbar">
+      {userId && menuOpen ? (
+        <div className="sidebar-root">
           <button
             type="button"
-            className={screen === "swipe" ? "active" : ""}
-            onClick={() => setScreen("swipe")}
-          >
-            Swipe
-          </button>
-          <button
-            type="button"
-            className={screen === "discover" ? "active" : ""}
-            onClick={() => setScreen("discover")}
-          >
-            Discover
-          </button>
-          <button
-            type="button"
-            className={screen === "matches" ? "active" : ""}
-            onClick={() => setScreen("matches")}
-          >
-            Matches
-          </button>
-          <button
-            type="button"
-            className={screen === "updates" ? "active" : ""}
-            onClick={() => setScreen("updates")}
-          >
-            {updatesNavLabel(unseenCount)}
-          </button>
-        </nav>
+            className="sidebar-backdrop"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          />
+          <nav className="sidebar" aria-label="Main">
+            <button
+              type="button"
+              className={screen === "swipe" ? "active" : ""}
+              onClick={() => openScreen("swipe")}
+            >
+              Swipe
+            </button>
+            <button
+              type="button"
+              className={screen === "discover" ? "active" : ""}
+              onClick={() => openScreen("discover")}
+            >
+              Discover
+            </button>
+            <button
+              type="button"
+              className={screen === "categories" ? "active" : ""}
+              onClick={() => openScreen("categories")}
+            >
+              Categories
+            </button>
+            <button
+              type="button"
+              className={screen === "matches" ? "active" : ""}
+              onClick={() => openScreen("matches")}
+            >
+              Matches
+            </button>
+            <button
+              type="button"
+              className={screen === "profile" ? "active" : ""}
+              onClick={() => openScreen("profile")}
+            >
+              Profile
+            </button>
+          </nav>
+        </div>
       ) : null}
 
       {confirmReset ? (
@@ -825,7 +899,7 @@ export default function App() {
             <div className="state">
               <p>No more companies right now for the interests you picked. Open Matches, or start over to pick different ones.</p>
               <div className="actions">
-                <button type="button" className="primary" onClick={() => setScreen("matches")}>Open Matches</button>
+                <button type="button" className="primary" onClick={() => openScreen("matches")}>Open Matches</button>
                 <button type="button" onClick={() => setConfirmReset(true)}>Start over</button>
               </div>
             </div>
@@ -856,11 +930,17 @@ export default function App() {
               </div>
             </div>
           ) : null}
+        </section>
+      ) : null}
+
+      {screen === "categories" ? (
+        <section>
+          <h2>Categories</h2>
           <CollectionsSection
             data={collections}
             loading={collectionsLoading}
             error={collectionsError}
-            cardsError={Boolean(screenLoadError)}
+            cardsError={false}
             onRetry={retryCollections}
           />
         </section>
@@ -889,69 +969,131 @@ export default function App() {
       {screen === "matches" ? (
         <section className="matches">
           <h2>Matches</h2>
-          <BrokerPicker brokerId={brokerId} onChange={chooseBroker} />
-          {loading ? <p>Loading matches...</p> : null}
-          {!loading && screenLoadError ? (
-            <div className="state">
-              <p>{screenLoadError}</p>
-              <button type="button" className="primary" onClick={retryLoad}>Try again</button>
-            </div>
-          ) : null}
-          {!loading && !screenLoadError && matches.length === 0 ? (
-            <div className="state">
-              <p>No matches yet. Swipe right or press Like to save a company here.</p>
-              <button type="button" className="primary" onClick={() => setScreen("swipe")}>Start swiping</button>
-            </div>
-          ) : null}
-          {!screenLoadError ? matches.map((match) => (
-            <CompanyCard
-              card={match}
-              showNews={false}
-              key={match.ticker}
-              appearance={appearance}
-              userInterests={userInterests}
+          <div className="switcher segment" role="tablist" aria-label="Matches">
+            <button
+              type="button"
+              className={matchesPane === "saved" ? "active" : ""}
+              aria-pressed={matchesPane === "saved"}
+              onClick={() => setMatchesPane("saved")}
             >
-              <BrokerOpenLink brokerId={brokerId} ticker={match.ticker} />
-              <button
-                type="button"
-                onClick={() => unlikeMatch(match.ticker)}
-                disabled={unliking === match.ticker}
-              >
-                Remove
-              </button>
-            </CompanyCard>
-          )) : null}
+              Saved
+            </button>
+            <button
+              type="button"
+              className={matchesPane === "updates" ? "active" : ""}
+              aria-pressed={matchesPane === "updates"}
+              onClick={() => setMatchesPane("updates")}
+            >
+              {updatesNavLabel(unseenCount)}
+            </button>
+          </div>
+          {matchesPane === "saved" ? (
+            <>
+              <BrokerPicker brokerId={brokerId} onChange={chooseBroker} />
+              {loading ? <p>Loading matches...</p> : null}
+              {!loading && screenLoadError ? (
+                <div className="state">
+                  <p>{screenLoadError}</p>
+                  <button type="button" className="primary" onClick={retryLoad}>Try again</button>
+                </div>
+              ) : null}
+              {!loading && !screenLoadError && matches.length === 0 ? (
+                <div className="state">
+                  <p>No matches yet. Swipe right or press Like to save a company here.</p>
+                  <button type="button" className="primary" onClick={() => openScreen("swipe")}>Start swiping</button>
+                </div>
+              ) : null}
+              {!screenLoadError ? matches.map((match) => (
+                <CompanyCard
+                  card={match}
+                  showNews={Boolean(match && (match.news_status === "none" || newsViewModel(match)))}
+                  showQuarter={false}
+                  key={match.ticker}
+                  appearance={appearance}
+                  userInterests={userInterests}
+                >
+                  <BrokerOpenLink brokerId={brokerId} ticker={match.ticker} />
+                  <button
+                    type="button"
+                    onClick={() => unlikeMatch(match.ticker)}
+                    disabled={unliking === match.ticker}
+                  >
+                    Unlike
+                  </button>
+                </CompanyCard>
+              )) : null}
+            </>
+          ) : (
+            <>
+              {updatesLoading ? <p>Loading updates...</p> : null}
+              {!updatesLoading && screenLoadError ? (
+                <div className="state">
+                  <p>{screenLoadError}</p>
+                  <button type="button" className="primary" onClick={retryLoad}>Try again</button>
+                </div>
+              ) : null}
+              {!updatesLoading && !screenLoadError ? (
+                <UpdatesFeed
+                  updates={updates}
+                  alerts={alerts}
+                  hasLikes={hasLikes}
+                  digest={digest}
+                  filings={filings}
+                  helpers={helpers}
+                  emptyAction={{ label: "Start swiping", onClick: () => openScreen("swipe") }}
+                />
+              ) : null}
+            </>
+          )}
         </section>
       ) : null}
 
-      {screen === "updates" ? (
-        <section>
-          <h2>Updates</h2>
-          {loading ? <p>Loading updates...</p> : null}
-          {!loading && screenLoadError ? (
-            <div className="state">
-              <p>{screenLoadError}</p>
-              <button type="button" className="primary" onClick={retryLoad}>Try again</button>
-            </div>
-          ) : null}
-          {!loading && !screenLoadError ? (
-            <UpdatesFeed
-              updates={updates}
-              alerts={alerts}
-              hasLikes={hasLikes}
-              digest={digest}
-              filings={filings}
-              helpers={helpers}
-              emptyAction={{ label: "Start swiping", onClick: () => setScreen("swipe") }}
-            />
-          ) : null}
+      {screen === "profile" ? (
+        <section className="profile">
+          <h2>Profile</h2>
+          <h3 className="profile-label">Interests</h3>
+          <p className="subtitle">These are the interests in your deck. Saving a new set starts a fresh deck.</p>
+          <div className="interest-grid">
+            {CANONICAL_INTERESTS.map((interest) => {
+              const selected = interestDraft.includes(interest.id);
+              const accent = categoryGradient(interest.id, appearance).accent;
+              const chip = selected
+                ? {
+                    borderColor: accent,
+                    background: mixHex(
+                      appearance === "night" ? "#111318" : "#FFFFFF",
+                      accent,
+                      appearance === "night" ? 0.34 : 0.16,
+                    ),
+                  }
+                : undefined;
+              return (
+                <label key={interest.id} className="interest" style={chip}>
+                  <input
+                    type="checkbox"
+                    checked={selected}
+                    onChange={() => toggleDraft(interest.id)}
+                  />
+                  <span>{interest.label}</span>
+                </label>
+              );
+            })}
+          </div>
+          <button type="button" className="primary" onClick={saveInterests} disabled={busy}>
+            Save interests
+          </button>
+          <h3 className="profile-label">Appearance</h3>
+          <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+          <h3 className="profile-label">Calm Alerts</h3>
+          <button type="button" className="alerts-entry" onClick={() => setAlertsOpen(true)}>
+            {ALERTS_ENTRY_LABEL}
+          </button>
+          <h3 className="profile-label">Preferred Broker</h3>
+          <BrokerPicker brokerId={brokerId} onChange={chooseBroker} />
+          <div className="reset-row">
+            <button type="button" className="texty" onClick={() => setConfirmReset(true)}>Start over</button>
+          </div>
         </section>
-      ) : null}
-
-      {userId ? (
-        <div className="reset-row">
-          <button type="button" className="texty" onClick={() => setConfirmReset(true)}>Start over</button>
-        </div>
       ) : null}
       <CalmAlerts open={alertsOpen} userId={userId} onClose={() => setAlertsOpen(false)} />
     </main>

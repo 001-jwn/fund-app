@@ -310,7 +310,12 @@ def _active_tickers() -> list[str]:
         return []
     session = dbmod.SessionLocal()
     try:
-        rows = session.query(Company.ticker).filter(Company.status == "active").order_by(Company.ticker).all()
+        rows = (
+            session.query(Company.ticker)
+            .filter(Company.status == "active", Company.is_curated.is_(True))
+            .order_by(Company.ticker)
+            .all()
+        )
         return [row[0] for row in rows]
     except Exception:
         logger.exception("Could not list tickers for Finnhub refresh")

@@ -21,7 +21,7 @@ import math
 import re
 import time
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 # Stored on the company row when a news fetch succeeded and nothing matched.
@@ -101,6 +101,131 @@ def _trim_trailing_ellipsis(text: str) -> str:
     return _TRAILING_CUTOFF.sub("", text.rstrip()).rstrip()
 
 
+# Periods inside these tokens are not sentence ends. The token is the
+# letters and dots immediately before the period, so "U.S." is "U.S".
+_ABBREV_TOKEN = re.compile(
+    r"(?i)^(?:U\.S|U\.K|Mrs|Mr|Ms|Dr|Jr|Sr|Inc|Corp|Co|Ltd|vs|St|Sept|Jan|Feb|Mar|Apr|Aug|Oct|Nov|Dec)$"
+)
+_CLOSERS = frozenset("\"“”'‘’)]»")
+
+
+def trim_summary_to_complete_sentence(text: str | None, max_chars: int = 240) -> str | None:
+    """Keep the last complete sentence that fits in max_chars.
+
+    A sentence ends in `.`, `!`, or `?`, optionally followed by a closing
+    quote or paren. Abbreviations (`U.S.`, `Inc.`) and decimals (`$3.5B`,
+    `2.4%`) are not boundaries. A fragment with no complete sentence, or
+    one that would end mid-sentence or on `...` / `…`, is None.
+    """
+    if not isinstance(text, str):
+        return None
+    if isinstance(max_chars, bool) or not isinstance(max_chars, int) or max_chars < 1:
+        return None
+    cleaned = _trim_trailing_ellipsis(re.sub(r"\s+", " ", text).strip())
+    if not cleaned:
+        return None
+    last: int | None = None
+    for index, char in enumerate(cleaned):
+        if char not in ".!?":
+            continue
+        end = _sentence_end(cleaned, index)
+        if end is None:
+            continue
+        if end > max_chars:
+            break
+        if char == "." and _is_abbreviation(cleaned, index):
+            # An abbreviation can close the summary ("rose in the U.S.")
+            # but must not split "Acme Inc. reported".
+            if cleaned[end:].strip():
+                continue
+        last = end
+    if last is None:
+        return None
+    result = _trim_trailing_ellipsis(cleaned[:last].rstrip())
+    if not result or not _ends_with_sentence(result):
+        return None
+    if re.search(r"[A-Za-z0-9]", result) is None:
+        return None
+    return result
+
+
+def _sentence_end(text: str, index: int) -> int | None:
+    """Index just after a terminator and its closing quotes or parens."""
+    char = text[index]
+    if char == "." and (_is_ellipsis_dot(text, index) or _is_decimal(text, index)):
+        return None
+    end = index + 1
+    while end < len(text) and text[end] in _CLOSERS:
+        end += 1
+    if end >= len(text) or text[end].isspace():
+        return end
+    return None
+
+
+def _is_ellipsis_dot(text: str, index: int) -> bool:
+    if index > 0 and text[index - 1] == ".":
+        return True
+    return index + 1 < len(text) and text[index + 1] == "."
+
+
+def _is_decimal(text: str, index: int) -> bool:
+    if index <= 0 or index + 1 >= len(text):
+        return False
+    return text[index - 1].isdigit() and text[index + 1].isdigit()
+
+
+def _is_abbreviation(text: str, index: int) -> bool:
+    start = index
+    while start > 0 and (text[start - 1].isalnum() or text[start - 1] == "."):
+        start -= 1
+    token = text[start:index]
+    if not token:
+        return False
+    return _ABBREV_TOKEN.fullmatch(token) is not None
+
+
+def _ends_with_sentence(text: str) -> bool:
+    if _TRAILING_CUTOFF.search(text):
+        return False
+    core = text.rstrip("".join(sorted(_CLOSERS)))
+    return bool(core) and core[-1] in ".!?"
+
+
+def news_source_text(value) -> str | None:
+    """Stripped source name, or None when the stored value is blank."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    return text or None
+
+
+def news_http_url(value) -> str | None:
+    """An http(s) URL with a host, or None."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if not text or any(char.isspace() for char in text):
+        return None
+    lowered = text.lower()
+    if not (lowered.startswith("https://") or lowered.startswith("http://")):
+        return None
+    rest = text.split("://", 1)[1]
+    if not rest or rest.startswith("/"):
+        return None
+    return text
+
+
+def news_published_at(value) -> str | None:
+    """ISO-8601 UTC timestamp (`2026-12-11T15:30:00Z`), or None."""
+    stamp = _usable_unix(value)
+    if stamp is None:
+        return None
+    try:
+        return datetime.fromtimestamp(stamp, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
 def _foreign_exchange_rank(article: dict) -> int:
     """1 when the headline names a foreign exchange, else 0.
 
@@ -129,7 +254,12 @@ def clean_summary(summary: str | None, headline: str | None = None) -> str | Non
     compared = _trim_trailing_ellipsis(headline) if isinstance(headline, str) else None
     if compared and _same_text(text, compared):
         return None
-    return text
+    trimmed = trim_summary_to_complete_sentence(text)
+    if trimmed is None or len(trimmed) < min_chars:
+        return None
+    if compared and _same_text(trimmed, compared):
+        return None
+    return trimmed
 
 
 def select_company_news(articles: list, ticker: str) -> SelectedNews | None:

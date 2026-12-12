@@ -96,6 +96,9 @@ CARD_KEYS = {
     "news_available",
     "news_status",
     "news_message",
+    "latest_news_source",
+    "latest_news_url",
+    "latest_news_published_at",
     "quarterly_summary",
     "last_quarter_date",
     "quarter_label",
@@ -107,6 +110,7 @@ CARD_KEYS = {
     "bull_case",
     "bear_case",
     "sparkline_points",
+    "is_curated",
 }
 
 NY = ZoneInfo("America/New_York")

@@ -21,6 +21,7 @@ from app.services.cards import (
     LikedCompany,
     because_liked_name,
     choose_interest_link,
+    company_is_curated,
     public_card,
 )
 from app.services.collab import collab_scores, collab_signals_enabled
@@ -134,6 +135,8 @@ def build_ranked_cards(
         )
     scored: list[tuple[int, str, dict]] = []
     for company in companies:
+        if not company_is_curated(company):
+            continue
         links = links_by_ticker.get(company.ticker, [])
         link = choose_interest_link(links, user_interests)
         if link is None:
