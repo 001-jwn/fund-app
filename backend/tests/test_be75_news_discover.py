@@ -213,11 +213,11 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
     session = SessionLocal()
     try:
         assert session.query(Company).filter(Company.is_curated.is_(False)).count() == 0
-        assert session.get(Company, "CELH") is None
+        assert session.get(Company, "WEN") is None
     finally:
         session.close()
 
-    swipe = client.post("/like", json={"user_id": user_id, "ticker": "CELH", "source": "swipe"})
+    swipe = client.post("/like", json={"user_id": user_id, "ticker": "WEN", "source": "swipe"})
     assert swipe.status_code == 404
     assert swipe.json()["detail"] == COMPANY_NOT_FOUND
 
@@ -225,7 +225,7 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
         "/like",
         json={
             "user_id": user_id,
-            "ticker": "celh",
+            "ticker": "wen",
             "source": "discover",
             "current_price": 100.0,
             "price_change_percent": 1.5,
@@ -233,29 +233,29 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
     )
     assert saved.status_code == 200, saved.text
     assert saved.json()["matched"] is True
-    assert saved.json()["ticker"] == "CELH"
+    assert saved.json()["ticker"] == "WEN"
 
     session = SessionLocal()
     try:
-        company = session.get(Company, "CELH")
+        company = session.get(Company, "WEN")
         assert company is not None
         assert company.is_curated is False
         assert company.status == "active"
-        assert company.company_name == "Celsius Holdings, Inc."
-        assert company.short_name == "Celsius"
-        assert company.logo_url == "https://www.google.com/s2/favicons?domain=celsius.com&sz=128"
+        assert company.company_name == "The Wendy's Company"
+        assert company.short_name == "Wendy's"
+        assert company.logo_url == "https://www.google.com/s2/favicons?domain=wendys.com&sz=128"
         assert company.current_price == 100.0
         assert company.price_change_percent == 1.5
         assert company.latest_quote_at is not None
         assert company.quarterly_summary is None
-        assert session.query(CompanyInterest).filter(CompanyInterest.ticker == "CELH").count() == 0
+        assert session.query(CompanyInterest).filter(CompanyInterest.ticker == "WEN").count() == 0
         company.current_price = 110.0
         company.price_change_percent = 2.0
         session.add(
             CompanyInterest(
-                ticker="CELH",
+                ticker="WEN",
                 interest="gaming",
-                why_line="This line must not put Celsius on the swipe deck.",
+                why_line="This line must not put Wendy's on the swipe deck.",
             )
         )
         session.commit()
@@ -264,28 +264,28 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
 
     again = client.post(
         "/like",
-        json={"user_id": user_id, "ticker": "CELH", "source": "discover"},
+        json={"user_id": user_id, "ticker": "WEN", "source": "discover"},
     )
     assert again.status_code == 200, again.text
 
     cards = client.get("/cards", params={"user_id": user_id, "limit": 50})
     assert cards.status_code == 200, cards.text
-    assert "CELH" not in {card["ticker"] for card in cards.json()["cards"]}
+    assert "WEN" not in {card["ticker"] for card in cards.json()["cards"]}
 
     session = SessionLocal()
     try:
-        company = session.get(Company, "CELH")
-        interest = session.query(CompanyInterest).filter(CompanyInterest.ticker == "CELH").one()
+        company = session.get(Company, "WEN")
+        interest = session.query(CompanyInterest).filter(CompanyInterest.ticker == "WEN").one()
         ranked = build_ranked_cards(
             [company],
-            {"CELH": [interest]},
-            {"CELH": {"gaming"}},
+            {"WEN": [interest]},
+            {"WEN": {"gaming"}},
             {"gaming"},
             [],
         )
         assert ranked == []
         active = _active_companies(session, "gaming", set())
-        assert "CELH" not in {row.ticker for row in active}
+        assert "WEN" not in {row.ticker for row in active}
     finally:
         session.close()
 
@@ -298,12 +298,12 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
         for collection in section["collections"]
         for item in collection["items"]
     ]
-    assert "CELH" not in tickers
-    assert "CELH" not in _active_tickers()
+    assert "WEN" not in tickers
+    assert "WEN" not in _active_tickers()
     assert "NVDA" in _active_tickers()
     session = SessionLocal()
     try:
-        company = session.get(Company, "CELH")
+        company = session.get(Company, "WEN")
         company.latest_quote_at = None
         company.sparkline_updated_at = None
         session.commit()
@@ -313,12 +313,12 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
         session.close()
     from app.services import scheduler
 
-    scheduler._news_refreshed_at.pop("CELH", None)
+    scheduler._news_refreshed_at.pop("WEN", None)
     quotes, news, sparks = stale_tickers(utcnow())
-    assert "CELH" not in quotes + news + sparks
+    assert "WEN" not in quotes + news + sparks
     session = SessionLocal()
     try:
-        company = session.get(Company, "CELH")
+        company = session.get(Company, "WEN")
         company.latest_quote_at = datetime(2026, 12, 11, 15, 0)
         company.current_price = price
         company.price_change_percent = percent
@@ -328,25 +328,25 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
 
     listed = client.get("/matches", params={"user_id": user_id})
     assert listed.status_code == 200, listed.text
-    match = next(item for item in listed.json()["matches"] if item["ticker"] == "CELH")
+    match = next(item for item in listed.json()["matches"] if item["ticker"] == "WEN")
     assert match["is_curated"] is False
     assert match["liked_price"] == 100.0
     assert match["current_price"] == 110.0
     assert match["price_change_percent"] == 2.0
     assert match["pct_since_liked"] == 10.0
-    assert match["logo_url"] == "https://www.google.com/s2/favicons?domain=celsius.com&sz=128"
+    assert match["logo_url"] == "https://www.google.com/s2/favicons?domain=wendys.com&sz=128"
     assert match["interest"] == "gaming"
     assert match["why_line"] == "Saved from Discover"
     assert match["quarterly_summary"] is None
 
     session = SessionLocal()
     try:
-        session.query(CompanyInterest).filter(CompanyInterest.ticker == "CELH").delete()
+        session.query(CompanyInterest).filter(CompanyInterest.ticker == "WEN").delete()
         session.commit()
     finally:
         session.close()
     listed = client.get("/matches", params={"user_id": user_id})
-    match = next(item for item in listed.json()["matches"] if item["ticker"] == "CELH")
+    match = next(item for item in listed.json()["matches"] if item["ticker"] == "WEN")
     assert match["interest"] == "Discover"
     assert match["why_line"] == "Saved from Discover"
 
@@ -376,7 +376,7 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
                 updated_at=utcnow(),
             )
         )
-        company = session.get(Company, "CELH")
+        company = session.get(Company, "WEN")
         company.price_change_percent = 6.5
         company.quarterly_summary = None
         session.commit()
@@ -386,21 +386,21 @@ def test_discover_like_saves_other_public_and_keeps_it_out_of_curated_decks(clie
     evaluate_calm_alerts(send=lambda token, title, text: sent.append(title))
     assert sent == ["Big move"]
 
-    removed = client.post("/unlike", json={"user_id": user_id, "ticker": "CELH"})
+    removed = client.post("/unlike", json={"user_id": user_id, "ticker": "WEN"})
     assert removed.status_code == 200, removed.text
     assert removed.json()["matched"] is False
     listed = client.get("/matches", params={"user_id": user_id})
-    assert "CELH" not in {item["ticker"] for item in listed.json()["matches"]}
+    assert "WEN" not in {item["ticker"] for item in listed.json()["matches"]}
     session = SessionLocal()
     try:
-        assert session.get(Like, (user_id, "CELH")) is None
-        assert session.get(Match, (user_id, "CELH")) is None
-        assert session.get(Company, "CELH").is_curated is False
+        assert session.get(Like, (user_id, "WEN")) is None
+        assert session.get(Match, (user_id, "WEN")) is None
+        assert session.get(Company, "WEN").is_curated is False
     finally:
         session.close()
 
     cards = client.get("/cards", params={"user_id": user_id, "limit": 50})
-    assert "CELH" not in {card["ticker"] for card in cards.json()["cards"]}
+    assert "WEN" not in {card["ticker"] for card in cards.json()["cards"]}
 
 
 def test_discover_like_rejects_private_and_invalid_tickers_and_accepts_hints(client, monkeypatch):

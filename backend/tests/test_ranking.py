@@ -5,8 +5,10 @@ Live points are read from the database. These tests never call Finnhub or SEC.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from fastapi.testclient import TestClient
@@ -14,10 +16,21 @@ from fastapi.testclient import TestClient
 from app.schemas import CardOut
 from app.services.news import NO_RECENT_NEWS_MESSAGE, NO_RECENT_NEWS_SENTINEL
 
-GAMING = {"NVDA", "AMD", "RBLX", "TTWO", "NTES", "U", "MSFT", "SONY"}
-TRAVEL = {"BKNG", "ABNB", "MAR", "HLT", "DAL", "LUV", "EXPE", "UBER"}
-MUSIC = {"LYV", "SPOT", "WMG", "AAPL", "AMZN", "SIRI", "SPHR"}
-AUTO = {"TSLA", "TM", "F", "GM", "RIVN", "RACE", "APTV", "BWA"}
+
+def _interest_tickers(interest: str) -> set[str]:
+    path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        row["ticker"]
+        for row in payload["companies"]
+        if any(item.get("interest") == interest for item in row.get("interests") or [])
+    }
+
+
+GAMING = _interest_tickers("gaming")
+TRAVEL = _interest_tickers("travel")
+MUSIC = _interest_tickers("music")
+AUTO = _interest_tickers("automobile")
 
 SUB_THEME = {
     "NVDA": "gaming_chips",
@@ -313,31 +326,25 @@ def test_passes_rank_travel_above_gaming_and_clear_because_liked(client):
     # Travel outranks the remaining Gaming names. Mixing still inserts a Gaming
     # card before a second Travel card, then finishes the Travel run.
     interests = [card["interest"] for card in cards]
-    assert interests == ["travel", "gaming"] * 4 + ["travel"] * 4
+    gaming_left = GAMING - {"NVDA", "AMD", "RBLX", "MSFT"}
+    assert interests == ["travel", "gaming"] * len(gaming_left) + ["travel"] * (
+        len(TRAVEL) - len(gaming_left)
+    )
     assert cards[0]["interest"] == "travel"
     assert {card["ticker"] for card in cards if card["interest"] == "travel"} == TRAVEL
-    assert {card["ticker"] for card in cards if card["interest"] == "gaming"} == {
-        "NTES",
-        "SONY",
-        "TTWO",
-        "U",
-    }
+    assert {card["ticker"] for card in cards if card["interest"] == "gaming"} == gaming_left
     _assert_no_consecutive_while_another_remains(cards)
 
     # Two Travel names still cannot sit next to each other while Gaming remains.
     _deactivate(TRAVEL - {"ABNB", "BKNG"})
     trimmed = _cards(client, user_id)
     trimmed_tickers = [card["ticker"] for card in trimmed]
-    assert [card["interest"] for card in trimmed] == [
-        "travel",
-        "gaming",
-        "travel",
-        "gaming",
-        "gaming",
-        "gaming",
-    ]
+    gaming_left = GAMING - {"NVDA", "AMD", "RBLX", "MSFT"}
+    assert [card["interest"] for card in trimmed] == ["travel", "gaming"] * 2 + ["gaming"] * (
+        len(gaming_left) - 2
+    )
     assert {trimmed_tickers[0], trimmed_tickers[2]} == {"ABNB", "BKNG"}
-    assert set(trimmed_tickers) == {"ABNB", "BKNG", "NTES", "SONY", "TTWO", "U"}
+    assert set(trimmed_tickers) == {"ABNB", "BKNG"} | gaming_left
     for card in trimmed:
         if card["interest"] == "gaming":
             assert card["because_liked"] is None
@@ -695,7 +702,10 @@ def test_diversity_pass_never_repeats_an_interest_while_another_remains(client):
         assert client.post("/like", json={"user_id": user_id, "ticker": ticker}).status_code == 200
     cards = _cards(client, user_id)
     interests = [card["interest"] for card in cards]
-    assert interests == ["gaming", "travel"] * 5 + ["travel"] * 3
+    gaming_left = GAMING - {"NVDA", "RBLX", "MSFT"}
+    assert interests == ["gaming", "travel"] * len(gaming_left) + ["travel"] * (
+        len(TRAVEL) - len(gaming_left)
+    )
     assert {card["ticker"] for card in cards if card["interest"] == "gaming"} == GAMING - {"NVDA", "RBLX", "MSFT"}
     assert {card["ticker"] for card in cards if card["interest"] == "travel"} == TRAVEL
     assert cards == _cards(client, user_id)
@@ -717,13 +727,13 @@ def test_every_seed_company_has_its_locked_sub_theme(client):
     payload = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     file_themes = {row["ticker"]: row["sub_theme"] for row in payload["companies"]}
     assert {ticker: file_themes[ticker] for ticker in SUB_THEME} == SUB_THEME
-    assert len(file_themes) == 80
+    assert len(file_themes) == 160
 
     session = SessionLocal()
     companies = session.query(Company).all()
     by_ticker = {company.ticker: company for company in companies}
     assert set(SUB_THEME) <= set(by_ticker)
-    assert len(by_ticker) == 80
+    assert len(by_ticker) == 160
     for ticker, theme in SUB_THEME.items():
         company = by_ticker[ticker]
         assert company.sub_theme == theme
@@ -746,7 +756,7 @@ def test_same_sub_theme_like_promotes_rivn_and_a_pass_demotes_bwa(client):
     cards = _cards(client, user_id)
     tickers = [card["ticker"] for card in cards]
     assert tickers[0] == "RIVN"
-    assert set(tickers[1:]) == {"APTV", "BWA", "F", "GM", "RACE", "TM"}
+    assert set(tickers[1:]) == AUTO - {"TSLA", "RIVN"}
     rivn = cards[0]
     assert rivn["because_liked"] == "Tesla"
     assert rivn["interest"] == "automobile"
@@ -771,7 +781,7 @@ def test_same_sub_theme_like_promotes_rivn_and_a_pass_demotes_bwa(client):
     assert client.post("/dislike", json={"user_id": passed, "ticker": "APTV"}).status_code == 200
     order = _tickers(client, passed)
     assert order[-1] == "BWA"
-    assert set(order[:-1]) == {"F", "GM", "RACE", "RIVN", "TM", "TSLA"}
+    assert set(order[:-1]) == AUTO - {"APTV", "BWA"}
 
 
 def test_blank_sub_theme_does_not_borrow_a_name_or_a_boost(client):
@@ -789,7 +799,7 @@ def test_blank_sub_theme_does_not_borrow_a_name_or_a_boost(client):
     cards = _cards(client, user_id)
     rivn_card = next(card for card in cards if card["ticker"] == "RIVN")
     assert rivn_card["because_liked"] is None
-    assert {card["ticker"] for card in cards} == {"APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM"}
+    assert {card["ticker"] for card in cards} == AUTO - {"TSLA"}
 
 
 def test_legacy_company_without_sub_theme_uses_the_e1_name_rules(client):
@@ -878,11 +888,11 @@ def test_old_sqlite_file_gains_sub_theme_and_the_loader_fills_it(tmp_path, monke
         assert nvda.company_name == "NVIDIA Corporation"
         assert nvda.sub_theme == "gaming_chips"
         assert amd.sub_theme == "gaming_chips"
-        assert session.query(Company).filter(Company.sub_theme.isnot(None)).count() == 80
+        assert session.query(Company).filter(Company.sub_theme.isnot(None)).count() == 160
         nvda.sub_theme = None
         session.commit()
         session.close()
-        assert load_seed() == 80
+        assert load_seed() == 160
         session = SessionLocal()
         assert session.get(Company, "NVDA").sub_theme == "gaming_chips"
         assert session.get(Company, "NVDA").holder_count == 7
@@ -1218,7 +1228,10 @@ def test_multi_category_feed_mixes_per_user_and_keeps_m4_signals(client, monkeyp
     assert liked[0]["ticker"] == "AMD"
     assert liked[0]["because_liked"] == "NVIDIA"
     assert liked[0]["interest"] == "gaming"
-    assert [card["interest"] for card in liked] == ["gaming", "travel"] * 7 + ["travel"]
+    gaming_left = len(GAMING) - 1
+    assert [card["interest"] for card in liked] == ["gaming", "travel"] * gaming_left + ["travel"] * (
+        len(TRAVEL) - gaming_left
+    )
     gaming_names = [card["ticker"] for card in liked if card["interest"] == "gaming"]
     assert gaming_names[0] == "AMD"
     assert set(gaming_names) == GAMING - {"NVDA"}

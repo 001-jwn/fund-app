@@ -2,10 +2,14 @@
 
 Interests and why lines come only from each company's `interests` list.
 `interest_tags` is ignored. `sub_theme` and the three card-insight sentences
-are stored on the company row. Live fields in the file stay null; this
-loader never writes prices, news, logos, or sparkline series, and it never
-writes the file back. Running it twice updates curated text, including
-`sub_theme` and the insight sentences, and leaves cached live fields alone.
+are stored on the company row. This loader never writes prices, news, logos,
+or sparkline series, and it never writes the file back. Running it twice
+updates curated text, including `sub_theme` and the insight sentences, and
+leaves cached live fields alone.
+
+Every seeded ticker is marked curated. A row that was saved from Discover
+before its ticker joined the catalog is promoted in place, so likes and
+matches on that ticker stay.
 """
 
 from __future__ import annotations

@@ -1,15 +1,14 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "generated_date": "2026-12-11",
   "author": "fun(d) Data Specialist",
   "stats": {
-    "total_entries": 1559,
-    "catalog_public_entries": 476,
-    "catalog_tickers_covered": 80,
-    "other_public_entries": 937,
-    "private_entries": 146,
-    "total_searchable_names_and_aliases": 1998,
-    "verified_logo_domains": 273
+    "total_entries": 1583,
+    "total_searchable_terms": 2062,
+    "catalog_public_entries": 772,
+    "catalog_public_unique_tickers": 160,
+    "other_public_entries": 665,
+    "private_entries": 146
   },
   "entries": [
     {
@@ -2420,7 +2419,7 @@
       "aliases": [
         "Tide Pods"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2431,7 +2430,7 @@
     {
       "brand": "Pampers",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2442,7 +2441,7 @@
     {
       "brand": "Gillette",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2455,7 +2454,7 @@
       "aliases": [
         "Oral-B"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2468,7 +2467,7 @@
       "aliases": [
         "Charmin"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2483,7 +2482,7 @@
         "Swiffer",
         "Febreze"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2498,7 +2497,7 @@
         "Old Spice",
         "Olay"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -2588,7 +2587,7 @@
         "Sunkist",
         "A&W"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -2639,7 +2638,7 @@
         "KFC",
         "Pizza Hut"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "YUM",
       "exchange": "NYSE",
       "parent_name": "Yum! Brands, Inc.",
@@ -2670,7 +2669,7 @@
         "Softsoap",
         "Tom's of Maine"
       ],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -5145,7 +5144,7 @@
     {
       "brand": "Celsius",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CELH",
       "exchange": "NasdaqGS",
       "parent_name": "Celsius Holdings, Inc.",
@@ -5156,7 +5155,7 @@
     {
       "brand": "Celsius Live Fit",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CELH",
       "exchange": "NasdaqGS",
       "parent_name": "Celsius Holdings, Inc.",
@@ -5167,7 +5166,7 @@
     {
       "brand": "Celsius Essentials",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CELH",
       "exchange": "NasdaqGS",
       "parent_name": "Celsius Holdings, Inc.",
@@ -5343,7 +5342,7 @@
     {
       "brand": "Downy",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5354,7 +5353,7 @@
     {
       "brand": "Gain",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5365,7 +5364,7 @@
     {
       "brand": "Tampax",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5376,7 +5375,7 @@
     {
       "brand": "Always",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5387,7 +5386,7 @@
     {
       "brand": "Vicks",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5398,7 +5397,7 @@
     {
       "brand": "NyQuil",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5409,7 +5408,7 @@
     {
       "brand": "DayQuil",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5420,7 +5419,7 @@
     {
       "brand": "Pepto-Bismol",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5431,7 +5430,7 @@
     {
       "brand": "Metamucil",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5442,7 +5441,7 @@
     {
       "brand": "Mr. Clean",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5453,7 +5452,7 @@
     {
       "brand": "Bounce",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5464,7 +5463,7 @@
     {
       "brand": "Dreft",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5475,7 +5474,7 @@
     {
       "brand": "Luvs",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5486,7 +5485,7 @@
     {
       "brand": "Braun",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5497,7 +5496,7 @@
     {
       "brand": "Venus",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5508,7 +5507,7 @@
     {
       "brand": "Secret",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5519,7 +5518,7 @@
     {
       "brand": "Native",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5530,7 +5529,7 @@
     {
       "brand": "Herbal Essences",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5541,7 +5540,7 @@
     {
       "brand": "Aussie",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5552,7 +5551,7 @@
     {
       "brand": "SK-II",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5563,7 +5562,7 @@
     {
       "brand": "ZzzQuil",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5574,7 +5573,7 @@
     {
       "brand": "Prilosec OTC",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5585,7 +5584,7 @@
     {
       "brand": "Align",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5596,7 +5595,7 @@
     {
       "brand": "Fixodent",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5607,7 +5606,7 @@
     {
       "brand": "Scope",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5618,7 +5617,7 @@
     {
       "brand": "Ivory",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5629,7 +5628,7 @@
     {
       "brand": "Safeguard",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5640,7 +5639,7 @@
     {
       "brand": "Microban 24",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -5651,7 +5650,7 @@
     {
       "brand": "Zevo",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PG",
       "exchange": "NYSE",
       "parent_name": "Procter & Gamble",
@@ -6146,7 +6145,7 @@
     {
       "brand": "A&W Root Beer",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6157,7 +6156,7 @@
     {
       "brand": "Bai",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6168,7 +6167,7 @@
     {
       "brand": "Core Hydration",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6179,7 +6178,7 @@
     {
       "brand": "Hawaiian Punch",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6190,7 +6189,7 @@
     {
       "brand": "Clamato",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6201,7 +6200,7 @@
     {
       "brand": "Yoo-hoo",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6212,7 +6211,7 @@
     {
       "brand": "Squirt",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6223,7 +6222,7 @@
     {
       "brand": "RC Cola",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6234,7 +6233,7 @@
     {
       "brand": "Big Red",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6245,7 +6244,7 @@
     {
       "brand": "Vernors",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6256,7 +6255,7 @@
     {
       "brand": "Stewart's",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6267,7 +6266,7 @@
     {
       "brand": "Green Mountain Coffee",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6278,7 +6277,7 @@
     {
       "brand": "Donut Shop Coffee",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6289,7 +6288,7 @@
     {
       "brand": "Laughing Man",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6300,7 +6299,7 @@
     {
       "brand": "Polar Seltzer",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6311,7 +6310,7 @@
     {
       "brand": "C4 Energy",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -6322,7 +6321,7 @@
     {
       "brand": "Ghost Energy",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KDP",
       "exchange": "NasdaqGS",
       "parent_name": "Keurig Dr Pepper Inc.",
@@ -8676,7 +8675,7 @@
     {
       "brand": "Speed Stick",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8687,7 +8686,7 @@
     {
       "brand": "Hill's Science Diet",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8698,7 +8697,7 @@
     {
       "brand": "Fabuloso",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8709,7 +8708,7 @@
     {
       "brand": "Ajax",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8720,7 +8719,7 @@
     {
       "brand": "Murphy Oil Soap",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8731,7 +8730,7 @@
     {
       "brand": "Suavitel",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8742,7 +8741,7 @@
     {
       "brand": "EltaMD",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8753,7 +8752,7 @@
     {
       "brand": "PCA Skin",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -8764,7 +8763,7 @@
     {
       "brand": "Hello Products",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CL",
       "exchange": "NYSE",
       "parent_name": "Colgate-Palmolive Company",
@@ -9380,7 +9379,7 @@
     {
       "brand": "e.l.f. Cosmetics",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ELF",
       "exchange": "NYSE",
       "parent_name": "e.l.f. Beauty, Inc.",
@@ -9391,7 +9390,7 @@
     {
       "brand": "Naturium",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ELF",
       "exchange": "NYSE",
       "parent_name": "e.l.f. Beauty, Inc.",
@@ -9402,7 +9401,7 @@
     {
       "brand": "Well People",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ELF",
       "exchange": "NYSE",
       "parent_name": "e.l.f. Beauty, Inc.",
@@ -9413,7 +9412,7 @@
     {
       "brand": "Keys Soulcare",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ELF",
       "exchange": "NYSE",
       "parent_name": "e.l.f. Beauty, Inc.",
@@ -9820,7 +9819,7 @@
     {
       "brand": "Kroger",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9831,7 +9830,7 @@
     {
       "brand": "Simple Truth",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9842,7 +9841,7 @@
     {
       "brand": "Simple Truth Organic",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9853,7 +9852,7 @@
     {
       "brand": "Private Selection",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9864,7 +9863,7 @@
     {
       "brand": "Big K",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9875,7 +9874,7 @@
     {
       "brand": "Smart Way",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9886,7 +9885,7 @@
     {
       "brand": "Comforts",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9897,7 +9896,7 @@
     {
       "brand": "Ralphs",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9908,7 +9907,7 @@
     {
       "brand": "Fred Meyer",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9919,7 +9918,7 @@
     {
       "brand": "King Soopers",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9930,7 +9929,7 @@
     {
       "brand": "Fry's Food",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9941,7 +9940,7 @@
     {
       "brand": "Smith's Food",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9952,7 +9951,7 @@
     {
       "brand": "Harris Teeter",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9963,7 +9962,7 @@
     {
       "brand": "Mariano's",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9974,7 +9973,7 @@
     {
       "brand": "QFC",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9985,7 +9984,7 @@
     {
       "brand": "Dillons",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -9996,7 +9995,7 @@
     {
       "brand": "Food 4 Less",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KR",
       "exchange": "NYSE",
       "parent_name": "The Kroger Co.",
@@ -10271,7 +10270,7 @@
     {
       "brand": "Ross Dress for Less",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ROST",
       "exchange": "NasdaqGS",
       "parent_name": "Ross Stores, Inc.",
@@ -10282,7 +10281,7 @@
     {
       "brand": "dd's DISCOUNTS",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ROST",
       "exchange": "NasdaqGS",
       "parent_name": "Ross Stores, Inc.",
@@ -10304,7 +10303,7 @@
     {
       "brand": "Best Buy",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "BBY",
       "exchange": "NYSE",
       "parent_name": "Best Buy Co., Inc.",
@@ -10315,7 +10314,7 @@
     {
       "brand": "Geek Squad",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "BBY",
       "exchange": "NYSE",
       "parent_name": "Best Buy Co., Inc.",
@@ -10326,7 +10325,7 @@
     {
       "brand": "Insignia",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "BBY",
       "exchange": "NYSE",
       "parent_name": "Best Buy Co., Inc.",
@@ -10337,7 +10336,7 @@
     {
       "brand": "Rocketfish",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "BBY",
       "exchange": "NYSE",
       "parent_name": "Best Buy Co., Inc.",
@@ -10348,7 +10347,7 @@
     {
       "brand": "Dynex",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "BBY",
       "exchange": "NYSE",
       "parent_name": "Best Buy Co., Inc.",
@@ -10359,7 +10358,7 @@
     {
       "brand": "Lowe's",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -10370,7 +10369,7 @@
     {
       "brand": "Kobalt",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -10381,7 +10380,7 @@
     {
       "brand": "Project Source",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -10392,7 +10391,7 @@
     {
       "brand": "allen + roth",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -10403,7 +10402,7 @@
     {
       "brand": "Origin 21",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -10414,7 +10413,7 @@
     {
       "brand": "Utilitech",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -10425,7 +10424,7 @@
     {
       "brand": "Sta-Green",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOW",
       "exchange": "NYSE",
       "parent_name": "Lowe's Companies, Inc.",
@@ -11338,7 +11337,7 @@
     {
       "brand": "The Habit Burger Grill",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "YUM",
       "exchange": "NYSE",
       "parent_name": "Yum! Brands, Inc.",
@@ -11349,7 +11348,7 @@
     {
       "brand": "Domino's",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DPZ",
       "exchange": "NasdaqGS",
       "parent_name": "Domino's Pizza, Inc.",
@@ -11360,7 +11359,7 @@
     {
       "brand": "Domino's Pizza",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DPZ",
       "exchange": "NasdaqGS",
       "parent_name": "Domino's Pizza, Inc.",
@@ -11382,7 +11381,7 @@
     {
       "brand": "Wingstop",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "WING",
       "exchange": "NasdaqGS",
       "parent_name": "Wingstop Inc.",
@@ -11393,7 +11392,7 @@
     {
       "brand": "Shake Shack",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "SHAK",
       "exchange": "NYSE",
       "parent_name": "Shake Shack Inc.",
@@ -11404,7 +11403,7 @@
     {
       "brand": "CAVA",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CAVA",
       "exchange": "NYSE",
       "parent_name": "CAVA Group, Inc.",
@@ -11415,7 +11414,7 @@
     {
       "brand": "Zoes Kitchen",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CAVA",
       "exchange": "NYSE",
       "parent_name": "CAVA Group, Inc.",
@@ -11723,7 +11722,7 @@
     {
       "brand": "The North Face",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11734,7 +11733,7 @@
     {
       "brand": "Vans",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11745,7 +11744,7 @@
     {
       "brand": "Timberland",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11756,7 +11755,7 @@
     {
       "brand": "Dickies",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11767,7 +11766,7 @@
     {
       "brand": "JanSport",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11778,7 +11777,7 @@
     {
       "brand": "Altra",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11789,7 +11788,7 @@
     {
       "brand": "Smartwool",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11800,7 +11799,7 @@
     {
       "brand": "Icebreaker",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VFC",
       "exchange": "NYSE",
       "parent_name": "V.F. Corporation",
@@ -11899,7 +11898,7 @@
     {
       "brand": "Levi's",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LEVI",
       "exchange": "NYSE",
       "parent_name": "Levi Strauss & Co.",
@@ -11910,7 +11909,7 @@
     {
       "brand": "Dockers",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LEVI",
       "exchange": "NYSE",
       "parent_name": "Levi Strauss & Co.",
@@ -11921,7 +11920,7 @@
     {
       "brand": "Beyond Yoga",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LEVI",
       "exchange": "NYSE",
       "parent_name": "Levi Strauss & Co.",
@@ -11932,7 +11931,7 @@
     {
       "brand": "Crocs",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CROX",
       "exchange": "NasdaqGS",
       "parent_name": "Crocs, Inc.",
@@ -11943,7 +11942,7 @@
     {
       "brand": "HEYDUDE",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CROX",
       "exchange": "NasdaqGS",
       "parent_name": "Crocs, Inc.",
@@ -11998,7 +11997,7 @@
     {
       "brand": "Under Armour",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "UAA",
       "exchange": "NYSE",
       "parent_name": "Under Armour, Inc.",
@@ -12009,7 +12008,7 @@
     {
       "brand": "Columbia Sportswear",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "COLM",
       "exchange": "NasdaqGS",
       "parent_name": "Columbia Sportswear Company",
@@ -12020,7 +12019,7 @@
     {
       "brand": "Sorel",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "COLM",
       "exchange": "NasdaqGS",
       "parent_name": "Columbia Sportswear Company",
@@ -12031,7 +12030,7 @@
     {
       "brand": "Mountain Hardwear",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "COLM",
       "exchange": "NasdaqGS",
       "parent_name": "Columbia Sportswear Company",
@@ -12042,7 +12041,7 @@
     {
       "brand": "prAna",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "COLM",
       "exchange": "NasdaqGS",
       "parent_name": "Columbia Sportswear Company",
@@ -12108,7 +12107,7 @@
     {
       "brand": "Abercrombie & Fitch",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ANF",
       "exchange": "NYSE",
       "parent_name": "Abercrombie & Fitch Co.",
@@ -12119,7 +12118,7 @@
     {
       "brand": "Hollister",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ANF",
       "exchange": "NYSE",
       "parent_name": "Abercrombie & Fitch Co.",
@@ -12130,7 +12129,7 @@
     {
       "brand": "Gilly Hicks",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ANF",
       "exchange": "NYSE",
       "parent_name": "Abercrombie & Fitch Co.",
@@ -12218,7 +12217,7 @@
     {
       "brand": "Arc'teryx",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12229,7 +12228,7 @@
     {
       "brand": "Salomon",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12240,7 +12239,7 @@
     {
       "brand": "Wilson",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12251,7 +12250,7 @@
     {
       "brand": "Louisville Slugger",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12262,7 +12261,7 @@
     {
       "brand": "DeMarini",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12273,7 +12272,7 @@
     {
       "brand": "Atomic",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12284,7 +12283,7 @@
     {
       "brand": "Peak Performance",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AS",
       "exchange": "NYSE",
       "parent_name": "Amer Sports, Inc.",
@@ -12295,7 +12294,7 @@
     {
       "brand": "YETI",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "YETI",
       "exchange": "NYSE",
       "parent_name": "YETI Holdings, Inc.",
@@ -12977,7 +12976,7 @@
     {
       "brand": "Barbie",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -12988,7 +12987,7 @@
     {
       "brand": "Hot Wheels",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -12999,7 +12998,7 @@
     {
       "brand": "Fisher-Price",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13010,7 +13009,7 @@
     {
       "brand": "American Girl",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13021,7 +13020,7 @@
     {
       "brand": "UNO",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13032,7 +13031,7 @@
     {
       "brand": "Matchbox",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13043,7 +13042,7 @@
     {
       "brand": "Polly Pocket",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13054,7 +13053,7 @@
     {
       "brand": "Mega Bloks",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13065,7 +13064,7 @@
     {
       "brand": "Thomas & Friends",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13076,7 +13075,7 @@
     {
       "brand": "Masters of the Universe",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MAT",
       "exchange": "NasdaqGS",
       "parent_name": "Mattel, Inc.",
@@ -13087,7 +13086,7 @@
     {
       "brand": "Monopoly",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13098,7 +13097,7 @@
     {
       "brand": "Nerf",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13109,7 +13108,7 @@
     {
       "brand": "Play-Doh",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13120,7 +13119,7 @@
     {
       "brand": "Transformers",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13131,7 +13130,7 @@
     {
       "brand": "Magic: The Gathering",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13142,7 +13141,7 @@
     {
       "brand": "Dungeons & Dragons",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13153,7 +13152,7 @@
     {
       "brand": "My Little Pony",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13164,7 +13163,7 @@
     {
       "brand": "Peppa Pig",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13175,7 +13174,7 @@
     {
       "brand": "Scrabble",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13186,7 +13185,7 @@
     {
       "brand": "Clue",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13197,7 +13196,7 @@
     {
       "brand": "Risk",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13208,7 +13207,7 @@
     {
       "brand": "Jenga",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13219,7 +13218,7 @@
     {
       "brand": "Twister",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13230,7 +13229,7 @@
     {
       "brand": "G.I. Joe",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HAS",
       "exchange": "NasdaqGS",
       "parent_name": "Hasbro, Inc.",
@@ -13472,7 +13471,7 @@
     {
       "brand": "Dell",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DELL",
       "exchange": "NYSE",
       "parent_name": "Dell Technologies Inc.",
@@ -13483,7 +13482,7 @@
     {
       "brand": "Alienware",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DELL",
       "exchange": "NYSE",
       "parent_name": "Dell Technologies Inc.",
@@ -13494,7 +13493,7 @@
     {
       "brand": "Logitech",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOGI",
       "exchange": "NasdaqGS",
       "parent_name": "Logitech International S.A.",
@@ -13505,7 +13504,7 @@
     {
       "brand": "Logitech G",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOGI",
       "exchange": "NasdaqGS",
       "parent_name": "Logitech International S.A.",
@@ -13516,7 +13515,7 @@
     {
       "brand": "Blue Microphones",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOGI",
       "exchange": "NasdaqGS",
       "parent_name": "Logitech International S.A.",
@@ -13527,7 +13526,7 @@
     {
       "brand": "Ultimate Ears",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOGI",
       "exchange": "NasdaqGS",
       "parent_name": "Logitech International S.A.",
@@ -13538,7 +13537,7 @@
     {
       "brand": "Astro Gaming",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LOGI",
       "exchange": "NasdaqGS",
       "parent_name": "Logitech International S.A.",
@@ -13549,7 +13548,7 @@
     {
       "brand": "Sonos",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "SONO",
       "exchange": "NasdaqGS",
       "parent_name": "Sonos, Inc.",
@@ -13560,7 +13559,7 @@
     {
       "brand": "Garmin",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GRMN",
       "exchange": "NYSE",
       "parent_name": "Garmin Ltd.",
@@ -13571,7 +13570,7 @@
     {
       "brand": "Forerunner",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GRMN",
       "exchange": "NYSE",
       "parent_name": "Garmin Ltd.",
@@ -13582,7 +13581,7 @@
     {
       "brand": "Fenix",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GRMN",
       "exchange": "NYSE",
       "parent_name": "Garmin Ltd.",
@@ -13604,7 +13603,7 @@
     {
       "brand": "Intel",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTC",
       "exchange": "NasdaqGS",
       "parent_name": "Intel Corporation",
@@ -13615,7 +13614,7 @@
     {
       "brand": "Intel Core",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTC",
       "exchange": "NasdaqGS",
       "parent_name": "Intel Corporation",
@@ -13626,7 +13625,7 @@
     {
       "brand": "Mobileye",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTC",
       "exchange": "NasdaqGS",
       "parent_name": "Intel Corporation",
@@ -13637,7 +13636,7 @@
     {
       "brand": "Qualcomm",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "QCOM",
       "exchange": "NasdaqGS",
       "parent_name": "QUALCOMM Incorporated",
@@ -13648,7 +13647,7 @@
     {
       "brand": "Snapdragon",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "QCOM",
       "exchange": "NasdaqGS",
       "parent_name": "QUALCOMM Incorporated",
@@ -13659,7 +13658,7 @@
     {
       "brand": "Shopify",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "SHOP",
       "exchange": "NYSE",
       "parent_name": "Shopify Inc.",
@@ -13670,7 +13669,7 @@
     {
       "brand": "Shop Pay",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "SHOP",
       "exchange": "NYSE",
       "parent_name": "Shopify Inc.",
@@ -13681,7 +13680,7 @@
     {
       "brand": "PayPal",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PYPL",
       "exchange": "NasdaqGS",
       "parent_name": "PayPal Holdings, Inc.",
@@ -13692,7 +13691,7 @@
     {
       "brand": "Venmo",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PYPL",
       "exchange": "NasdaqGS",
       "parent_name": "PayPal Holdings, Inc.",
@@ -13703,7 +13702,7 @@
     {
       "brand": "Honey",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PYPL",
       "exchange": "NasdaqGS",
       "parent_name": "PayPal Holdings, Inc.",
@@ -13714,7 +13713,7 @@
     {
       "brand": "Braintree",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PYPL",
       "exchange": "NasdaqGS",
       "parent_name": "PayPal Holdings, Inc.",
@@ -13725,7 +13724,7 @@
     {
       "brand": "Xoom",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PYPL",
       "exchange": "NasdaqGS",
       "parent_name": "PayPal Holdings, Inc.",
@@ -13736,7 +13735,7 @@
     {
       "brand": "Square",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "XYZ",
       "exchange": "NYSE",
       "parent_name": "Block, Inc.",
@@ -13747,7 +13746,7 @@
     {
       "brand": "Cash App",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "XYZ",
       "exchange": "NYSE",
       "parent_name": "Block, Inc.",
@@ -13758,7 +13757,7 @@
     {
       "brand": "Afterpay",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "XYZ",
       "exchange": "NYSE",
       "parent_name": "Block, Inc.",
@@ -13769,7 +13768,7 @@
     {
       "brand": "TIDAL",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "XYZ",
       "exchange": "NYSE",
       "parent_name": "Block, Inc.",
@@ -13780,7 +13779,7 @@
     {
       "brand": "TurboTax",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTU",
       "exchange": "NasdaqGS",
       "parent_name": "Intuit Inc.",
@@ -13791,7 +13790,7 @@
     {
       "brand": "QuickBooks",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTU",
       "exchange": "NasdaqGS",
       "parent_name": "Intuit Inc.",
@@ -13802,7 +13801,7 @@
     {
       "brand": "Credit Karma",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTU",
       "exchange": "NasdaqGS",
       "parent_name": "Intuit Inc.",
@@ -13813,7 +13812,7 @@
     {
       "brand": "Mailchimp",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "INTU",
       "exchange": "NasdaqGS",
       "parent_name": "Intuit Inc.",
@@ -13824,7 +13823,7 @@
     {
       "brand": "DoorDash",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DASH",
       "exchange": "NasdaqGS",
       "parent_name": "DoorDash, Inc.",
@@ -13835,7 +13834,7 @@
     {
       "brand": "Caviar",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DASH",
       "exchange": "NasdaqGS",
       "parent_name": "DoorDash, Inc.",
@@ -13846,7 +13845,7 @@
     {
       "brand": "Wolt",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DASH",
       "exchange": "NasdaqGS",
       "parent_name": "DoorDash, Inc.",
@@ -13857,7 +13856,7 @@
     {
       "brand": "Lyft",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LYFT",
       "exchange": "NasdaqGS",
       "parent_name": "Lyft, Inc.",
@@ -13868,7 +13867,7 @@
     {
       "brand": "Citi Bike",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "LYFT",
       "exchange": "NasdaqGS",
       "parent_name": "Lyft, Inc.",
@@ -13890,7 +13889,7 @@
     {
       "brand": "Etsy",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ETSY",
       "exchange": "NasdaqGS",
       "parent_name": "Etsy, Inc.",
@@ -13901,7 +13900,7 @@
     {
       "brand": "Depop",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ETSY",
       "exchange": "NasdaqGS",
       "parent_name": "Etsy, Inc.",
@@ -13912,7 +13911,7 @@
     {
       "brand": "Reverb",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ETSY",
       "exchange": "NasdaqGS",
       "parent_name": "Etsy, Inc.",
@@ -13934,7 +13933,7 @@
     {
       "brand": "Duolingo",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "DUOL",
       "exchange": "NasdaqGS",
       "parent_name": "Duolingo, Inc.",
@@ -13945,7 +13944,7 @@
     {
       "brand": "Tinder",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MTCH",
       "exchange": "NasdaqGS",
       "parent_name": "Match Group, Inc.",
@@ -13956,7 +13955,7 @@
     {
       "brand": "Hinge",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MTCH",
       "exchange": "NasdaqGS",
       "parent_name": "Match Group, Inc.",
@@ -13967,7 +13966,7 @@
     {
       "brand": "OkCupid",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MTCH",
       "exchange": "NasdaqGS",
       "parent_name": "Match Group, Inc.",
@@ -13978,7 +13977,7 @@
     {
       "brand": "Match.com",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MTCH",
       "exchange": "NasdaqGS",
       "parent_name": "Match Group, Inc.",
@@ -13989,7 +13988,7 @@
     {
       "brand": "Plenty of Fish",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "MTCH",
       "exchange": "NasdaqGS",
       "parent_name": "Match Group, Inc.",
@@ -14022,7 +14021,7 @@
     {
       "brand": "Honda",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HMC",
       "exchange": "NYSE (ADR)",
       "parent_name": "Honda Motor Co., Ltd.",
@@ -14033,7 +14032,7 @@
     {
       "brand": "Acura",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HMC",
       "exchange": "NYSE (ADR)",
       "parent_name": "Honda Motor Co., Ltd.",
@@ -14044,7 +14043,7 @@
     {
       "brand": "Jeep",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14055,7 +14054,7 @@
     {
       "brand": "Ram Trucks",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14066,7 +14065,7 @@
     {
       "brand": "Dodge",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14077,7 +14076,7 @@
     {
       "brand": "Chrysler",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14088,7 +14087,7 @@
     {
       "brand": "Fiat",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14099,7 +14098,7 @@
     {
       "brand": "Alfa Romeo",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14110,7 +14109,7 @@
     {
       "brand": "Maserati",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14121,7 +14120,7 @@
     {
       "brand": "Mopar",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "STLA",
       "exchange": "NYSE",
       "parent_name": "Stellantis N.V.",
@@ -14275,7 +14274,7 @@
     {
       "brand": "Goodyear",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GT",
       "exchange": "NasdaqGS",
       "parent_name": "The Goodyear Tire & Rubber Company",
@@ -14286,7 +14285,7 @@
     {
       "brand": "Cooper Tires",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GT",
       "exchange": "NasdaqGS",
       "parent_name": "The Goodyear Tire & Rubber Company",
@@ -14297,7 +14296,7 @@
     {
       "brand": "Dunlop",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GT",
       "exchange": "NasdaqGS",
       "parent_name": "The Goodyear Tire & Rubber Company",
@@ -14308,7 +14307,7 @@
     {
       "brand": "Kelly Tires",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GT",
       "exchange": "NasdaqGS",
       "parent_name": "The Goodyear Tire & Rubber Company",
@@ -14319,7 +14318,7 @@
     {
       "brand": "O'Reilly Auto Parts",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ORLY",
       "exchange": "NasdaqGS",
       "parent_name": "O'Reilly Automotive, Inc.",
@@ -14330,7 +14329,7 @@
     {
       "brand": "AutoZone",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AZO",
       "exchange": "NYSE",
       "parent_name": "AutoZone, Inc.",
@@ -14341,7 +14340,7 @@
     {
       "brand": "Duralast",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AZO",
       "exchange": "NYSE",
       "parent_name": "AutoZone, Inc.",
@@ -14352,7 +14351,7 @@
     {
       "brand": "CarMax",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "KMX",
       "exchange": "NYSE",
       "parent_name": "CarMax, Inc.",
@@ -14363,7 +14362,7 @@
     {
       "brand": "Carvana",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CVNA",
       "exchange": "NYSE",
       "parent_name": "Carvana Co.",
@@ -14396,7 +14395,7 @@
     {
       "brand": "Verizon",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VZ",
       "exchange": "NYSE",
       "parent_name": "Verizon Communications Inc.",
@@ -14407,7 +14406,7 @@
     {
       "brand": "Visible",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VZ",
       "exchange": "NYSE",
       "parent_name": "Verizon Communications Inc.",
@@ -14418,7 +14417,7 @@
     {
       "brand": "Straight Talk",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VZ",
       "exchange": "NYSE",
       "parent_name": "Verizon Communications Inc.",
@@ -14429,7 +14428,7 @@
     {
       "brand": "TracFone",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "VZ",
       "exchange": "NYSE",
       "parent_name": "Verizon Communications Inc.",
@@ -14440,7 +14439,7 @@
     {
       "brand": "T-Mobile",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "TMUS",
       "exchange": "NasdaqGS",
       "parent_name": "T-Mobile US, Inc.",
@@ -14451,7 +14450,7 @@
     {
       "brand": "Metro by T-Mobile",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "TMUS",
       "exchange": "NasdaqGS",
       "parent_name": "T-Mobile US, Inc.",
@@ -14462,7 +14461,7 @@
     {
       "brand": "Mint Mobile",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "TMUS",
       "exchange": "NasdaqGS",
       "parent_name": "T-Mobile US, Inc.",
@@ -14572,7 +14571,7 @@
     {
       "brand": "United Airlines",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "UAL",
       "exchange": "NasdaqGS",
       "parent_name": "United Airlines Holdings, Inc.",
@@ -14583,7 +14582,7 @@
     {
       "brand": "MileagePlus",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "UAL",
       "exchange": "NasdaqGS",
       "parent_name": "United Airlines Holdings, Inc.",
@@ -14594,7 +14593,7 @@
     {
       "brand": "American Airlines",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AAL",
       "exchange": "NasdaqGS",
       "parent_name": "American Airlines Group Inc.",
@@ -14605,7 +14604,7 @@
     {
       "brand": "AAdvantage",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "AAL",
       "exchange": "NasdaqGS",
       "parent_name": "American Airlines Group Inc.",
@@ -14616,7 +14615,7 @@
     {
       "brand": "Carnival Cruise Line",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CCL",
       "exchange": "NYSE",
       "parent_name": "Carnival Corporation & plc",
@@ -14627,7 +14626,7 @@
     {
       "brand": "Princess Cruises",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CCL",
       "exchange": "NYSE",
       "parent_name": "Carnival Corporation & plc",
@@ -14638,7 +14637,7 @@
     {
       "brand": "Holland America",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CCL",
       "exchange": "NYSE",
       "parent_name": "Carnival Corporation & plc",
@@ -14649,7 +14648,7 @@
     {
       "brand": "Cunard",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "CCL",
       "exchange": "NYSE",
       "parent_name": "Carnival Corporation & plc",
@@ -14660,7 +14659,7 @@
     {
       "brand": "Royal Caribbean",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "RCL",
       "exchange": "NYSE",
       "parent_name": "Royal Caribbean Group",
@@ -14671,7 +14670,7 @@
     {
       "brand": "Celebrity Cruises",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "RCL",
       "exchange": "NYSE",
       "parent_name": "Royal Caribbean Group",
@@ -14682,7 +14681,7 @@
     {
       "brand": "Silversea",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "RCL",
       "exchange": "NYSE",
       "parent_name": "Royal Caribbean Group",
@@ -14836,7 +14835,7 @@
     {
       "brand": "Advil",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14847,7 +14846,7 @@
     {
       "brand": "Sensodyne",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14858,7 +14857,7 @@
     {
       "brand": "Tums",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14869,7 +14868,7 @@
     {
       "brand": "Centrum",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14880,7 +14879,7 @@
     {
       "brand": "Emergen-C",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14891,7 +14890,7 @@
     {
       "brand": "Flonase",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14902,7 +14901,7 @@
     {
       "brand": "Theraflu",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14913,7 +14912,7 @@
     {
       "brand": "Robitussin",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14924,7 +14923,7 @@
     {
       "brand": "Voltaren",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14935,7 +14934,7 @@
     {
       "brand": "Excedrin",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14946,7 +14945,7 @@
     {
       "brand": "ChapStick",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14957,7 +14956,7 @@
     {
       "brand": "Pronamel",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14968,7 +14967,7 @@
     {
       "brand": "Polident",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14979,7 +14978,7 @@
     {
       "brand": "Abreva",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -14990,7 +14989,7 @@
     {
       "brand": "Benefiber",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "HLN",
       "exchange": "NYSE (ADR)",
       "parent_name": "Haleon plc",
@@ -15001,7 +15000,7 @@
     {
       "brand": "Pfizer",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PFE",
       "exchange": "NYSE",
       "parent_name": "Pfizer Inc.",
@@ -15012,7 +15011,7 @@
     {
       "brand": "Paxlovid",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "PFE",
       "exchange": "NYSE",
       "parent_name": "Pfizer Inc.",
@@ -15023,7 +15022,7 @@
     {
       "brand": "Ensure",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15034,7 +15033,7 @@
     {
       "brand": "Pedialyte",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15045,7 +15044,7 @@
     {
       "brand": "Similac",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15056,7 +15055,7 @@
     {
       "brand": "PediaSure",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15067,7 +15066,7 @@
     {
       "brand": "FreeStyle Libre",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15078,7 +15077,7 @@
     {
       "brand": "Glucerna",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15089,7 +15088,7 @@
     {
       "brand": "ZonePerfect",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "ABT",
       "exchange": "NYSE",
       "parent_name": "Abbott Laboratories",
@@ -15100,7 +15099,7 @@
     {
       "brand": "Titleist",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GOLF",
       "exchange": "NYSE",
       "parent_name": "Acushnet Holdings Corp.",
@@ -15111,7 +15110,7 @@
     {
       "brand": "FootJoy",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GOLF",
       "exchange": "NYSE",
       "parent_name": "Acushnet Holdings Corp.",
@@ -15122,7 +15121,7 @@
     {
       "brand": "Scotty Cameron",
       "aliases": [],
-      "ownership": "other_public",
+      "ownership": "catalog_public",
       "ticker": "GOLF",
       "exchange": "NYSE",
       "parent_name": "Acushnet Holdings Corp.",
@@ -16259,6 +16258,285 @@
       "note": "Midjourney is a privately held independent AI research lab.",
       "domain": "midjourney.com",
       "logo_url": "https://www.google.com/s2/favicons?domain=midjourney.com&sz=128"
+    },
+    {
+      "brand": "Invisalign",
+      "aliases": [
+        "Align Technology"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ALGN",
+      "parent_name": "Align Technology, Inc.",
+      "note": "Publicly traded (ALGN) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ALGN.png"
+    },
+    {
+      "brand": "AppLovin",
+      "aliases": [
+        "App Lovin"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "APP",
+      "parent_name": "AppLovin Corporation",
+      "note": "Publicly traded (APP) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/APP.png"
+    },
+    {
+      "brand": "Cinemark",
+      "aliases": [
+        "Cinemark Theatres"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CNK",
+      "parent_name": "Cinemark Holdings Inc",
+      "note": "Publicly traded (CNK) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CNK.png"
+    },
+    {
+      "brand": "Corsair",
+      "aliases": [
+        "Corsair Gaming",
+        "Elgato",
+        "SCUF Gaming"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CRSR",
+      "parent_name": "Corsair Gaming Inc",
+      "note": "Publicly traded (CRSR) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CRSR.png"
+    },
+    {
+      "brand": "Cirrus Logic",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CRUS",
+      "parent_name": "Cirrus Logic, Inc.",
+      "note": "Publicly traded (CRUS) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CRUS.png"
+    },
+    {
+      "brand": "CrowdStrike",
+      "aliases": [
+        "CrowdStrike Falcon"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CRWD",
+      "parent_name": "CrowdStrike Holdings, Inc.",
+      "note": "Publicly traded (CRWD) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CRWD.png"
+    },
+    {
+      "brand": "DraftKings",
+      "aliases": [
+        "Draft Kings"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DKNG",
+      "parent_name": "DraftKings Inc.",
+      "note": "Publicly traded (DKNG) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950813883726.png"
+    },
+    {
+      "brand": "Dolby",
+      "aliases": [
+        "Dolby Atmos",
+        "Dolby Vision",
+        "Dolby Laboratories"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DLB",
+      "parent_name": "Dolby Laboratories, Inc.",
+      "note": "Publicly traded (DLB) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/DLB.png"
+    },
+    {
+      "brand": "Formula One",
+      "aliases": [
+        "Formula 1",
+        "F1"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "FWONK",
+      "parent_name": "Liberty Media Corporation",
+      "note": "Publicly traded (FWONK) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/FWONA.png"
+    },
+    {
+      "brand": "GameStop",
+      "aliases": [
+        "Game Stop"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "GME",
+      "parent_name": "GameStop Corp.",
+      "note": "Publicly traded (GME) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GME.png"
+    },
+    {
+      "brand": "Hyatt",
+      "aliases": [
+        "Hyatt Hotels",
+        "Park Hyatt",
+        "Grand Hyatt",
+        "Andaz"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "H",
+      "parent_name": "Hyatt Hotels Corp",
+      "note": "Publicly traded (H) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/H.png"
+    },
+    {
+      "brand": "Harley-Davidson",
+      "aliases": [
+        "Harley Davidson"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HOG",
+      "parent_name": "Harley-Davidson, Inc.",
+      "note": "Publicly traded (HOG) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/HOG.png"
+    },
+    {
+      "brand": "Koss",
+      "aliases": [
+        "Koss Headphones"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KOSS",
+      "parent_name": "Koss Corp",
+      "note": "Publicly traded (KOSS) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/942959069376.png"
+    },
+    {
+      "brand": "Life Time",
+      "aliases": [
+        "Life Time Fitness"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "LTH",
+      "parent_name": "Life Time Group Holdings, Inc.",
+      "note": "Publicly traded (LTH) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950460447606.png"
+    },
+    {
+      "brand": "Madison Square Garden Entertainment",
+      "aliases": [
+        "MSG Entertainment",
+        "Radio City Music Hall"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSGE",
+      "parent_name": "Madison Square Garden Entertainment Corp",
+      "note": "Publicly traded (MSGE) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950838287926.png"
+    },
+    {
+      "brand": "Norwegian Cruise Line",
+      "aliases": [
+        "Norwegian Cruise",
+        "Oceania Cruises",
+        "Regent Seven Seas"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NCLH",
+      "parent_name": "Norwegian Cruise Line Holdings Ltd.",
+      "note": "Publicly traded (NCLH) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NCLH.png"
+    },
+    {
+      "brand": "The New York Times",
+      "aliases": [
+        "NYTimes",
+        "New York Times",
+        "Wordle",
+        "The Athletic",
+        "Wirecutter"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NYT",
+      "parent_name": "The New York Times Company",
+      "note": "Publicly traded (NYT) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NYT.png"
+    },
+    {
+      "brand": "Omnipod",
+      "aliases": [
+        "Insulet"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PODD",
+      "parent_name": "Insulet Corporation",
+      "note": "Publicly traded (PODD) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/PODD.png"
+    },
+    {
+      "brand": "Reservoir Media",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "RSVR",
+      "parent_name": "Reservoir Media Inc",
+      "note": "Publicly traded (RSVR) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950791789426.png"
+    },
+    {
+      "brand": "Sea Limited",
+      "aliases": [
+        "Garena",
+        "Free Fire",
+        "Shopee"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SE",
+      "parent_name": "Sea Ltd",
+      "note": "Publicly traded (SE) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/SE.png"
+    },
+    {
+      "brand": "StubHub",
+      "aliases": [
+        "Viagogo"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "STUB",
+      "parent_name": "Stubhub Holdings, Inc",
+      "note": "Publicly traded (STUB) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/942972733686.png"
+    },
+    {
+      "brand": "Tencent Music",
+      "aliases": [
+        "QQ Music"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TME",
+      "parent_name": "Tencent Music Entertainment Group",
+      "note": "Publicly traded (TME) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TME.png"
+    },
+    {
+      "brand": "TripAdvisor",
+      "aliases": [
+        "Trip Advisor",
+        "Viator"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TRIP",
+      "parent_name": "TripAdvisor, Inc.",
+      "note": "Publicly traded (TRIP) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TRIP.png"
+    },
+    {
+      "brand": "The Trade Desk",
+      "aliases": [
+        "Trade Desk"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TTD",
+      "parent_name": "The Trade Desk, Inc.",
+      "note": "Publicly traded (TTD) — now in fun(d)'s curated catalog.",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TTD.png"
     }
-  ]
+  ],
+  "updated": "2026-12-12"
 }

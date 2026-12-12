@@ -138,20 +138,25 @@ def test_noncanonical_limit_is_422_and_valid_limits_match_main(client):
     user_id = _onboard(client, ["gaming"])
     omitted = client.get("/cards", params={"user_id": user_id})
     assert omitted.status_code == 200
-    main_cards = json.loads(FIXTURE.read_text(encoding="utf-8"))["cards"]
+    full = client.get("/cards", params={"user_id": user_id, "limit": 50})
+    assert full.status_code == 200
+    full_cards = full.json()["cards"]
     omitted_cards = omitted.json()["cards"]
-    # Card bodies stay locked. Order inside a tied score follows the user id.
-    assert {card["ticker"]: card for card in omitted_cards} == {
-        card["ticker"]: card for card in main_cards
-    }
+    assert omitted_cards == full_cards[:10]
+    assert len(omitted_cards) == 10
+    # The original gaming card bodies stay locked inside the larger catalog.
+    locked = json.loads(FIXTURE.read_text(encoding="utf-8"))["cards"]
+    by_ticker = {card["ticker"]: card for card in full_cards}
+    for card in locked:
+        assert by_ticker[card["ticker"]] == card
 
     for number in (1, 10, 50):
         response = client.get("/cards", params={"user_id": user_id, "limit": str(number)})
         assert response.status_code == 200
-        if number >= len(main_cards):
-            assert response.content == omitted.content
+        if number >= len(full_cards):
+            assert response.json()["cards"] == full_cards
         else:
-            assert response.json()["cards"] == omitted_cards[:number]
+            assert response.json()["cards"] == full_cards[:number]
 
     for url in (
         f"/cards?user_id={user_id}&limit=10.0",
@@ -335,11 +340,14 @@ def test_omitted_limit_matches_explicit_limit_and_the_locked_card_bodies(client)
     assert omitted.status_code == 200
     assert explicit.status_code == 200
     assert explicit.content == omitted.content
-    assert len(omitted.json()["cards"]) == 8
+    assert len(omitted.json()["cards"]) == 10
+    full = client.get("/cards", params={"user_id": user_id, "limit": 50})
+    assert full.status_code == 200
     locked = json.loads(FIXTURE.read_text(encoding="utf-8"))["cards"]
-    assert {card["ticker"]: card for card in omitted.json()["cards"]} == {
-        card["ticker"]: card for card in locked
-    }
+    by_ticker = {card["ticker"]: card for card in full.json()["cards"]}
+    for card in locked:
+        assert by_ticker[card["ticker"]] == card
+    assert omitted.json()["cards"] == full.json()["cards"][:10]
 
 
 def test_limit_returns_the_same_card_fields(client):

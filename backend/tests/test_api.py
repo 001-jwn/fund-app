@@ -3,10 +3,23 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
-GAMING = {"NVDA", "AMD", "RBLX", "TTWO", "NTES", "U", "MSFT", "SONY"}
-TRAVEL = {"BKNG", "ABNB", "MAR", "HLT", "DAL", "LUV", "EXPE", "UBER"}
-MUSIC = {"LYV", "SPOT", "WMG", "AAPL", "AMZN", "SIRI", "SPHR"}
+
+def _interest_tickers(interest: str) -> set[str]:
+    path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        row["ticker"]
+        for row in payload["companies"]
+        if any(item.get("interest") == interest for item in row.get("interests") or [])
+    }
+
+
+GAMING = _interest_tickers("gaming")
+TRAVEL = _interest_tickers("travel")
+MUSIC = _interest_tickers("music")
+AUTO = _interest_tickers("automobile")
 
 
 def _onboard(client, interests):
@@ -289,7 +302,7 @@ def test_running_without_finnhub_key_does_not_call_network(client, monkeypatch):
 
     user_id = _onboard(client, ["automobile"])
     cards = _cards(client, user_id)
-    assert {card["ticker"] for card in cards} == {"TSLA", "TM", "F", "GM", "RIVN", "RACE", "APTV", "BWA"}
+    assert {card["ticker"] for card in cards} == AUTO
     for card in cards:
         assert card["price_available"] is False
         assert card["current_price"] is None
@@ -363,7 +376,7 @@ def test_refresh_stores_live_fields_and_keeps_seed_quarter_date(client, monkeypa
     from app.seed.load_seed import SEED_PATH, load_seed
 
     before = SEED_PATH.read_bytes()
-    assert load_seed() == 80
+    assert load_seed() == 160
     assert SEED_PATH.read_bytes() == before
     session = SessionLocal()
     assert session.get(Company, "NVDA").current_price == 210.5
@@ -464,11 +477,11 @@ def test_seed_file_location_and_contents(client):
 
     session = SessionLocal()
     tickers = {row.ticker for row in session.query(Company).all()}
-    assert len(tickers) == 80
+    assert len(tickers) == 160
     assert "NTES" in tickers and "SPHR" in tickers
     assert "EA" not in tickers and "EB" not in tickers
     assert session.query(Company).filter(Company.status != "active").count() == 0
-    assert session.query(CompanyInterest).count() == 80
+    assert session.query(CompanyInterest).count() == 160
     assert session.query(Company).filter(Company.holder_count.isnot(None)).count() == 0
     assert session.query(Company).filter(Company.current_price.isnot(None)).count() == 0
     session.close()

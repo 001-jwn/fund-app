@@ -5,17 +5,30 @@ Peer rows exist only in this file's database. Nothing here writes fund.db.
 
 from __future__ import annotations
 
+import json
 import logging
+from pathlib import Path
 
 import pytest
 from sqlalchemy import event
 
 from app.schemas import CardOut, HealthOut
 
-GAMING = {"NVDA", "AMD", "RBLX", "TTWO", "NTES", "U", "MSFT", "SONY"}
-TRAVEL = {"BKNG", "ABNB", "MAR", "HLT", "DAL", "LUV", "EXPE", "UBER"}
-MUSIC = {"LYV", "SPOT", "WMG", "AAPL", "AMZN", "SIRI", "SPHR"}
-AUTO = {"TSLA", "TM", "F", "GM", "RIVN", "RACE", "APTV", "BWA"}
+
+def _interest_tickers(interest: str) -> set[str]:
+    path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        row["ticker"]
+        for row in payload["companies"]
+        if any(item.get("interest") == interest for item in row.get("interests") or [])
+    }
+
+
+GAMING = _interest_tickers("gaming")
+TRAVEL = _interest_tickers("travel")
+MUSIC = _interest_tickers("music")
+AUTO = _interest_tickers("automobile")
 
 # Collaborative points are not a response field.
 CARD_KEYS = {
@@ -51,15 +64,15 @@ CARD_KEYS = {
 }
 
 # R1 after a Tesla like, Rivian still on auto_ev: Rivian alone on top, then a tie.
-R1_AFTER_TSLA = {"RIVN", "APTV", "BWA", "F", "GM", "RACE", "TM"}
+R1_AFTER_TSLA = AUTO - {"TSLA"}
 # Rivian's sub_theme cleared, so every remaining auto name ties.
-BLANK_TIED = {"APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM"}
+BLANK_TIED = AUTO - {"TSLA"}
 # Ford has a flat cached quote (+1 live) and Rivian's sub_theme is blank.
 # Higher tiers come first. Order inside a tier is the per-user tie-break.
 WEDGE_TIERS = {
-    "zero": [{"F"}, {"APTV", "BWA", "GM", "RACE", "RIVN", "TM"}],
-    "plus_one": [{"F", "RIVN"}, {"APTV", "BWA", "GM", "RACE", "TM"}],
-    "plus_two": [{"RIVN"}, {"F"}, {"APTV", "BWA", "GM", "RACE", "TM"}],
+    "zero": [{"F"}, AUTO - {"TSLA", "F"}],
+    "plus_one": [{"F", "RIVN"}, AUTO - {"TSLA", "F", "RIVN"}],
+    "plus_two": [{"RIVN"}, {"F"}, AUTO - {"TSLA", "F", "RIVN"}],
 }
 WEDGE_POINTS = {"zero": 0, "plus_one": 1, "plus_two": 2}
 
@@ -329,7 +342,7 @@ def test_active_seed_universe_is_the_locked_catalog():
 
     seeds = active_seed_tickers()
     assert GAMING | TRAVEL | MUSIC | AUTO <= seeds
-    assert len(seeds) == 80
+    assert len(seeds) == 160
 
 
 def test_flag_off_matches_r1_bytes_and_skips_the_peer_query(client, monkeypatch):
@@ -490,7 +503,7 @@ def test_plus_two_beats_a_tied_plus_one_pair(client, monkeypatch):
     # Rivian is +2. Ford's live +1 ties Toyota's +1. The rest stay behind that pair.
     _assert_tiers(
         _tickers(client, user_id),
-        [{"RIVN"}, {"F", "TM"}, {"APTV", "BWA", "GM", "RACE"}],
+        [{"RIVN"}, {"F", "TM"}, AUTO - {"TSLA", "RIVN", "F", "TM"}],
     )
     scores = _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN", "TM", "F", "APTV"])
     assert scores.get("RIVN", 0) == 2
@@ -516,7 +529,7 @@ def test_tied_plus_one_candidates_share_one_tier(client, monkeypatch):
     # Ford, Rivian, and Toyota tie at 4. Their order is the per-user tie-break.
     _assert_tiers(
         _tickers(client, user_id),
-        [{"F", "RIVN", "TM"}, {"APTV", "BWA", "GM", "RACE"}],
+        [{"F", "RIVN", "TM"}, AUTO - {"TSLA", "F", "RIVN", "TM"}],
     )
     scores = _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN", "TM", "F"])
     assert scores.get("RIVN", 0) == 1
@@ -650,14 +663,14 @@ def test_non_seed_tickers_are_not_anchors_or_candidates(client, monkeypatch):
     # Fake Motors shares Automobile, but it is not one of the seed tickers, so it is not lifted.
     seeded_tickers = _tickers(client, seeded)
     assert seeded_tickers[0] == "RIVN"
-    assert set(seeded_tickers) == {"RIVN", "APTV", "BWA", "F", "FAKE", "GM", "RACE", "TM"}
+    assert set(seeded_tickers) == (AUTO - {"TSLA"}) | {"FAKE"}
     assert _score_map(seeded, ["automobile"], ["TSLA"], {"FAKE", "RIVN"}).get("FAKE", 0) == 0
     assert _score_map(seeded, ["automobile"], ["TSLA"], {"RIVN"}).get("RIVN", 0) == 2
 
     outsider = _onboard(client, ["automobile"])
     _like(client, outsider, "FAKE")
     # A like of a non-seed does not anchor Rivian, even when every peer liked both.
-    assert set(_tickers(client, outsider)) == {"APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM", "TSLA"}
+    assert set(_tickers(client, outsider)) == AUTO
     assert _score_map(outsider, ["automobile"], ["FAKE"], {"RIVN", "TSLA"}) == {}
 
 
@@ -674,7 +687,7 @@ def test_requesting_user_does_not_fill_the_pool(client, monkeypatch):
     # Nine others plus this user (Tesla and GM) is still under 10. Rivian stays tied with Ford.
     _assert_tiers(
         [card["ticker"] for card in on],
-        [{"F", "RACE", "RIVN", "TM"}, {"APTV", "BWA"}],
+        [{"F", "RACE", "RIVN", "TM"}, AUTO - {"TSLA", "GM", "F", "RACE", "RIVN", "TM"}],
     )
     assert on == off
     assert _score_map(user_id, ["automobile"], ["TSLA", "GM"], ["RIVN"]) == {}
@@ -709,7 +722,7 @@ def test_disliked_ticker_stays_hidden_when_peers_would_boost_it(client, monkeypa
     monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
     hidden_on = _tickers(client, user_id)
     assert hidden_on == hidden_off
-    assert set(hidden_on) == {"APTV", "BWA", "F", "GM", "RACE", "TM"}
+    assert set(hidden_on) == AUTO - {"TSLA", "RIVN"}
     assert "RIVN" not in hidden_on
 
 

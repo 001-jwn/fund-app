@@ -225,14 +225,14 @@ def test_directory_examples_logos_and_catalog_mirror(client, monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", boom)
     copy = _copy()
-    celsius = _search(client, "Celsius")
-    assert celsius.status_code == 200, celsius.text
-    body = celsius.json()["results"][0]
+    neutrogena = _search(client, "Neutrogena")
+    assert neutrogena.status_code == 200, neutrogena.text
+    body = neutrogena.json()["results"][0]
     assert body["state"] == "other_public"
-    assert body["brand_name"] == "Celsius"
-    assert body["ticker"] == "CELH"
-    assert body["parent_name"] == "Celsius Holdings, Inc."
-    assert body["logo_url"].startswith("https://www.google.com/s2/favicons?domain=celsius.com")
+    assert body["brand_name"] == "Neutrogena"
+    assert body["ticker"] == "KVUE"
+    assert body["parent_name"] == "Kenvue Inc."
+    assert body["logo_url"].startswith("https://www.google.com/s2/favicons?domain=kenvue.com")
     assert body["current_price"] is None
     assert body["price_change_percent"] is None
     assert body["card"] is None
@@ -566,9 +566,9 @@ def test_directory_other_public_hydrates_a_cached_or_live_quote(client, monkeypa
     now = utcnow()
     session.add(
         DiscoverFinnhubCache(
-            query_key="ticker:CELH",
+            query_key="ticker:KVUE",
             found=True,
-            ticker="CELH",
+            ticker="KVUE",
             current_price=35.405,
             price_change_percent=1.6509,
             quote_fetched_at=now,
@@ -577,43 +577,43 @@ def test_directory_other_public_hydrates_a_cached_or_live_quote(client, monkeypa
     )
     session.commit()
     session.close()
-    cached = _search(client, "Celsius").json()["results"][0]
-    assert cached["logo_url"].startswith("https://www.google.com/s2/favicons?domain=celsius.com")
+    cached = _search(client, "Neutrogena").json()["results"][0]
+    assert cached["logo_url"].startswith("https://www.google.com/s2/favicons?domain=kenvue.com")
     assert cached["current_price"] == pytest.approx(35.405)
     assert cached["price_change_percent"] == pytest.approx(1.6509)
     assert "Public company traded on" not in (cached["note"] or "")
 
     _age(
-        "ticker:CELH",
+        "ticker:KVUE",
         quote_fetched_at=utcnow() - timedelta(seconds=FINNHUB_QUOTE_TTL_SECONDS + 5),
     )
-    stale = _search(client, "Celsius").json()["results"][0]
+    stale = _search(client, "Neutrogena").json()["results"][0]
     assert stale["current_price"] is None
     assert stale["logo_url"].startswith("https://")
 
     calls = _install_finnhub(
         monkeypatch,
-        lambda url: (200, {"c": 40.0, "dp": 2.0}) if "/quote?" in url and "symbol=CELH" in url else (_ for _ in ()).throw(AssertionError(url)),
+        lambda url: (200, {"c": 40.0, "dp": 2.0}) if "/quote?" in url and "symbol=KVUE" in url else (_ for _ in ()).throw(AssertionError(url)),
     )
-    live = _search(client, "Celsius").json()["results"][0]
+    live = _search(client, "Neutrogena").json()["results"][0]
     assert live["current_price"] == pytest.approx(40.0)
     assert live["price_change_percent"] == pytest.approx(2.0)
-    assert live["logo_url"].startswith("https://www.google.com/s2/favicons?domain=celsius.com")
+    assert live["logo_url"].startswith("https://www.google.com/s2/favicons?domain=kenvue.com")
     assert _kinds(calls) == ["quote"]
-    again = _search(client, "Celsius")
+    again = _search(client, "Neutrogena")
     assert again.json()["results"][0]["current_price"] == pytest.approx(40.0)
     assert _kinds(calls) == ["quote"]
 
 
 def test_directory_quote_error_is_not_cached(client, monkeypatch):
     calls = _install_finnhub(monkeypatch, lambda url: (429, None))
-    body = _search(client, "Celsius").json()["results"][0]
-    assert body["ticker"] == "CELH"
+    body = _search(client, "Neutrogena").json()["results"][0]
+    assert body["ticker"] == "KVUE"
     assert body["logo_url"].startswith("https://")
     assert body["current_price"] is None
     assert body["price_change_percent"] is None
     assert _cache_rows() == []
-    _search(client, "Celsius")
+    _search(client, "Neutrogena")
     assert len(calls) == 2
 
 

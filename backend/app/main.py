@@ -93,6 +93,15 @@ def create_app() -> FastAPI:
     return app
 
 
+def _companies_seeded(session) -> int:
+    """Curated companies only.
+
+    A Discover like can store an active company with is_curated False.
+    Those rows stay out of this count.
+    """
+    return session.query(Company).filter(Company.is_curated.is_(True)).count()
+
+
 def _health() -> HealthOut:
     """Lightweight connectivity check. The body never includes a URL or a key."""
     if dbmod.ENGINE is None or dbmod.SessionLocal is None:
@@ -102,7 +111,7 @@ def _health() -> HealthOut:
             connection.exec_driver_sql("SELECT 1")
         session = dbmod.SessionLocal()
         try:
-            seeded = session.query(Company).count()
+            seeded = _companies_seeded(session)
         finally:
             session.close()
     except HTTPException:
