@@ -9,6 +9,7 @@ import {
   updatesNavLabel,
 } from "./alertView";
 import CollectionsSection from "./Collections";
+import DiscoverScreen from "./Discover";
 import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
@@ -672,6 +673,22 @@ export default function App() {
   const showBanner = showLiveDataBanner({ screen, card: current, matches });
   const screenLoadError = loadErrorScreen === screen ? loadError : "";
 
+  async function onDiscoverLiked(card) {
+    const ticker = card && card.ticker;
+    if (ticker) {
+      setMatches((prev) => (
+        prev.some((match) => match.ticker === ticker) ? prev : [{ ...card }, ...prev]
+      ));
+      setQueue((prev) => prev.filter((item) => item.ticker !== ticker));
+    }
+    try {
+      const data = await getMatches(userId);
+      setMatches(data.matches || []);
+    } catch (err) {
+      if (err && err.status === 404) forgetUser(SESSION_MISSING);
+    }
+  }
+
   return (
     <main>
       <header className="topbar">
@@ -690,6 +707,13 @@ export default function App() {
             onClick={() => setScreen("swipe")}
           >
             Swipe
+          </button>
+          <button
+            type="button"
+            className={screen === "discover" ? "active" : ""}
+            onClick={() => setScreen("discover")}
+          >
+            Discover
           </button>
           <button
             type="button"
@@ -811,6 +835,24 @@ export default function App() {
             onRetry={retryCollections}
           />
         </section>
+      ) : null}
+
+      {userId ? (
+        <div hidden={screen !== "discover"}>
+          <DiscoverScreen
+            userId={userId}
+            likedTickers={matches.map((match) => match.ticker)}
+            onLiked={onDiscoverLiked}
+            renderCard={(card) => (
+              <CompanyCard
+                card={card}
+                showNews
+                appearance={appearance}
+                userInterests={userInterests}
+              />
+            )}
+          />
+        </div>
       ) : null}
 
       {screen === "matches" ? (

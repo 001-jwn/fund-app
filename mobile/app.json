@@ -13,7 +13,8 @@
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
-        "NSLocalNetworkUsageDescription": "fun(d) connects to the fun(d) server on your Mac so it can load companies."
+        "NSLocalNetworkUsageDescription": "fun(d) connects to the fun(d) server on your Mac so it can load companies.",
+        "NSCameraUsageDescription": "fun(d) uses your camera to scan product barcodes and show you which company owns the brand."
       }
     },
     "android": {
