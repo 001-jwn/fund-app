@@ -9,20 +9,25 @@ To accept connections from an iPhone on the same Wi-Fi:
 
 from __future__ import annotations
 
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import db as dbmod
 from app.db import configure_engine, init_db
-from app.errors import UnhandledErrorMiddleware, register_exception_handlers
-from app.routers import alerts, cards, collections, discover, matches, onboarding, swipes, updates
-from app.schemas import API_SERVER_RESPONSES, HealthOut
-from app.services.live import finnhub_mode_label, start_refresher, stop_refresher
+from app.errors import DATA_UNAVAILABLE, UnhandledErrorMiddleware, register_exception_handlers
+from app.models import Company
+from app.routers import alerts, cards, collections, discover, matches, notifications, onboarding, swipes, updates
+from app.schemas import API_SERVER_RESPONSES, ApiErrorOut, HealthOut
+from app.services.live import start_refresher, stop_refresher
+from app.services.scheduler import background_refresh_enabled, start_scheduler, stop_scheduler
+
+logger = logging.getLogger("fund.api")
 
 # backend/app/main.py -> repository root
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +45,10 @@ async def lifespan(_app: FastAPI):
     count = load_seed()
     print(f"fun(d) ready. Loaded {count} companies.", flush=True)
     start_refresher()
+    if start_scheduler():
+        print("Background refresh: on.", flush=True)
     yield
+    stop_scheduler()
     stop_refresher()
     if dbmod.ENGINE is not None:
         dbmod.ENGINE.dispose()
@@ -76,12 +84,42 @@ def create_app() -> FastAPI:
     app.include_router(alerts.router)
     app.include_router(collections.router)
     app.include_router(discover.router)
+    app.include_router(notifications.router)
 
-    @app.get("/health", response_model=HealthOut, responses=API_SERVER_RESPONSES)
+    @app.get("/health", response_model=HealthOut, responses={503: {"model": ApiErrorOut}, **API_SERVER_RESPONSES})
     def health() -> HealthOut:
-        return HealthOut(status="ok", finnhub=finnhub_mode_label())
+        return _health()
 
     return app
+
+
+def _health() -> HealthOut:
+    """Lightweight connectivity check. The body never includes a URL or a key."""
+    if dbmod.ENGINE is None or dbmod.SessionLocal is None:
+        raise HTTPException(status_code=503, detail=DATA_UNAVAILABLE)
+    try:
+        with dbmod.ENGINE.connect() as connection:
+            connection.exec_driver_sql("SELECT 1")
+        session = dbmod.SessionLocal()
+        try:
+            seeded = session.query(Company).count()
+        finally:
+            session.close()
+    except HTTPException:
+        raise
+    except Exception:
+        logger.error("Database health check failed")
+        raise HTTPException(status_code=503, detail=DATA_UNAVAILABLE) from None
+    backend = "postgresql" if dbmod.ENGINE.dialect.name == "postgresql" else "sqlite"
+    key = os.environ.get("FINNHUB_API_KEY", "").strip()
+    return HealthOut(
+        status="ok",
+        database="ok",
+        db_backend=backend,
+        companies_seeded=seeded,
+        finnhub_configured=bool(key),
+        background_refresh_enabled=background_refresh_enabled(),
+    )
 
 
 app = create_app()
