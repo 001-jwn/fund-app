@@ -31,7 +31,8 @@ import { BrokerOpenButton, BrokerPicker } from "./BrokerControls";
 import { BROKER_STORAGE_KEY, normalizeBrokerId } from "./brokers";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
-import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
+import { collectionsAfterFailure } from "./collectionsView";
+import { newsViewModel } from "./newsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
   dislikeCompany,
@@ -147,15 +148,53 @@ function createStyles(colors, appearance) {
     switchTextOn: { color: colors.switchActiveText, fontWeight: "700" },
     scroll: { flex: 1 },
     content: { paddingHorizontal: 16, paddingBottom: 28 },
-    tabBar: {
-      flexDirection: "row",
-      borderTopWidth: 1,
-      borderTopColor: colors.tabbarBorder,
-      backgroundColor: colors.card,
+    menuButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.tabbarBorder,
+      alignItems: "center",
+      justifyContent: "center",
+      marginRight: 8,
     },
-    tabBtn: { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 12, paddingHorizontal: 4 },
-    tabText: { fontSize: 13, fontWeight: "600", color: colors.secondary, textAlign: "center" },
-    tabTextOn: { color: colors.activeTab, fontWeight: "700" },
+    menuGlyph: { fontSize: 20, color: colors.text, fontWeight: "700", lineHeight: 24 },
+    sidebarRoot: { ...StyleSheet.absoluteFillObject, zIndex: 30 },
+    sidebarBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.45)" },
+    sidebar: {
+      position: "absolute",
+      top: 0,
+      bottom: 0,
+      left: 0,
+      width: 280,
+      maxWidth: "86%",
+      backgroundColor: colors.canvas,
+      borderRightWidth: 1,
+      borderRightColor: colors.tabbarBorder,
+      paddingTop: 16,
+      paddingHorizontal: 12,
+      paddingBottom: 24,
+    },
+    sidebarItem: { borderRadius: 12, paddingVertical: 14, paddingHorizontal: 14, marginBottom: 4 },
+    sidebarItemOn: { backgroundColor: colors.card },
+    sidebarItemText: { fontSize: 16, fontWeight: "600", color: colors.text },
+    sidebarItemTextOn: { color: colors.activeTab, fontWeight: "700" },
+    segment: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: colors.switchBg,
+      borderColor: colors.switchBorder,
+      borderWidth: 1,
+      borderRadius: 999,
+      padding: 2,
+      marginTop: 8,
+      marginBottom: 8,
+    },
+    segmentBtn: { flex: 1, borderRadius: 999, paddingVertical: 8, alignItems: "center" },
+    profileLabel: { fontSize: 16, fontWeight: "700", color: colors.text, marginTop: 18, marginBottom: 8 },
+    newsHeadline: { fontSize: 15, lineHeight: 21, fontWeight: "700", color: colors.text },
+    newsMeta: { fontSize: 13, lineHeight: 18, color: colors.muted, marginTop: 4 },
+    newsSummary: { fontSize: 15, lineHeight: 21, color: colors.text, marginTop: 6 },
     heading: { fontSize: 22, fontWeight: "700", color: colors.text, marginTop: 12, marginBottom: 8 },
     sectionLabel: { fontSize: 22, fontWeight: "700", color: colors.text, marginTop: 16 },
     body: { fontSize: 16, color: colors.text, lineHeight: 22 },
@@ -343,12 +382,6 @@ function useTheme() {
   return useContext(ThemeContext);
 }
 
-function openNews(url, onLinkError) {
-  Linking.openURL(url).catch(() => {
-    if (onLinkError) onLinkError("Couldn't open that link. Try again.");
-  });
-}
-
 function NewsBlock({ card, onLinkError }) {
   const { styles } = useTheme();
   if (card.news_status === "none") {
@@ -358,29 +391,33 @@ function NewsBlock({ card, onLinkError }) {
       </Text>
     );
   }
-  if (!card.news_available || !card.latest_news_headline) {
+  const news = newsViewModel(card);
+  if (!news) {
     return (
       <Text style={styles.detail}>
         <Text style={styles.bold}>Latest news:</Text> not available
       </Text>
     );
   }
-  const url = safeNewsUrl(card.latest_news_url || card.news_url);
-  return (
+  const body = (
     <View>
-      <Text style={styles.detail}>
-        <Text style={styles.bold}>Latest news:</Text>{" "}
-        {url ? (
-          <Text style={styles.link} accessibilityRole="link" onPress={() => openNews(url, onLinkError)}>
-            {card.latest_news_headline}
-          </Text>
-        ) : (
-          card.latest_news_headline
-        )}
-      </Text>
-      {card.latest_news_summary ? <Text style={styles.detail}>{card.latest_news_summary}</Text> : null}
-      {card.news_date_label ? <Text style={styles.detail}>{card.news_date_label}</Text> : null}
+      <Text style={styles.newsHeadline}>{news.headline}</Text>
+      {news.meta ? <Text style={styles.newsMeta}>{news.meta}</Text> : null}
+      {news.summary ? <Text style={styles.newsSummary}>{news.summary}</Text> : null}
     </View>
+  );
+  if (!news.url) return body;
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={() => {
+        Linking.openURL(news.url).catch(() => {
+          if (onLinkError) onLinkError("Couldn't open that link. Try again.");
+        });
+      }}
+    >
+      {body}
+    </Pressable>
   );
 }
 
@@ -510,7 +547,7 @@ function SinceLiked({ card }) {
   );
 }
 
-function CompanyCard({ card, showNews, onLinkError, children }) {
+function CompanyCard({ card, showNews, showQuarter = true, onLinkError, children }) {
   const { appearance, colors, styles, userInterests } = useTheme();
   const price = priceLine(card);
   const gradient = categoryGradient(primaryCategory(card, userInterests), appearance);
@@ -550,10 +587,10 @@ function CompanyCard({ card, showNews, onLinkError, children }) {
           </View>
         ) : null}
         {showNews ? <NewsBlock card={card} onLinkError={onLinkError} /> : null}
-        {showNews ? (
+        {showNews && showQuarter ? (
           <Text style={styles.detail}>{card.quarterly_summary || "Latest quarter: not available"}</Text>
         ) : null}
-        {showNews ? (
+        {showNews && showQuarter ? (
           <Text style={styles.detail}>{card.quarter_label || "Last quarter: not available"}</Text>
         ) : null}
         <WhyFooter card={card} />
@@ -719,6 +756,9 @@ export default function App() {
   const [themeMode, setThemeMode] = useState("auto");
   const [userInterests, setUserInterests] = useState([]);
   const [brokerId, setBrokerId] = useState(normalizeBrokerId(null));
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [matchesPane, setMatchesPane] = useState("saved");
+  const [interestDraft, setInterestDraft] = useState([]);
   const [picked, setPicked] = useState([]);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -730,6 +770,7 @@ export default function App() {
   const [hasLikes, setHasLikes] = useState(null);
   const [helpers, setHelpers] = useState({ price: false, earnings: false });
   const [loading, setLoading] = useState(false);
+  const [updatesLoading, setUpdatesLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [loadErrorScreen, setLoadErrorScreen] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -869,7 +910,7 @@ export default function App() {
   }, [ready, screen, userId, reloadKey]);
 
   useEffect(() => {
-    if (!ready || screen !== "swipe" || !userId) return undefined;
+    if (!ready || screen !== "categories" || !userId) return undefined;
     let cancelled = false;
     setCollectionsLoading(true);
     setCollectionsError(false);
@@ -939,11 +980,15 @@ export default function App() {
   }, [ready, userId]);
 
   useEffect(() => {
-    if (!ready || screen !== "updates" || !userId) return undefined;
+    if (ready && screen === "profile") setInterestDraft(userInterests);
+  }, [ready, screen, userInterests]);
+
+  useEffect(() => {
+    if (!ready || screen !== "matches" || matchesPane !== "updates" || !userId) return undefined;
     const fetchId = ++updatesFetchId.current;
     let cancelled = false;
     const latest = () => fetchId === updatesFetchId.current && userIdRef.current === userId;
-    setLoading(true);
+    setUpdatesLoading(true);
     setLoadError("");
     setLoadErrorScreen("");
     setError("");
@@ -1005,13 +1050,13 @@ export default function App() {
           failLoad("updates", err);
         }
       } finally {
-        if (!cancelled && latest()) setLoading(false);
+        if (!cancelled && latest()) setUpdatesLoading(false);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [ready, screen, userId, reloadKey]);
+  }, [ready, screen, matchesPane, userId, reloadKey]);
 
   const current = queue[0];
 
@@ -1053,7 +1098,10 @@ export default function App() {
     setCollectionsLoading(false);
     setCollectionsError(false);
     setPicked([]);
+    setInterestDraft([]);
     setAlertsOpen(false);
+    setMenuOpen(false);
+    setMatchesPane("saved");
     setScreen("onboarding");
     setError(message || "");
   }
@@ -1076,32 +1124,62 @@ export default function App() {
     setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   }
 
-  async function start() {
-    if (picked.length === 0) {
+  function sameInterests(left, right) {
+    if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
+    const chosen = new Set(right);
+    return left.every((id) => chosen.has(id));
+  }
+
+  async function beginWithInterests(interests, nextScreen) {
+    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interests.includes(id));
+    if (next.length === 0) {
       setError("Pick at least one interest.");
       return;
     }
     setBusy(true);
     setError("");
     try {
-      const result = await onboard(picked);
+      const result = await onboard(next);
       await AsyncStorage.setItem(USER_KEY, result.user_id);
-      await AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(picked));
+      await AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(next));
       setAlerts([]);
       setDigest(null);
       setFilings(null);
+      setUpdates([]);
       setUnseenCount(0);
       setHasLikes(null);
       setHelpers({ price: false, earnings: false });
+      setMatches([]);
       setUserId(result.user_id);
-      setUserInterests(picked);
+      setUserInterests(next);
+      setInterestDraft(next);
       setQueue([]);
-      setScreen("swipe");
+      setScreen(nextScreen);
     } catch (err) {
       setError(err.message);
     } finally {
       setBusy(false);
     }
+  }
+
+  function start() {
+    beginWithInterests(picked, "swipe");
+  }
+
+  function saveInterests() {
+    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interestDraft.includes(id));
+    if (sameInterests(next, userInterests)) return;
+    beginWithInterests(interestDraft, "profile");
+  }
+
+  function toggleDraft(id) {
+    setInterestDraft((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  }
+
+  function openScreen(next) {
+    setScreen(next);
+    setMenuOpen(false);
+    setError("");
   }
 
   async function swipe(action) {
@@ -1170,7 +1248,9 @@ export default function App() {
   }
 
   const showBanner = showLiveDataBanner({ screen, card: current, matches });
-  const screenLoadError = loadErrorScreen === screen ? loadError : "";
+  const screenLoadError = screen === "matches"
+    ? ((matchesPane === "updates" ? loadErrorScreen === "updates" : loadErrorScreen === "matches") ? loadError : "")
+    : (loadErrorScreen === screen ? loadError : "");
 
   return (
     <ThemeContext.Provider value={themeValue}>
@@ -1178,23 +1258,20 @@ export default function App() {
         <SafeAreaView style={styles.screen} edges={["top", "bottom", "left", "right"]}>
           <StatusBar style={appearance === "night" ? "light" : "dark"} />
           <View style={styles.topBar}>
+            {userId ? (
+              <Pressable
+                onPress={() => setMenuOpen(true)}
+                style={styles.menuButton}
+                accessibilityRole="button"
+                accessibilityLabel="Open menu"
+                accessibilityState={{ expanded: menuOpen }}
+              >
+                <Text style={styles.menuGlyph}>☰</Text>
+              </Pressable>
+            ) : null}
             <View style={styles.brandBlock}>
               <Text style={styles.brand}>fun(d)</Text>
               <Text style={styles.tagline}>better information, simply</Text>
-            </View>
-            <View style={styles.headerActions}>
-              {userId ? (
-                <Pressable
-                  onPress={() => setAlertsOpen(true)}
-                  style={styles.alertsEntry}
-                  accessibilityRole="button"
-                  accessibilityLabel={ALERTS_ENTRY_LABEL}
-                  hitSlop={8}
-                >
-                  <Text style={styles.alertsEntryText}>{ALERTS_ENTRY_LABEL}</Text>
-                </Pressable>
-              ) : null}
-              <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
             </View>
           </View>
           <ScrollView
@@ -1255,7 +1332,7 @@ export default function App() {
                   <View style={styles.state}>
                     <Text style={styles.body}>No more companies right now for the interests you picked. Open Matches, or start over to pick different ones.</Text>
                     <View style={styles.actions}>
-                      <Action label="Open Matches" primary fill onPress={() => setScreen("matches")} />
+                      <Action label="Open Matches" primary fill onPress={() => openScreen("matches")} />
                       <Action label="Start over" fill onPress={askReset} />
                     </View>
                   </View>
@@ -1294,11 +1371,17 @@ export default function App() {
                     </View>
                   </View>
                 ) : null}
+              </View>
+            ) : null}
+
+            {ready && screen === "categories" ? (
+              <View>
+                <Text style={styles.heading}>Categories</Text>
                 <CollectionsSection
                   data={collections}
                   loading={collectionsLoading}
                   error={collectionsError}
-                  cardsError={Boolean(screenLoadError)}
+                  cardsError={false}
                   onRetry={retryCollections}
                   styles={styles}
                   onLinkError={setError}
@@ -1326,82 +1409,160 @@ export default function App() {
             {ready && screen === "matches" ? (
               <View>
                 <Text style={styles.heading}>Matches</Text>
-                <BrokerPicker brokerId={brokerId} appearance={appearance} onChange={chooseBroker} />
-                {loading ? <Text style={styles.body}>Loading matches...</Text> : null}
-                {!loading && screenLoadError ? (
-                  <View style={styles.state}>
-                    <Text style={styles.body}>{screenLoadError}</Text>
-                    <Action label="Try again" primary onPress={retryLoad} />
+                <View style={styles.segment} accessibilityRole="tablist">
+                  <Pressable
+                    onPress={() => setMatchesPane("saved")}
+                    style={[styles.segmentBtn, matchesPane === "saved" ? styles.switchBtnOn : null]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: matchesPane === "saved" }}
+                  >
+                    <Text style={[styles.switchText, matchesPane === "saved" ? styles.switchTextOn : null]}>Saved</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => setMatchesPane("updates")}
+                    style={[styles.segmentBtn, matchesPane === "updates" ? styles.switchBtnOn : null]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: matchesPane === "updates" }}
+                  >
+                    <Text style={[styles.switchText, matchesPane === "updates" ? styles.switchTextOn : null]}>
+                      {updatesNavLabel(unseenCount)}
+                    </Text>
+                  </Pressable>
+                </View>
+                {matchesPane === "saved" ? (
+                  <View>
+                    <BrokerPicker brokerId={brokerId} appearance={appearance} onChange={chooseBroker} />
+                    {loading ? <Text style={styles.body}>Loading matches...</Text> : null}
+                    {!loading && screenLoadError ? (
+                      <View style={styles.state}>
+                        <Text style={styles.body}>{screenLoadError}</Text>
+                        <Action label="Try again" primary onPress={retryLoad} />
+                      </View>
+                    ) : null}
+                    {!loading && !screenLoadError && matches.length === 0 ? (
+                      <View style={styles.state}>
+                        <Text style={styles.body}>No matches yet. Swipe right or press Like to save a company here.</Text>
+                        <Action label="Start swiping" primary onPress={() => openScreen("swipe")} />
+                      </View>
+                    ) : null}
+                    {!screenLoadError ? matches.map((match) => (
+                      <View key={match.ticker} style={{ marginTop: 16 }}>
+                        <CompanyCard
+                          card={match}
+                          showNews={Boolean(match && (match.news_status === "none" || newsViewModel(match)))}
+                          showQuarter={false}
+                          onLinkError={setError}
+                        >
+                          <BrokerOpenButton
+                            brokerId={brokerId}
+                            ticker={match.ticker}
+                            appearance={appearance}
+                            onError={setError}
+                          />
+                          <Action
+                            label="Unlike"
+                            onPress={() => unlikeMatch(match.ticker)}
+                            disabled={unliking === match.ticker}
+                          />
+                        </CompanyCard>
+                      </View>
+                    )) : null}
                   </View>
-                ) : null}
-                {!loading && !screenLoadError && matches.length === 0 ? (
-                  <View style={styles.state}>
-                    <Text style={styles.body}>No matches yet. Swipe right or press Like to save a company here.</Text>
-                    <Action label="Start swiping" primary onPress={() => setScreen("swipe")} />
-                  </View>
-                ) : null}
-                {!screenLoadError ? matches.map((match) => (
-                  <View key={match.ticker} style={{ marginTop: 16 }}>
-                    <CompanyCard card={match} showNews={false} onLinkError={setError}>
-                      <BrokerOpenButton
-                        brokerId={brokerId}
-                        ticker={match.ticker}
-                        appearance={appearance}
-                        onError={setError}
+                ) : (
+                  <View>
+                    {updatesLoading ? <Text style={styles.body}>Loading updates...</Text> : null}
+                    {!updatesLoading && screenLoadError ? (
+                      <View style={styles.state}>
+                        <Text style={styles.body}>{screenLoadError}</Text>
+                        <Action label="Try again" primary onPress={retryLoad} />
+                      </View>
+                    ) : null}
+                    {!updatesLoading && !screenLoadError ? (
+                      <UpdatesFeed
+                        updates={updates}
+                        alerts={alerts}
+                        hasLikes={hasLikes}
+                        digest={digest}
+                        filings={filings}
+                        helpers={helpers}
+                        styles={styles}
+                        onLinkError={setError}
+                        emptyAction={{ label: "Start swiping", onPress: () => openScreen("swipe") }}
                       />
-                      <Action
-                        label="Remove"
-                        onPress={() => unlikeMatch(match.ticker)}
-                        disabled={unliking === match.ticker}
-                      />
-                    </CompanyCard>
+                    ) : null}
                   </View>
-                )) : null}
+                )}
               </View>
             ) : null}
 
-            {ready && screen === "updates" ? (
+            {ready && screen === "profile" ? (
               <View>
-                <Text style={styles.heading}>Updates</Text>
-                {loading ? <Text style={styles.body}>Loading updates...</Text> : null}
-                {!loading && screenLoadError ? (
-                  <View style={styles.state}>
-                    <Text style={styles.body}>{screenLoadError}</Text>
-                    <Action label="Try again" primary onPress={retryLoad} />
-                  </View>
-                ) : null}
-                {!loading && !screenLoadError ? (
-                  <UpdatesFeed
-                    updates={updates}
-                    alerts={alerts}
-                    hasLikes={hasLikes}
-                    digest={digest}
-                    filings={filings}
-                    helpers={helpers}
-                    styles={styles}
-                    onLinkError={setError}
-                    emptyAction={{ label: "Start swiping", onPress: () => setScreen("swipe") }}
-                  />
-                ) : null}
+                <Text style={styles.heading}>Profile</Text>
+                <Text style={styles.profileLabel}>Interests</Text>
+                <Text style={styles.subtitle}>These are the interests in your deck. Saving a new set starts a fresh deck.</Text>
+                <View style={styles.interestGrid}>
+                  {CANONICAL_INTERESTS.map((interest) => {
+                    const selected = interestDraft.includes(interest.id);
+                    const accent = categoryGradient(interest.id, appearance).accent;
+                    return (
+                      <View key={interest.id} style={styles.interestCell}>
+                        <Pressable
+                          onPress={() => toggleDraft(interest.id)}
+                          accessibilityRole="checkbox"
+                          accessibilityState={{ checked: selected }}
+                          accessibilityLabel={interest.label}
+                          style={[
+                            styles.choice,
+                            {
+                              borderColor: selected ? accent : colors.cardBorder,
+                              backgroundColor: selected
+                                ? mixHex(colors.card, accent, appearance === "night" ? 0.34 : 0.16)
+                                : colors.card,
+                            },
+                          ]}
+                        >
+                          <Text style={styles.choiceText}>{interest.label}</Text>
+                        </Pressable>
+                      </View>
+                    );
+                  })}
+                </View>
+                <Action label="Save interests" primary onPress={saveInterests} disabled={busy} />
+                <Text style={styles.profileLabel}>Appearance</Text>
+                <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />
+                <Text style={styles.profileLabel}>Calm Alerts</Text>
+                <Pressable
+                  onPress={() => setAlertsOpen(true)}
+                  style={styles.alertsEntry}
+                  accessibilityRole="button"
+                  accessibilityLabel={ALERTS_ENTRY_LABEL}
+                  hitSlop={8}
+                >
+                  <Text style={styles.alertsEntryText}>{ALERTS_ENTRY_LABEL}</Text>
+                </Pressable>
+                <Text style={styles.profileLabel}>Preferred Broker</Text>
+                <BrokerPicker brokerId={brokerId} appearance={appearance} onChange={chooseBroker} />
+                <Pressable style={styles.reset} onPress={askReset} accessibilityRole="button">
+                  <Text style={styles.resetText}>Start over</Text>
+                </Pressable>
               </View>
-            ) : null}
-
-            {ready && userId ? (
-              <Pressable style={styles.reset} onPress={askReset} accessibilityRole="button">
-                <Text style={styles.resetText}>Start over</Text>
-              </Pressable>
             ) : null}
           </ScrollView>
-          {ready && userId ? (
-            <View style={styles.tabBar}>
-              <TabButton label="Swipe" selected={screen === "swipe"} onPress={() => setScreen("swipe")} />
-              <TabButton label="Discover" selected={screen === "discover"} onPress={() => setScreen("discover")} />
-              <TabButton label="Matches" selected={screen === "matches"} onPress={() => setScreen("matches")} />
-              <TabButton
-                label={updatesNavLabel(unseenCount)}
-                selected={screen === "updates"}
-                onPress={() => setScreen("updates")}
+          {ready && userId && menuOpen ? (
+            <View style={styles.sidebarRoot}>
+              <Pressable
+                style={styles.sidebarBackdrop}
+                onPress={() => setMenuOpen(false)}
+                accessibilityRole="button"
+                accessibilityLabel="Close menu"
               />
+              <View style={styles.sidebar}>
+                <SidebarButton label="Swipe" selected={screen === "swipe"} onPress={() => openScreen("swipe")} />
+                <SidebarButton label="Discover" selected={screen === "discover"} onPress={() => openScreen("discover")} />
+                <SidebarButton label="Categories" selected={screen === "categories"} onPress={() => openScreen("categories")} />
+                <SidebarButton label="Matches" selected={screen === "matches"} onPress={() => openScreen("matches")} />
+                <SidebarButton label="Profile" selected={screen === "profile"} onPress={() => openScreen("profile")} />
+              </View>
             </View>
           ) : null}
           <CalmAlerts
@@ -1438,13 +1599,16 @@ function ThemeSwitcher({ mode, onChange }) {
   );
 }
 
-function TabButton({ label, selected, onPress }) {
+function SidebarButton({ label, selected, onPress }) {
   const { styles } = useTheme();
   return (
-    <Pressable style={styles.tabBtn} onPress={onPress} accessibilityRole="button">
-      <Text style={[styles.tabText, selected ? styles.tabTextOn : null]} numberOfLines={1}>
-        {label}
-      </Text>
+    <Pressable
+      style={[styles.sidebarItem, selected ? styles.sidebarItemOn : null]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+    >
+      <Text style={[styles.sidebarItemText, selected ? styles.sidebarItemTextOn : null]}>{label}</Text>
     </Pressable>
   );
 }

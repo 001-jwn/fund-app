@@ -159,7 +159,8 @@ test("search maps all four discover states and a miss", () => {
   assert.equal(other.items[0].helper, DISCOVER_COPY.states.otherPublic.helper);
   assert.equal(other.items[0].actionLabel, "Search another");
   assert.equal(other.items[0].card, null);
-  assert.equal(other.items[0].showLike, false);
+  assert.equal(other.items[0].showLike, true);
+  assert.equal(other.items[0].likeLabel, "Like");
 
   const plainOther = searchResultModel({
     query: "Acme",
@@ -408,6 +409,7 @@ test("shared pure modules stay byte-identical and the quote vendor token stays o
     ["frontend/src/alertView.js", "mobile/alertView.js"],
     ["frontend/src/alertsView.js", "mobile/alertsView.js"],
     ["frontend/src/brokers.js", "mobile/brokers.js"],
+    ["frontend/src/newsView.js", "mobile/newsView.js"],
   ];
   for (const [web, phone] of pairs) {
     assert.equal(read(web), read(phone), web);
@@ -464,8 +466,8 @@ test("web and iPhone discover screens keep the scanner and the swipe deck", () =
   assert.match(phone, /swipeDecision\(/);
   assert.match(phone, /onPanResponderTerminationRequest: \(\) => false/);
   assert.match(webDiscover, /placeholder=\{COPY\.screen\.searchPlaceholder\}/);
-  assert.match(webDiscover, /likeCompany\(userId, item\.ticker, "discover"\)/);
-  assert.match(phoneDiscover, /likeCompany\(userId, item\.ticker, "discover"\)/);
+  assert.match(webDiscover, /likeCompany\(userId, item\.ticker, "discover", hints\)/);
+  assert.match(phoneDiscover, /likeCompany\(userId, item\.ticker, "discover", hints\)/);
   assert.match(phoneDiscover, /CameraView/);
   assert.match(phoneDiscover, /useCameraPermissions/);
   assert.match(phoneDiscover, /barcodeScannerSettings=\{\{ barcodeTypes: \["upc_a", "upc_e", "ean13", "ean8"\] \}\}/);

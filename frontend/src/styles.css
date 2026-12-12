@@ -205,6 +205,26 @@ a {
   margin-bottom: var(--space-sm);
 }
 
+.top-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+button.menu-button {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--tabbar-border);
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+}
+
 .brand {
   font-size: var(--fs-title);
   font-weight: 700;
@@ -250,36 +270,98 @@ a {
   color: var(--switch-active-text);
 }
 
-.tabbar {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  background: var(--card);
-  border: 1px solid var(--tabbar-border);
-  border-radius: 16px;
-  margin-top: var(--space-md);
-  z-index: 2;
+.switcher.segment {
+  width: 100%;
+  margin: 8px 0 12px;
 }
 
-.tabbar button {
+.switcher.segment button {
   flex: 1 1 0;
-  min-width: 0;
+  text-align: center;
+}
+
+.sidebar-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+button.sidebar-backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.sidebar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(280px, 86vw);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 12px;
+  background: var(--canvas);
+  color: var(--text);
+  border-right: 1px solid var(--tabbar-border);
+  box-shadow: var(--card-shadow);
+}
+
+.sidebar button {
+  text-align: left;
   background: transparent;
   border: 0;
-  border-radius: 16px;
-  color: var(--secondary);
-  font-size: var(--fs-caption);
+  border-radius: 12px;
+  color: var(--text);
   font-weight: 600;
-  padding: 12px 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 12px 14px;
 }
 
-.tabbar button.active {
-  background: transparent;
+.sidebar button.active {
+  background: var(--card);
   color: var(--active-tab);
   font-weight: 700;
+}
+
+.profile-label {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+.news-block {
+  display: block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.news-headline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.news-meta {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.news-summary {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
 }
 
 .interest-grid {

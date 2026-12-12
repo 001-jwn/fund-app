@@ -179,6 +179,116 @@ export function catalogLikeState(result, options) {
   };
 }
 
+const LIKE_HINT_KEYS = [
+  "company_name",
+  "logo_url",
+  "current_price",
+  "price_change_percent",
+  "short_description",
+];
+
+function finiteNumber(value) {
+  if (typeof value === "boolean" || value == null || value === "") return null;
+  const number = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(number)) return null;
+  return number;
+}
+
+function safeHttpUrl(value) {
+  if (typeof value !== "string") return "";
+  const raw = value.trim();
+  if (!raw || /[\s\u0000-\u001f]/.test(raw)) return "";
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (_err) {
+    return "";
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+  if (!parsed.hostname) return "";
+  return raw;
+}
+
+function pickText(source, keys) {
+  for (const key of keys) {
+    if (!source || !Object.prototype.hasOwnProperty.call(source, key)) continue;
+    const value = clean(source[key]);
+    if (value) return value;
+  }
+  return "";
+}
+
+function pickNumber(source, keys) {
+  for (const key of keys) {
+    if (!source || !Object.prototype.hasOwnProperty.call(source, key)) continue;
+    const value = source[key];
+    if (value === null || typeof value === "undefined" || value === "") continue;
+    const number = finiteNumber(value);
+    if (number !== null) return number;
+  }
+  return null;
+}
+
+function cardOf(source) {
+  return source && source.card && typeof source.card === "object" ? source.card : null;
+}
+
+export function discoverHintFields(source) {
+  const raw = source && typeof source === "object" ? source : {};
+  const card = cardOf(raw);
+  const companyName = clean(raw.company_name)
+    || clean(raw.parent_name)
+    || clean(card && card.company_name)
+    || clean(raw.brand_name);
+  const logoUrl = safeHttpUrl(raw.logo_url) || safeHttpUrl(card && card.logo_url) || null;
+  const currentPrice = finiteNumber(raw.current_price != null ? raw.current_price : card && card.current_price);
+  const priceChangePercent = finiteNumber(
+    raw.price_change_percent != null ? raw.price_change_percent : card && card.price_change_percent,
+  );
+  const shortDescription = clean(raw.short_description)
+    || clean(card && card.short_description)
+    || clean(raw.note);
+  return {
+    companyName,
+    parentName: clean(raw.parent_name),
+    logoUrl,
+    currentPrice,
+    priceChangePercent,
+    shortDescription,
+  };
+}
+
+// Optional discover-like hints. Null and undefined are left out. Unsafe logo
+// schemes are left out. Numbers that are not finite are left out.
+export function discoverLikeHints(item) {
+  const source = item && typeof item === "object" ? item : {};
+  const hints = {};
+  const company = pickText(source, ["company_name", "companyName", "parent_name", "parentName"]);
+  if (company) hints.company_name = company;
+  const logo = safeHttpUrl(pickText(source, ["logo_url", "logoUrl"]));
+  if (logo) hints.logo_url = logo;
+  const price = pickNumber(source, ["current_price", "currentPrice"]);
+  if (price !== null) hints.current_price = price;
+  const change = pickNumber(source, ["price_change_percent", "priceChangePercent"]);
+  if (change !== null) hints.price_change_percent = change;
+  const description = pickText(source, ["short_description", "shortDescription", "note", "explanation"]);
+  if (description) hints.short_description = description;
+  return hints;
+}
+
+export function discoverLikeBody(userId, ticker, hints) {
+  const body = {
+    user_id: userId == null ? "" : String(userId),
+    ticker: clean(ticker),
+    source: "discover",
+  };
+  const extra = discoverLikeHints(hints);
+  for (const key of LIKE_HINT_KEYS) {
+    if (Object.prototype.hasOwnProperty.call(extra, key)) body[key] = extra[key];
+  }
+  return body;
+}
+
 function otherExplanation(result) {
   const note = clean(result && result.note);
   if (note) return note;
@@ -202,6 +312,7 @@ export function resultCardModel(result, options) {
   const ownershipLine = clean(source.ownership_line);
   const brandName = clean(source.brand_name);
   const ticker = clean(source.ticker);
+  const hints = discoverHintFields(source);
   if (state === "catalog_public") {
     const like = catalogLikeState(source, options);
     return {
@@ -222,27 +333,32 @@ export function resultCardModel(result, options) {
       privateCallout: null,
       brandName,
       productName: flags.productName,
+      ...hints,
     };
   }
   if (state === "other_public") {
+    const like = catalogLikeState(source, options);
+    const explanation = otherExplanation(source);
     return {
       state,
       badge: DISCOVER_COPY.states.otherPublic.badge,
       ownershipLine,
       scannedLine,
-      explanation: otherExplanation(source),
+      explanation,
       helper: DISCOVER_COPY.states.otherPublic.helper,
-      alreadyMatchedNote: "",
+      alreadyMatchedNote: ticker ? like.alreadyMatchedNote : "",
       card: null,
       ticker,
-      serverLiked: false,
-      alreadyLiked: false,
-      likeLabel: "",
-      showLike: false,
+      serverLiked: Boolean(source.already_liked),
+      alreadyLiked: Boolean(ticker) && like.alreadyLiked,
+      likeLabel: like.likeLabel,
+      showLike: Boolean(ticker),
       actionLabel: DISCOVER_COPY.states.otherPublic.actionButton,
       privateCallout: null,
       brandName,
       productName: flags.productName,
+      ...hints,
+      shortDescription: hints.shortDescription || explanation,
     };
   }
   if (state === "private") {
@@ -427,6 +543,12 @@ export function withLikedState(model, options) {
       card: item.card,
       ticker: item.ticker,
       brand_name: item.brandName,
+      parent_name: item.parentName,
+      company_name: item.companyName,
+      logo_url: item.logoUrl,
+      current_price: item.currentPrice,
+      price_change_percent: item.priceChangePercent,
+      short_description: item.shortDescription,
       already_liked: Boolean(item.serverLiked),
     }, { ...nextOptions, productName: item.productName || "" })),
   };
