@@ -187,3 +187,21 @@ class AlertBaseline(Base):
     kind: Mapped[str] = mapped_column(String(16), primary_key=True)
     baseline_key: Mapped[str] = mapped_column(Text)
     set_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class BarcodeCache(Base):
+    """One normalized UPC/EAN lookup.
+
+    `create_all` adds this table on a new or existing SQLite file. Older rows
+    in other tables are left alone.
+    """
+
+    __tablename__ = "barcode_cache"
+
+    barcode: Mapped[str] = mapped_column(String(14), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16))
+    source: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    product_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    brands: Mapped[str | None] = mapped_column(Text, nullable=True)
+    brand_owner: Mapped[str | None] = mapped_column(Text, nullable=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

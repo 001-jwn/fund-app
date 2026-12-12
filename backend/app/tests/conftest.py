@@ -15,6 +15,8 @@ def client(tmp_path, monkeypatch):
     # Yahoo sparkline fetches stay off unless a test turns them back on.
     monkeypatch.setenv("FUN_D_SPARKLINE_LIVE", "0")
     monkeypatch.setenv("SEC_USER_AGENT", "")
+    # Barcode providers stay offline unless a test replaces the fetcher.
+    monkeypatch.setenv("FUND_OFFLINE", "1")
     # Hidden collaborative signals stay off unless a test sets this to exactly "1".
     monkeypatch.delenv("FUND_COLLAB_SIGNALS", raising=False)
 

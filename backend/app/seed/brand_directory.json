@@ -1,0 +1,3163 @@
+{
+  "version": "1.0",
+  "generated_date": "2026-12-11",
+  "author": "fun(d) Data Specialist",
+  "stats": {
+    "total_entries": 323,
+    "catalog_public_entries": 252,
+    "catalog_tickers_covered": 80,
+    "other_public_entries": 25,
+    "private_entries": 46,
+    "total_searchable_names_and_aliases": 687
+  },
+  "entries": [
+    {
+      "brand": "Coca-Cola",
+      "aliases": [
+        "Coke",
+        "Diet Coke",
+        "Coca-Cola Zero",
+        "Coke Zero"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Sprite",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Fanta",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Dasani",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Smartwater",
+      "aliases": [
+        "Glaceau Smartwater"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Vitaminwater",
+      "aliases": [
+        "Glaceau Vitaminwater"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Powerade",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Minute Maid",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Simply",
+      "aliases": [
+        "Simply Orange",
+        "Simply Lemonade"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Fairlife",
+      "aliases": [
+        "Core Power"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Topo Chico",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Gold Peak",
+      "aliases": [
+        "Gold Peak Tea"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "BodyArmor",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Fresca",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Costa Coffee",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "KO",
+      "parent_name": "The Coca-Cola Company",
+      "note": null
+    },
+    {
+      "brand": "Pepsi",
+      "aliases": [
+        "Pepsi-Cola",
+        "Diet Pepsi",
+        "Pepsi Zero"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Mountain Dew",
+      "aliases": [
+        "Mtn Dew"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Gatorade",
+      "aliases": [
+        "G2",
+        "Propel"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Aquafina",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Bubly",
+      "aliases": [
+        "Bubly Sparkling Water"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Lay's",
+      "aliases": [
+        "Lays",
+        "Frito-Lay"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Doritos",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Cheetos",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Tostitos",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ruffles",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Fritos",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Quaker Oats",
+      "aliases": [
+        "Quaker",
+        "Life Cereal",
+        "Cap'n Crunch"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "SodaStream",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Rockstar Energy",
+      "aliases": [
+        "Rockstar"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "SunChips",
+      "aliases": [
+        "Sun Chips"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Smartfood",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Starry",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PEP",
+      "parent_name": "PepsiCo, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Monster Energy",
+      "aliases": [
+        "Monster",
+        "Monster Beverage"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MNST",
+      "parent_name": "Monster Beverage Corporation",
+      "note": null
+    },
+    {
+      "brand": "Reign Total Body Fuel",
+      "aliases": [
+        "Reign Energy",
+        "Reign"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MNST",
+      "parent_name": "Monster Beverage Corporation",
+      "note": null
+    },
+    {
+      "brand": "NOS Energy",
+      "aliases": [
+        "NOS"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MNST",
+      "parent_name": "Monster Beverage Corporation",
+      "note": null
+    },
+    {
+      "brand": "Bang Energy",
+      "aliases": [
+        "Bang"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MNST",
+      "parent_name": "Monster Beverage Corporation",
+      "note": null
+    },
+    {
+      "brand": "Full Throttle",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MNST",
+      "parent_name": "Monster Beverage Corporation",
+      "note": null
+    },
+    {
+      "brand": "Hershey's",
+      "aliases": [
+        "Hershey",
+        "Hershey's Kisses",
+        "Kisses"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Reese's",
+      "aliases": [
+        "Reeses",
+        "Reese's Peanut Butter Cups"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Twizzlers",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Jolly Rancher",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Ice Breakers",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "York Peppermint Pattie",
+      "aliases": [
+        "York"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Almond Joy",
+      "aliases": [
+        "Mounds"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Milk Duds",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Whoppers",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "PayDay",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "SkinnyPop",
+      "aliases": [
+        "Skinny Pop"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Dot's Homestyle Pretzels",
+      "aliases": [
+        "Dot's Pretzels"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Pirate's Booty",
+      "aliases": [
+        "Pirates Booty"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Brookside",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HSY",
+      "parent_name": "The Hershey Company",
+      "note": null
+    },
+    {
+      "brand": "Oreo",
+      "aliases": [
+        "Oreos"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Nabisco",
+      "aliases": [
+        "Mondelez"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ritz",
+      "aliases": [
+        "Ritz Crackers"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Chips Ahoy!",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Triscuit",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Wheat Thins",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Cadbury",
+      "aliases": [
+        "Cadbury Dairy Milk"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Toblerone",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Sour Patch Kids",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Swedish Fish",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Trident",
+      "aliases": [
+        "Trident Gum"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Clif Bar",
+      "aliases": [
+        "Clif",
+        "Luna Bar"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "belVita",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Halls",
+      "aliases": [
+        "Halls Cough Drops"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Honey Maid",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Nilla Wafers",
+      "aliases": [
+        "Nilla"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Nutter Butter",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Tate's Bake Shop",
+      "aliases": [
+        "Tates"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Milka",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MDLZ",
+      "parent_name": "Mondelez International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "McDonald's",
+      "aliases": [
+        "McDonalds",
+        "Big Mac",
+        "McCafe"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MCD",
+      "parent_name": "McDonald's Corporation",
+      "note": null
+    },
+    {
+      "brand": "Chipotle",
+      "aliases": [
+        "Chipotle Mexican Grill"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CMG",
+      "parent_name": "Chipotle Mexican Grill, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Starbucks",
+      "aliases": [
+        "Frappuccino",
+        "Teavana"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SBUX",
+      "parent_name": "Starbucks Corporation",
+      "note": null
+    },
+    {
+      "brand": "Microsoft",
+      "aliases": [
+        "Windows",
+        "Microsoft 365",
+        "Office 365",
+        "Azure",
+        "Surface",
+        "Copilot"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Xbox",
+      "aliases": [
+        "Xbox Game Pass"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "LinkedIn",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "GitHub",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Minecraft",
+      "aliases": [
+        "Mojang"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Activision",
+      "aliases": [
+        "Call of Duty",
+        "Activision Blizzard"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Blizzard",
+      "aliases": [
+        "World of Warcraft",
+        "Overwatch",
+        "Diablo"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Candy Crush",
+      "aliases": [
+        "King"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Bethesda",
+      "aliases": [
+        "Fallout",
+        "The Elder Scrolls",
+        "Skyrim"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MSFT",
+      "parent_name": "Microsoft Corporation",
+      "note": null
+    },
+    {
+      "brand": "Sony",
+      "aliases": [
+        "Bravia",
+        "Walkman",
+        "Sony Pictures",
+        "Sony Music"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SONY",
+      "parent_name": "Sony Group Corporation",
+      "note": null
+    },
+    {
+      "brand": "PlayStation",
+      "aliases": [
+        "PS5",
+        "PS4",
+        "DualSense"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SONY",
+      "parent_name": "Sony Group Corporation",
+      "note": null
+    },
+    {
+      "brand": "Crunchyroll",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "SONY",
+      "parent_name": "Sony Group Corporation",
+      "note": null
+    },
+    {
+      "brand": "Bungie",
+      "aliases": [
+        "Destiny"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SONY",
+      "parent_name": "Sony Group Corporation",
+      "note": null
+    },
+    {
+      "brand": "Columbia Pictures",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "SONY",
+      "parent_name": "Sony Group Corporation",
+      "note": null
+    },
+    {
+      "brand": "Rockstar Games",
+      "aliases": [
+        "Grand Theft Auto",
+        "GTA",
+        "Red Dead Redemption"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TTWO",
+      "parent_name": "Take-Two Interactive Software, Inc.",
+      "note": null
+    },
+    {
+      "brand": "2K Games",
+      "aliases": [
+        "NBA 2K",
+        "Civilization",
+        "Borderlands",
+        "2K"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TTWO",
+      "parent_name": "Take-Two Interactive Software, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Zynga",
+      "aliases": [
+        "FarmVille",
+        "Words With Friends"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TTWO",
+      "parent_name": "Take-Two Interactive Software, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Roblox",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "RBLX",
+      "parent_name": "Roblox Corporation",
+      "note": null
+    },
+    {
+      "brand": "GeForce",
+      "aliases": [
+        "NVIDIA",
+        "RTX"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NVDA",
+      "parent_name": "NVIDIA Corporation",
+      "note": null
+    },
+    {
+      "brand": "Ryzen",
+      "aliases": [
+        "Radeon",
+        "AMD"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AMD",
+      "parent_name": "Advanced Micro Devices, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Unity",
+      "aliases": [
+        "Unity Engine"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "U",
+      "parent_name": "Unity Software Inc.",
+      "note": null
+    },
+    {
+      "brand": "NetEase",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "NTES",
+      "parent_name": "NetEase, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Apple",
+      "aliases": [
+        "iPhone",
+        "iPad",
+        "MacBook",
+        "Mac",
+        "AirPods",
+        "Apple Watch",
+        "Apple TV+",
+        "Apple Music",
+        "App Store"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AAPL",
+      "parent_name": "Apple Inc.",
+      "note": null
+    },
+    {
+      "brand": "Beats",
+      "aliases": [
+        "Beats by Dre"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AAPL",
+      "parent_name": "Apple Inc.",
+      "note": null
+    },
+    {
+      "brand": "Shazam",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AAPL",
+      "parent_name": "Apple Inc.",
+      "note": null
+    },
+    {
+      "brand": "Amazon",
+      "aliases": [
+        "Amazon Prime",
+        "Prime Video",
+        "AWS",
+        "Alexa",
+        "Echo",
+        "Fire TV"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Whole Foods",
+      "aliases": [
+        "Whole Foods Market",
+        "365 by Whole Foods Market"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ring",
+      "aliases": [
+        "Ring Doorbell"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Kindle",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Audible",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Twitch",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Zappos",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "IMDb",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Goodreads",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Blink",
+      "aliases": [
+        "Blink Camera"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Eero",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "MGM",
+      "aliases": [
+        "Metro-Goldwyn-Mayer"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "One Medical",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "AMZN",
+      "parent_name": "Amazon.com, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Google",
+      "aliases": [
+        "Android",
+        "Chrome",
+        "Gmail",
+        "Google Maps",
+        "Google Pixel",
+        "Google Cloud",
+        "Gemini",
+        "Alphabet"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "GOOGL",
+      "parent_name": "Alphabet Inc.",
+      "note": null
+    },
+    {
+      "brand": "YouTube",
+      "aliases": [
+        "YouTube TV",
+        "YouTube Music"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "GOOGL",
+      "parent_name": "Alphabet Inc.",
+      "note": null
+    },
+    {
+      "brand": "Waze",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GOOGL",
+      "parent_name": "Alphabet Inc.",
+      "note": null
+    },
+    {
+      "brand": "Waymo",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GOOGL",
+      "parent_name": "Alphabet Inc.",
+      "note": null
+    },
+    {
+      "brand": "Fitbit",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GOOGL",
+      "parent_name": "Alphabet Inc.",
+      "note": null
+    },
+    {
+      "brand": "Nest",
+      "aliases": [
+        "Google Nest"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "GOOGL",
+      "parent_name": "Alphabet Inc.",
+      "note": null
+    },
+    {
+      "brand": "Facebook",
+      "aliases": [
+        "Meta",
+        "Messenger"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "META",
+      "parent_name": "Meta Platforms, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Instagram",
+      "aliases": [
+        "IG"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "META",
+      "parent_name": "Meta Platforms, Inc.",
+      "note": null
+    },
+    {
+      "brand": "WhatsApp",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "META",
+      "parent_name": "Meta Platforms, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Threads",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "META",
+      "parent_name": "Meta Platforms, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Meta Quest",
+      "aliases": [
+        "Oculus",
+        "Oculus Quest"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "META",
+      "parent_name": "Meta Platforms, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Salesforce",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CRM",
+      "parent_name": "Salesforce, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Slack",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CRM",
+      "parent_name": "Salesforce, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Tableau",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CRM",
+      "parent_name": "Salesforce, Inc.",
+      "note": null
+    },
+    {
+      "brand": "MuleSoft",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CRM",
+      "parent_name": "Salesforce, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Oracle",
+      "aliases": [
+        "Java",
+        "MySQL",
+        "NetSuite"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ORCL",
+      "parent_name": "Oracle Corporation",
+      "note": null
+    },
+    {
+      "brand": "Adobe",
+      "aliases": [
+        "Photoshop",
+        "Illustrator",
+        "Premiere Pro",
+        "Acrobat",
+        "Lightroom",
+        "Creative Cloud"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ADBE",
+      "parent_name": "Adobe Inc.",
+      "note": null
+    },
+    {
+      "brand": "VMware",
+      "aliases": [
+        "Broadcom",
+        "Symantec"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "AVGO",
+      "parent_name": "Broadcom Inc.",
+      "note": null
+    },
+    {
+      "brand": "Palantir",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PLTR",
+      "parent_name": "Palantir Technologies Inc.",
+      "note": null
+    },
+    {
+      "brand": "TSMC",
+      "aliases": [
+        "Taiwan Semiconductor"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TSM",
+      "parent_name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "note": null
+    },
+    {
+      "brand": "Arm",
+      "aliases": [
+        "Arm Holdings"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ARM",
+      "parent_name": "Arm Holdings plc",
+      "note": null
+    },
+    {
+      "brand": "Walmart",
+      "aliases": [
+        "Wal-Mart",
+        "Wal-Mart Stores"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Sam's Club",
+      "aliases": [
+        "Sams Club",
+        "Member's Mark"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Great Value",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Equate",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Mainstays",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ozark Trail",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Vizio",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "WMT",
+      "parent_name": "Walmart Inc.",
+      "note": null
+    },
+    {
+      "brand": "Costco",
+      "aliases": [
+        "Costco Wholesale"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "COST",
+      "parent_name": "Costco Wholesale Corporation",
+      "note": null
+    },
+    {
+      "brand": "Kirkland Signature",
+      "aliases": [
+        "Kirkland"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "COST",
+      "parent_name": "Costco Wholesale Corporation",
+      "note": null
+    },
+    {
+      "brand": "Target",
+      "aliases": [
+        "Target Stores"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Good & Gather",
+      "aliases": [
+        "Good and Gather"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Up & Up",
+      "aliases": [
+        "Up and Up"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Cat & Jack",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Threshold",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Favorite Day",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Shipt",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TGT",
+      "parent_name": "Target Corporation",
+      "note": null
+    },
+    {
+      "brand": "Home Depot",
+      "aliases": [
+        "The Home Depot"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HD",
+      "parent_name": "The Home Depot, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Husky",
+      "aliases": [
+        "Husky Tools"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HD",
+      "parent_name": "The Home Depot, Inc.",
+      "note": null
+    },
+    {
+      "brand": "HDX",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HD",
+      "parent_name": "The Home Depot, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Hampton Bay",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HD",
+      "parent_name": "The Home Depot, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Glacier Bay",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HD",
+      "parent_name": "The Home Depot, Inc.",
+      "note": null
+    },
+    {
+      "brand": "T.J. Maxx",
+      "aliases": [
+        "TJ Maxx",
+        "TJX"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TJX",
+      "parent_name": "The TJX Companies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Marshalls",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TJX",
+      "parent_name": "The TJX Companies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "HomeGoods",
+      "aliases": [
+        "Home Goods"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TJX",
+      "parent_name": "The TJX Companies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Sierra",
+      "aliases": [
+        "Sierra Trading Post"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TJX",
+      "parent_name": "The TJX Companies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Homesense",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TJX",
+      "parent_name": "The TJX Companies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ulta Beauty",
+      "aliases": [
+        "Ulta"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ULTA",
+      "parent_name": "Ulta Beauty, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ralph Lauren",
+      "aliases": [
+        "Polo Ralph Lauren",
+        "Polo"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "RL",
+      "parent_name": "Ralph Lauren Corporation",
+      "note": null
+    },
+    {
+      "brand": "Gap",
+      "aliases": [
+        "The Gap"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "GAP",
+      "parent_name": "The Gap, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Old Navy",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GAP",
+      "parent_name": "The Gap, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Banana Republic",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GAP",
+      "parent_name": "The Gap, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Athleta",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GAP",
+      "parent_name": "The Gap, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Nike",
+      "aliases": [
+        "Air Max",
+        "Air Force 1",
+        "Dri-FIT"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NKE",
+      "parent_name": "NIKE, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Jordan",
+      "aliases": [
+        "Air Jordan",
+        "Jordan Brand"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NKE",
+      "parent_name": "NIKE, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Converse",
+      "aliases": [
+        "Chuck Taylor"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NKE",
+      "parent_name": "NIKE, Inc.",
+      "note": null
+    },
+    {
+      "brand": "lululemon",
+      "aliases": [
+        "Lululemon Athletica"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "LULU",
+      "parent_name": "lululemon athletica inc.",
+      "note": null
+    },
+    {
+      "brand": "On Running",
+      "aliases": [
+        "On Cloud",
+        "Cloudmonster"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ONON",
+      "parent_name": "On Holding AG",
+      "note": null
+    },
+    {
+      "brand": "Hoka",
+      "aliases": [
+        "Hoka One One"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DECK",
+      "parent_name": "Deckers Outdoor Corporation",
+      "note": null
+    },
+    {
+      "brand": "UGG",
+      "aliases": [
+        "Uggs"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DECK",
+      "parent_name": "Deckers Outdoor Corporation",
+      "note": null
+    },
+    {
+      "brand": "Teva",
+      "aliases": [
+        "Teva Sandals"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DECK",
+      "parent_name": "Deckers Outdoor Corporation",
+      "note": null
+    },
+    {
+      "brand": "Planet Fitness",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PLNT",
+      "parent_name": "Planet Fitness, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Peloton",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PTON",
+      "parent_name": "Peloton Interactive, Inc.",
+      "note": null
+    },
+    {
+      "brand": "DICK'S Sporting Goods",
+      "aliases": [
+        "Dicks Sporting Goods",
+        "Golf Galaxy",
+        "Public Lands"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DKS",
+      "parent_name": "DICK'S Sporting Goods, Inc.",
+      "note": null
+    },
+    {
+      "brand": "UFC",
+      "aliases": [
+        "Ultimate Fighting Championship"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TKO",
+      "parent_name": "TKO Group Holdings, Inc.",
+      "note": null
+    },
+    {
+      "brand": "WWE",
+      "aliases": [
+        "World Wrestling Entertainment"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TKO",
+      "parent_name": "TKO Group Holdings, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Netflix",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "NFLX",
+      "parent_name": "Netflix, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Disney",
+      "aliases": [
+        "Disney Plus",
+        "Disneyland",
+        "Walt Disney World",
+        "Disney Cruise Line"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "ESPN",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "Hulu",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "Pixar",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "Marvel",
+      "aliases": [
+        "Marvel Studios"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "Star Wars",
+      "aliases": [
+        "Lucasfilm"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "ABC",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "National Geographic",
+      "aliases": [
+        "Nat Geo"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "FX",
+      "aliases": [
+        "FX Networks"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "20th Century Studios",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "DIS",
+      "parent_name": "The Walt Disney Company",
+      "note": null
+    },
+    {
+      "brand": "Xfinity",
+      "aliases": [
+        "Comcast"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CMCSA",
+      "parent_name": "Comcast Corporation",
+      "note": null
+    },
+    {
+      "brand": "NBC",
+      "aliases": [
+        "NBCUniversal",
+        "CNBC",
+        "MSNBC",
+        "Bravo",
+        "Telemundo"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CMCSA",
+      "parent_name": "Comcast Corporation",
+      "note": null
+    },
+    {
+      "brand": "Peacock",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CMCSA",
+      "parent_name": "Comcast Corporation",
+      "note": null
+    },
+    {
+      "brand": "Universal Pictures",
+      "aliases": [
+        "Universal Studios",
+        "DreamWorks Animation"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CMCSA",
+      "parent_name": "Comcast Corporation",
+      "note": null
+    },
+    {
+      "brand": "Fox News",
+      "aliases": [
+        "Fox",
+        "Fox Sports"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "FOXA",
+      "parent_name": "Fox Corporation",
+      "note": null
+    },
+    {
+      "brand": "Tubi",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "FOXA",
+      "parent_name": "Fox Corporation",
+      "note": null
+    },
+    {
+      "brand": "IMAX",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "IMAX",
+      "parent_name": "IMAX Corporation",
+      "note": null
+    },
+    {
+      "brand": "Reddit",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "RDDT",
+      "parent_name": "Reddit, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Pinterest",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "PINS",
+      "parent_name": "Pinterest, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Snapchat",
+      "aliases": [
+        "Snap"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SNAP",
+      "parent_name": "Snap Inc.",
+      "note": null
+    },
+    {
+      "brand": "Booking.com",
+      "aliases": [
+        "Booking Holdings"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "BKNG",
+      "parent_name": "Booking Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Priceline",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "BKNG",
+      "parent_name": "Booking Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Kayak",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "BKNG",
+      "parent_name": "Booking Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "OpenTable",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "BKNG",
+      "parent_name": "Booking Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Agoda",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "BKNG",
+      "parent_name": "Booking Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Airbnb",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "ABNB",
+      "parent_name": "Airbnb, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Marriott",
+      "aliases": [
+        "Marriott Bonvoy",
+        "JW Marriott",
+        "Courtyard by Marriott",
+        "Residence Inn",
+        "Fairfield Inn"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MAR",
+      "parent_name": "Marriott International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "The Ritz-Carlton",
+      "aliases": [
+        "Ritz-Carlton"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "MAR",
+      "parent_name": "Marriott International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Westin",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MAR",
+      "parent_name": "Marriott International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Sheraton",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MAR",
+      "parent_name": "Marriott International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "W Hotels",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MAR",
+      "parent_name": "Marriott International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "St. Regis",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "MAR",
+      "parent_name": "Marriott International, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Hilton",
+      "aliases": [
+        "Hilton Honors",
+        "DoubleTree",
+        "Embassy Suites",
+        "Hampton Inn",
+        "Homewood Suites"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HLT",
+      "parent_name": "Hilton Worldwide Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Waldorf Astoria",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "HLT",
+      "parent_name": "Hilton Worldwide Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Conrad",
+      "aliases": [
+        "Conrad Hotels"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HLT",
+      "parent_name": "Hilton Worldwide Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Delta Air Lines",
+      "aliases": [
+        "Delta",
+        "Delta Airlines"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "DAL",
+      "parent_name": "Delta Air Lines, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Southwest Airlines",
+      "aliases": [
+        "Southwest"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "LUV",
+      "parent_name": "Southwest Airlines Co.",
+      "note": null
+    },
+    {
+      "brand": "Expedia",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "EXPE",
+      "parent_name": "Expedia Group, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Vrbo",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "EXPE",
+      "parent_name": "Expedia Group, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Hotels.com",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "EXPE",
+      "parent_name": "Expedia Group, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Orbitz",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "EXPE",
+      "parent_name": "Expedia Group, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Travelocity",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "EXPE",
+      "parent_name": "Expedia Group, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Hotwire",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "EXPE",
+      "parent_name": "Expedia Group, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Uber",
+      "aliases": [
+        "Uber Eats"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "UBER",
+      "parent_name": "Uber Technologies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Postmates",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "UBER",
+      "parent_name": "Uber Technologies, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ticketmaster",
+      "aliases": [
+        "Live Nation",
+        "House of Blues"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "LYV",
+      "parent_name": "Live Nation Entertainment, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Spotify",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "SPOT",
+      "parent_name": "Spotify Technology S.A.",
+      "note": null
+    },
+    {
+      "brand": "Atlantic Records",
+      "aliases": [
+        "Warner Music",
+        "Warner Records",
+        "Elektra"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "WMG",
+      "parent_name": "Warner Music Group Corp.",
+      "note": null
+    },
+    {
+      "brand": "SiriusXM",
+      "aliases": [
+        "Sirius XM"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SIRI",
+      "parent_name": "Sirius XM Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Pandora",
+      "aliases": [
+        "Pandora Radio"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SIRI",
+      "parent_name": "Sirius XM Holdings Inc.",
+      "note": null
+    },
+    {
+      "brand": "Sphere",
+      "aliases": [
+        "Las Vegas Sphere",
+        "MSG Sphere"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "SPHR",
+      "parent_name": "Sphere Entertainment Co.",
+      "note": null
+    },
+    {
+      "brand": "Tesla",
+      "aliases": [
+        "Supercharger",
+        "Cybertruck",
+        "Powerwall"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TSLA",
+      "parent_name": "Tesla, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Toyota",
+      "aliases": [
+        "Prius",
+        "Camry",
+        "RAV4",
+        "Tacoma"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "TM",
+      "parent_name": "Toyota Motor Corporation",
+      "note": null
+    },
+    {
+      "brand": "Lexus",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "TM",
+      "parent_name": "Toyota Motor Corporation",
+      "note": null
+    },
+    {
+      "brand": "Ford",
+      "aliases": [
+        "Mustang",
+        "F-150",
+        "Bronco"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "F",
+      "parent_name": "Ford Motor Company",
+      "note": null
+    },
+    {
+      "brand": "Lincoln",
+      "aliases": [
+        "Lincoln Motor Company"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "F",
+      "parent_name": "Ford Motor Company",
+      "note": null
+    },
+    {
+      "brand": "Chevrolet",
+      "aliases": [
+        "Chevy",
+        "Corvette",
+        "General Motors"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "GM",
+      "parent_name": "General Motors Company",
+      "note": null
+    },
+    {
+      "brand": "GMC",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GM",
+      "parent_name": "General Motors Company",
+      "note": null
+    },
+    {
+      "brand": "Buick",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GM",
+      "parent_name": "General Motors Company",
+      "note": null
+    },
+    {
+      "brand": "Cadillac",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GM",
+      "parent_name": "General Motors Company",
+      "note": null
+    },
+    {
+      "brand": "OnStar",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "GM",
+      "parent_name": "General Motors Company",
+      "note": null
+    },
+    {
+      "brand": "Rivian",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "RIVN",
+      "parent_name": "Rivian Automotive, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Ferrari",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "RACE",
+      "parent_name": "Ferrari N.V.",
+      "note": null
+    },
+    {
+      "brand": "Aptiv",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "APTV",
+      "parent_name": "Aptiv PLC",
+      "note": null
+    },
+    {
+      "brand": "BorgWarner",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "BWA",
+      "parent_name": "BorgWarner Inc.",
+      "note": null
+    },
+    {
+      "brand": "Eli Lilly",
+      "aliases": [
+        "Mounjaro",
+        "Zepbound",
+        "Trulicity"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "LLY",
+      "parent_name": "Eli Lilly and Company",
+      "note": null
+    },
+    {
+      "brand": "Novo Nordisk",
+      "aliases": [
+        "Ozempic",
+        "Wegovy",
+        "Rybelsus"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "NVO",
+      "parent_name": "Novo Nordisk A/S",
+      "note": null
+    },
+    {
+      "brand": "Johnson & Johnson",
+      "aliases": [
+        "J&J",
+        "Acuvue"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "JNJ",
+      "parent_name": "Johnson & Johnson",
+      "note": null
+    },
+    {
+      "brand": "UnitedHealthcare",
+      "aliases": [
+        "UnitedHealth",
+        "Optum"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "UNH",
+      "parent_name": "UnitedHealth Group Incorporated",
+      "note": null
+    },
+    {
+      "brand": "da Vinci Surgical",
+      "aliases": [
+        "Intuitive Surgical"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "ISRG",
+      "parent_name": "Intuitive Surgical, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Dexcom",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "DXCM",
+      "parent_name": "DexCom, Inc.",
+      "note": null
+    },
+    {
+      "brand": "CVS",
+      "aliases": [
+        "CVS Pharmacy",
+        "MinuteClinic"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "CVS",
+      "parent_name": "CVS Health Corporation",
+      "note": null
+    },
+    {
+      "brand": "Aetna",
+      "aliases": [],
+      "ownership": "catalog_public",
+      "ticker": "CVS",
+      "parent_name": "CVS Health Corporation",
+      "note": null
+    },
+    {
+      "brand": "Hims",
+      "aliases": [
+        "Hims & Hers",
+        "Hers"
+      ],
+      "ownership": "catalog_public",
+      "ticker": "HIMS",
+      "parent_name": "Hims & Hers Health, Inc.",
+      "note": null
+    },
+    {
+      "brand": "Tide",
+      "aliases": [
+        "Tide Pods"
+      ],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Pampers",
+      "aliases": [],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Gillette",
+      "aliases": [],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Crest",
+      "aliases": [
+        "Oral-B"
+      ],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Bounty",
+      "aliases": [
+        "Charmin"
+      ],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Dawn",
+      "aliases": [
+        "Cascade",
+        "Swiffer",
+        "Febreze"
+      ],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Head & Shoulders",
+      "aliases": [
+        "Pantene",
+        "Old Spice",
+        "Olay"
+      ],
+      "ownership": "other_public",
+      "ticker": "PG",
+      "exchange": "NYSE",
+      "parent_name": "Procter & Gamble",
+      "note": "Consumer goods giant behind everyday laundry, paper, and personal-care staples."
+    },
+    {
+      "brand": "Tylenol",
+      "aliases": [
+        "Motrin",
+        "Benadryl",
+        "Zyrtec"
+      ],
+      "ownership": "other_public",
+      "ticker": "KVUE",
+      "exchange": "NYSE",
+      "parent_name": "Kenvue Inc.",
+      "note": "Consumer health company spun off from Johnson & Johnson in 2023."
+    },
+    {
+      "brand": "Neutrogena",
+      "aliases": [
+        "Aveeno"
+      ],
+      "ownership": "other_public",
+      "ticker": "KVUE",
+      "exchange": "NYSE",
+      "parent_name": "Kenvue Inc.",
+      "note": "Consumer health company spun off from Johnson & Johnson in 2023."
+    },
+    {
+      "brand": "Band-Aid",
+      "aliases": [
+        "Listerine"
+      ],
+      "ownership": "other_public",
+      "ticker": "KVUE",
+      "exchange": "NYSE",
+      "parent_name": "Kenvue Inc.",
+      "note": "Consumer health company spun off from Johnson & Johnson in 2023."
+    },
+    {
+      "brand": "Dove",
+      "aliases": [
+        "Axe",
+        "Vaseline",
+        "Degree"
+      ],
+      "ownership": "other_public",
+      "ticker": "UL",
+      "exchange": "NYSE",
+      "parent_name": "Unilever PLC",
+      "note": "Global consumer goods company spanning personal care and packaged foods."
+    },
+    {
+      "brand": "Ben & Jerry's",
+      "aliases": [
+        "Ben and Jerrys",
+        "Hellmann's",
+        "Knorr"
+      ],
+      "ownership": "other_public",
+      "ticker": "UL",
+      "exchange": "NYSE",
+      "parent_name": "Unilever PLC",
+      "note": "Global consumer goods company spanning personal care and packaged foods."
+    },
+    {
+      "brand": "Dr Pepper",
+      "aliases": [
+        "7UP",
+        "Canada Dry",
+        "Snapple",
+        "Keurig",
+        "Mott's",
+        "Sunkist",
+        "A&W"
+      ],
+      "ownership": "other_public",
+      "ticker": "KDP",
+      "exchange": "NasdaqGS",
+      "parent_name": "Keurig Dr Pepper Inc.",
+      "note": "Major North American beverage and coffee-system company."
+    },
+    {
+      "brand": "Heinz",
+      "aliases": [
+        "Kraft",
+        "Oscar Mayer",
+        "Philadelphia",
+        "Jell-O",
+        "Lunchables",
+        "Velveeta",
+        "Capri Sun"
+      ],
+      "ownership": "other_public",
+      "ticker": "KHC",
+      "exchange": "NasdaqGS",
+      "parent_name": "The Kraft Heinz Company",
+      "note": "Packaged food and condiments company."
+    },
+    {
+      "brand": "Cheerios",
+      "aliases": [
+        "Nature Valley",
+        "Pillsbury",
+        "Betty Crocker",
+        "Lucky Charms",
+        "Annie's",
+        "Blue Buffalo"
+      ],
+      "ownership": "other_public",
+      "ticker": "GIS",
+      "exchange": "NYSE",
+      "parent_name": "General Mills, Inc.",
+      "note": "Packaged cereal, snack, and pet-food company."
+    },
+    {
+      "brand": "Taco Bell",
+      "aliases": [
+        "KFC",
+        "Pizza Hut"
+      ],
+      "ownership": "other_public",
+      "ticker": "YUM",
+      "exchange": "NYSE",
+      "parent_name": "Yum! Brands, Inc.",
+      "note": "Global quick-service restaurant operator."
+    },
+    {
+      "brand": "Burger King",
+      "aliases": [
+        "Popeyes",
+        "Tim Hortons",
+        "Firehouse Subs"
+      ],
+      "ownership": "other_public",
+      "ticker": "QSR",
+      "exchange": "NYSE",
+      "parent_name": "Restaurant Brands International Inc.",
+      "note": "Global fast-food holding company."
+    },
+    {
+      "brand": "Colgate",
+      "aliases": [
+        "Palmolive",
+        "Irish Spring",
+        "Softsoap",
+        "Tom's of Maine"
+      ],
+      "ownership": "other_public",
+      "ticker": "CL",
+      "exchange": "NYSE",
+      "parent_name": "Colgate-Palmolive Company",
+      "note": "Global oral-care, home-care, and pet-nutrition company."
+    },
+    {
+      "brand": "Clorox",
+      "aliases": [
+        "Brita",
+        "Burt's Bees",
+        "Hidden Valley",
+        "Glad",
+        "Kingsford"
+      ],
+      "ownership": "other_public",
+      "ticker": "CLX",
+      "exchange": "NYSE",
+      "parent_name": "The Clorox Company",
+      "note": "Household cleaning and consumer products company."
+    },
+    {
+      "brand": "Louis Vuitton",
+      "aliases": [
+        "Dior",
+        "Sephora",
+        "Tiffany & Co.",
+        "Fenty Beauty"
+      ],
+      "ownership": "other_public",
+      "ticker": "LVMUY",
+      "exchange": "OTC (ADR)",
+      "parent_name": "LVMH Moet Hennessy Louis Vuitton",
+      "note": "French luxury conglomerate listed in Paris and traded via US ADR."
+    },
+    {
+      "brand": "L'Oreal",
+      "aliases": [
+        "Maybelline",
+        "Garnier",
+        "CeraVe",
+        "La Roche-Posay",
+        "Kiehl's"
+      ],
+      "ownership": "other_public",
+      "ticker": "LRLCY",
+      "exchange": "OTC (ADR)",
+      "parent_name": "L'Oreal S.A.",
+      "note": "Global cosmetics and skincare company listed in Paris and traded via US ADR."
+    },
+    {
+      "brand": "Nintendo",
+      "aliases": [
+        "Nintendo Switch",
+        "Mario",
+        "Zelda"
+      ],
+      "ownership": "other_public",
+      "ticker": "NTDOY",
+      "exchange": "OTC (ADR)",
+      "parent_name": "Nintendo Co., Ltd.",
+      "note": "Japanese video-game maker listed in Tokyo and traded via US ADR."
+    },
+    {
+      "brand": "Nestle",
+      "aliases": [
+        "Nescafe",
+        "Nespresso",
+        "Purina",
+        "Gerber",
+        "Perrier",
+        "San Pellegrino",
+        "DiGiorno",
+        "Stouffer's",
+        "Hot Pockets"
+      ],
+      "ownership": "other_public",
+      "ticker": "NSRGY",
+      "exchange": "OTC (ADR)",
+      "parent_name": "Nestle S.A.",
+      "note": "Swiss global food and beverage giant traded via US ADR."
+    },
+    {
+      "brand": "Budweiser",
+      "aliases": [
+        "Bud Light",
+        "Michelob Ultra",
+        "Stella Artois"
+      ],
+      "ownership": "other_public",
+      "ticker": "BUD",
+      "exchange": "NYSE (ADR)",
+      "parent_name": "Anheuser-Busch InBev SA/NV",
+      "note": "Global brewer listed on the NYSE via ADR."
+    },
+    {
+      "brand": "Modelo",
+      "aliases": [
+        "Corona",
+        "Pacifico"
+      ],
+      "ownership": "other_public",
+      "ticker": "STZ",
+      "exchange": "NYSE",
+      "parent_name": "Constellation Brands, Inc.",
+      "note": "US beer, wine, and spirits company holding US rights to Modelo and Corona."
+    },
+    {
+      "brand": "Trader Joe's",
+      "aliases": [
+        "Trader Joes"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Trader Joe's (Aldi Nord)",
+      "note": "Trader Joe's is privately owned by the Albrecht family's Aldi Nord group, so it has no public stock."
+    },
+    {
+      "brand": "Aldi",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "ALDI Group",
+      "note": "Aldi is privately held by two family-owned German groups (Aldi Nord and Aldi Sud) and does not trade on public markets."
+    },
+    {
+      "brand": "Red Bull",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Red Bull GmbH",
+      "note": "Red Bull is a privately held Austrian company owned by the Mateschitz and Yoovidhya families."
+    },
+    {
+      "brand": "In-N-Out Burger",
+      "aliases": [
+        "In-N-Out"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "In-N-Out Burgers, Inc.",
+      "note": "In-N-Out Burger is family-owned by the Snyder family and has never gone public."
+    },
+    {
+      "brand": "Chick-fil-A",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Chick-fil-A, Inc.",
+      "note": "Chick-fil-A is privately owned by the Cathy family and is not traded on the stock market."
+    },
+    {
+      "brand": "Raising Cane's",
+      "aliases": [
+        "Raising Canes"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Raising Cane's Restaurants, LLC",
+      "note": "Raising Cane's is privately owned by founder Todd Graves and is not publicly traded."
+    },
+    {
+      "brand": "Five Guys",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Five Guys Enterprises, LLC",
+      "note": "Five Guys is privately owned by the Murrell family."
+    },
+    {
+      "brand": "Jersey Mike's",
+      "aliases": [
+        "Jersey Mikes"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Jersey Mike's Franchise Systems",
+      "note": "Jersey Mike's is privately held (majority-owned by Blackstone) and does not trade publicly."
+    },
+    {
+      "brand": "Panda Express",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Panda Restaurant Group",
+      "note": "Panda Express is privately owned by founders Andrew and Peggy Cherng."
+    },
+    {
+      "brand": "Panera Bread",
+      "aliases": [
+        "Panera"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Panera Brands (JAB Holding)",
+      "note": "Panera Bread was taken private by JAB Holding in 2017 and is no longer publicly traded."
+    },
+    {
+      "brand": "Mars",
+      "aliases": [
+        "Mars Wrigley"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Mars, Incorporated",
+      "note": "Mars is one of the largest family-owned private food and pet-care companies in the world."
+    },
+    {
+      "brand": "M&M's",
+      "aliases": [
+        "M&Ms",
+        "MMs"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Mars, Incorporated",
+      "note": "M&M's is made by Mars, Incorporated, a privately held family-owned company."
+    },
+    {
+      "brand": "Snickers",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Mars, Incorporated",
+      "note": "Snickers is made by Mars, Incorporated, a privately held family-owned company."
+    },
+    {
+      "brand": "Skittles",
+      "aliases": [
+        "Starburst"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Mars, Incorporated",
+      "note": "Skittles is made by Mars, Incorporated, a privately held family-owned company."
+    },
+    {
+      "brand": "Twix",
+      "aliases": [
+        "Milky Way",
+        "3 Musketeers"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Mars, Incorporated",
+      "note": "Twix is made by Mars, Incorporated, a privately held family-owned company."
+    },
+    {
+      "brand": "Nutella",
+      "aliases": [
+        "Ferrero",
+        "Kinder",
+        "Ferrero Rocher",
+        "Tic Tac",
+        "Butterfinger"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Ferrero Group",
+      "note": "Nutella is owned by Ferrero Group, a privately held Italian family confectionery company."
+    },
+    {
+      "brand": "Haribo",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Haribo GmbH & Co. KG",
+      "note": "Haribo is privately owned by the Riegel family in Germany."
+    },
+    {
+      "brand": "LEGO",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "The LEGO Group",
+      "note": "LEGO is privately owned by the Kirk Kristiansen family through KIRKBI A/S."
+    },
+    {
+      "brand": "IKEA",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Inter IKEA Group",
+      "note": "IKEA is privately owned through a Dutch foundation structure and has no public shares."
+    },
+    {
+      "brand": "Patagonia",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Patagonia, Inc.",
+      "note": "Patagonia's ownership was transferred to the Patagonia Purpose Trust and Holdfast Collective, so it is not publicly traded."
+    },
+    {
+      "brand": "Rolex",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Hans Wilsdorf Foundation",
+      "note": "Rolex is owned by the private Swiss Hans Wilsdorf Foundation and cannot be bought on the stock market."
+    },
+    {
+      "brand": "Chanel",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Chanel Limited",
+      "note": "Chanel is privately owned by the Wertheimer family."
+    },
+    {
+      "brand": "Dyson",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Dyson Limited",
+      "note": "Dyson is privately owned by founder James Dyson and his family holding company."
+    },
+    {
+      "brand": "New Balance",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "New Balance Athletics, Inc.",
+      "note": "New Balance is privately owned by chairman Jim Davis and his family."
+    },
+    {
+      "brand": "Bose",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Bose Corporation",
+      "note": "Bose is privately held, with most of its non-voting shares donated to MIT."
+    },
+    {
+      "brand": "Valve",
+      "aliases": [
+        "Steam"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Valve Corporation",
+      "note": "Valve (maker of Steam) is privately owned and does not trade on any stock exchange."
+    },
+    {
+      "brand": "Epic Games",
+      "aliases": [
+        "Fortnite",
+        "Unreal Engine"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Epic Games, Inc.",
+      "note": "Epic Games is a privately held company (with minority stakes from Tencent and Disney)."
+    },
+    {
+      "brand": "Discord",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Discord Inc.",
+      "note": "Discord is a privately held communications company and has not completed an IPO."
+    },
+    {
+      "brand": "Stripe",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Stripe, Inc.",
+      "note": "Stripe is a privately held payments company backed by venture investors."
+    },
+    {
+      "brand": "SpaceX",
+      "aliases": [
+        "Starlink"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Space Exploration Technologies Corp.",
+      "note": "SpaceX is a privately held aerospace company and does not trade on public stock exchanges."
+    },
+    {
+      "brand": "OpenAI",
+      "aliases": [
+        "ChatGPT"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "OpenAI",
+      "note": "OpenAI is privately held and not listed on a public stock exchange."
+    },
+    {
+      "brand": "Anthropic",
+      "aliases": [
+        "Claude"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Anthropic PBC",
+      "note": "Anthropic is a privately held public-benefit corporation."
+    },
+    {
+      "brand": "Canva",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Canva Pty Ltd",
+      "note": "Canva is a privately held Australian design-software company."
+    },
+    {
+      "brand": "Databricks",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Databricks, Inc.",
+      "note": "Databricks is a privately held data and AI software company."
+    },
+    {
+      "brand": "TikTok",
+      "aliases": [
+        "ByteDance"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "ByteDance Ltd.",
+      "note": "TikTok is owned by ByteDance, a privately held Chinese technology company."
+    },
+    {
+      "brand": "Shein",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "SHEIN Group",
+      "note": "Shein is a privately held fast-fashion retailer."
+    },
+    {
+      "brand": "Publix",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Publix Super Markets, Inc.",
+      "note": "Publix is employee-owned; its stock is only available to current employees and board members, not the general public."
+    },
+    {
+      "brand": "H-E-B",
+      "aliases": [
+        "HEB"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "HEB Grocery Company, LP",
+      "note": "H-E-B is privately owned by the Butt family in Texas."
+    },
+    {
+      "brand": "Wegmans",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Wegmans Food Markets, Inc.",
+      "note": "Wegmans is privately owned by the Wegman family."
+    },
+    {
+      "brand": "Wawa",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Wawa, Inc.",
+      "note": "Wawa is privately held by the Wood family and its employees."
+    },
+    {
+      "brand": "Buc-ee's",
+      "aliases": [
+        "Bucees"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Buc-ee's, Ltd.",
+      "note": "Buc-ee's is privately owned by co-founders Arch Aplin III and Don Wasek."
+    },
+    {
+      "brand": "Hobby Lobby",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Hobby Lobby Stores, Inc.",
+      "note": "Hobby Lobby is privately owned by the Green family."
+    },
+    {
+      "brand": "REI",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Recreational Equipment, Inc.",
+      "note": "REI is a member-owned consumer cooperative, not a publicly traded company."
+    },
+    {
+      "brand": "Fidelity",
+      "aliases": [
+        "Fidelity Investments"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "FMR LLC (Fidelity Investments)",
+      "note": "Fidelity Investments is privately owned by the Johnson family and employees."
+    },
+    {
+      "brand": "State Farm",
+      "aliases": [],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "State Farm Mutual Automobile Insurance Company",
+      "note": "State Farm is a mutual insurance company owned by its policyholders rather than public stockholders."
+    },
+    {
+      "brand": "Enterprise Rent-A-Car",
+      "aliases": [
+        "Enterprise",
+        "National Car Rental",
+        "Alamo Rent A Car"
+      ],
+      "ownership": "private",
+      "ticker": null,
+      "parent_name": "Enterprise Mobility",
+      "note": "Enterprise is privately owned by the Taylor family through Enterprise Mobility."
+    }
+  ]
+}

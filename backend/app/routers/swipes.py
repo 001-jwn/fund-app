@@ -60,6 +60,20 @@ def _snapshot_liked_price(price: object) -> float | None:
     return float(price)
 
 
+def _discover_like_target(db: Session, user_id: str, ticker: str) -> tuple[User, Company, str]:
+    """User and an active company. Discover likes skip the interest check."""
+    ticker = ticker.strip().upper()
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=USER_NOT_FOUND)
+    company = db.get(Company, ticker)
+    if company is None:
+        raise HTTPException(status_code=404, detail=COMPANY_NOT_FOUND)
+    if company.status != "active":
+        raise HTTPException(status_code=400, detail=COMPANY_NOT_ACTIVE)
+    return user, company, ticker
+
+
 def _require_user_interest(db: Session, user_id: str, ticker: str) -> None:
     user_interests = {
         row.interest for row in db.query(UserInterest).filter(UserInterest.user_id == user_id).all()
@@ -73,7 +87,10 @@ def _require_user_interest(db: Session, user_id: str, ticker: str) -> None:
 
 @router.post("/like", response_model=SwipeOut, responses=API_SWIPE_RESPONSES)
 def like(body: SwipeIn, db: Session = Depends(get_db)) -> SwipeOut:
-    _user, company, ticker = _user_and_company(db, body.user_id, body.ticker)
+    if body.source == "discover":
+        _user, company, ticker = _discover_like_target(db, body.user_id, body.ticker)
+    else:
+        _user, company, ticker = _user_and_company(db, body.user_id, body.ticker)
 
     db.query(Dislike).filter(Dislike.user_id == body.user_id, Dislike.ticker == ticker).delete(
         synchronize_session=False
