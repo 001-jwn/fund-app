@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CameraView, useCameraPermissions } from "expo-camera";
-import { Linking, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Linking, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { discoverBarcode, discoverSearch, likeCompany } from "./api";
+import { PRICE_UNAVAILABLE, priceLine, safeLogoUrl } from "./cardText";
 import {
   DISCOVER_COPY,
   barcodeResultModel,
@@ -12,7 +13,7 @@ import {
   normalizeBarcode,
   searchResultModel,
 } from "./discoverView";
-import { APPEARANCE } from "./theme";
+import { APPEARANCE, priceChangeColor } from "./theme";
 
 const COPY = DISCOVER_COPY;
 
@@ -102,6 +103,38 @@ function createStyles(colors) {
     badge: { alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
     badgeText: { fontSize: 12, fontWeight: "700" },
     ownership: { color: colors.text, fontSize: 16, fontWeight: "700", lineHeight: 22, marginTop: 8 },
+    discoverHead: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 10,
+      marginTop: 8,
+      marginBottom: 8,
+    },
+    discoverHeadCopy: { flex: 1, minWidth: 0 },
+    headTitle: { color: colors.text, fontSize: 16, fontWeight: "700", lineHeight: 22 },
+    discoverMonogram: {
+      width: 36,
+      height: 36,
+      borderRadius: 11,
+      backgroundColor: "#FFFFFF",
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    discoverMonogramText: { color: "#1A1714", fontSize: 16, fontWeight: "700" },
+    logoBadge: {
+      backgroundColor: "#FFFFFF",
+      borderRadius: 11,
+      width: 36,
+      height: 36,
+      padding: 4,
+      overflow: "hidden",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    logoImage: { width: 28, height: 28 },
+    discoverQuote: { marginTop: 4, fontSize: 13, fontWeight: "700", lineHeight: 18 },
     scanned: { color: colors.secondary, fontSize: 14, marginTop: 4 },
     callout: {
       borderWidth: 1,
@@ -141,6 +174,112 @@ function createStyles(colors) {
   });
 }
 
+function textOf(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function discoverMarkName(result) {
+  if (!result || typeof result !== "object") return "";
+  return textOf(result.brand_name)
+    || textOf(result.brandName)
+    || textOf(result.parent_name)
+    || textOf(result.parentName);
+}
+
+function discoverMonogramLetter(result) {
+  const letter = discoverMarkName(result).charAt(0).toUpperCase();
+  return letter || "?";
+}
+
+// http(s) only. A failed load is remembered per brand and URL, so a new
+// brand or a new URL is tried again and unsafe schemes stay on the monogram.
+function discoverLogoSrc(result, failed) {
+  const safe = safeLogoUrl(result && result.logo_url);
+  if (!safe) return "";
+  const brand = discoverMarkName(result);
+  if (
+    failed
+    && typeof failed === "object"
+    && failed.url === safe
+    && failed.brand === brand
+  ) {
+    return "";
+  }
+  return safe;
+}
+
+function resolveDiscoverSource(item, raw) {
+  const extra = item && typeof item === "object" ? item : {};
+  const source = raw && typeof raw === "object" ? raw : {};
+  return {
+    state: textOf(extra.state) || textOf(source.state),
+    logo_url: hasOwn(source, "logo_url") ? source.logo_url : extra.logo_url,
+    brand_name: textOf(source.brand_name) || textOf(extra.brand_name) || textOf(extra.brandName),
+    parent_name: textOf(source.parent_name) || textOf(extra.parent_name) || textOf(extra.parentName),
+    ticker: textOf(source.ticker) || textOf(extra.ticker),
+    current_price: hasOwn(source, "current_price") ? source.current_price : extra.current_price,
+    price_change_percent: hasOwn(source, "price_change_percent")
+      ? source.price_change_percent
+      : extra.price_change_percent,
+  };
+}
+
+function discoverQuoteText(result) {
+  if (!result || result.state !== "other_public") return "";
+  if (result.current_price == null || result.price_change_percent == null) return "";
+  const line = priceLine({
+    current_price: result.current_price,
+    price_change_percent: result.price_change_percent,
+  });
+  if (!line || line === PRICE_UNAVAILABLE) return "";
+  return line;
+}
+
+// Night uses the deck's price colors. Day's price yellow is for the dark
+// hero, so the cream canvas uses the since-liked up/down ink instead.
+function discoverQuoteColor(appearance, percent) {
+  const down = typeof percent === "number" && Number.isFinite(percent) && percent < 0;
+  if (appearance === "night") return priceChangeColor("night", percent);
+  return down ? APPEARANCE.day.sinceDownText : APPEARANCE.day.sinceUpText;
+}
+
+function payloadResults(payload, origin) {
+  if (!payload || typeof payload !== "object") return [];
+  if (origin === "barcode") {
+    return payload.result && typeof payload.result === "object" ? [payload.result] : [];
+  }
+  return Array.isArray(payload.results) ? payload.results : [];
+}
+
+function CompanyMark({ result, failed = null, styles }) {
+  const [errored, setErrored] = useState(null);
+  const broken = errored || failed;
+  const src = discoverLogoSrc(result, broken);
+  const brand = discoverMarkName(result);
+  if (!src) {
+    return (
+      <View style={styles.discoverMonogram}>
+        <Text style={styles.discoverMonogramText}>{discoverMonogramLetter(result)}</Text>
+      </View>
+    );
+  }
+  return (
+    <View style={styles.logoBadge}>
+      <Image
+        source={{ uri: src }}
+        accessibilityLabel={brand ? `${brand} logo` : undefined}
+        resizeMode="contain"
+        onError={() => setErrored({ brand, url: src })}
+        style={styles.logoImage}
+      />
+    </View>
+  );
+}
+
 function ManualBarcode({ value, onChange, onSubmit, error, colors, styles, busy }) {
   return (
     <View style={styles.panel}>
@@ -173,6 +312,8 @@ function ManualBarcode({ value, onChange, onSubmit, error, colors, styles, busy 
 
 export function DiscoverResults({
   model,
+  results,
+  appearance = "day",
   renderCard,
   onLike,
   onSearchAnother,
@@ -219,12 +360,32 @@ export function DiscoverResults({
     <View>
       {model.items.map((item, index) => {
         const tone = badgeColors(colors, item.state);
+        const source = resolveDiscoverSource(item, Array.isArray(results) ? results[index] : undefined);
+        const marked = item.state === "private" || item.state === "other_public";
+        const quote = marked ? discoverQuoteText(source) : "";
+        const title = item.ownershipLine || discoverMarkName(source);
         return (
           <View key={`${item.state}-${item.ticker || item.brandName}-${index}`} style={styles.result}>
             <View style={[styles.badge, { backgroundColor: tone.bg, borderWidth: tone.border ? 1 : 0, borderColor: tone.border }]}>
               <Text style={[styles.badgeText, { color: tone.text }]}>{item.badge}</Text>
             </View>
-            {item.ownershipLine ? <Text style={styles.ownership}>{item.ownershipLine}</Text> : null}
+            {marked ? (
+              <View style={styles.discoverHead}>
+                <CompanyMark result={source} styles={styles} />
+                {title || quote ? (
+                  <View style={styles.discoverHeadCopy}>
+                    {title ? <Text style={styles.headTitle}>{title}</Text> : null}
+                    {quote ? (
+                      <Text style={[styles.discoverQuote, { color: discoverQuoteColor(appearance, source.price_change_percent) }]}>
+                        {quote}
+                      </Text>
+                    ) : null}
+                  </View>
+                ) : null}
+              </View>
+            ) : (
+              item.ownershipLine ? <Text style={styles.ownership}>{item.ownershipLine}</Text> : null
+            )}
             {item.scannedLine ? <Text style={styles.scanned}>{item.scannedLine}</Text> : null}
             {item.explanation ? <Text style={styles.body}>{item.explanation}</Text> : null}
             {item.helper ? <Text style={styles.helper}>{item.helper}</Text> : null}
@@ -540,6 +701,8 @@ export default function DiscoverScreen({ userId, likedTickers = [], onLiked, ren
       {likeError ? <Text style={styles.error}>{likeError}</Text> : null}
       <DiscoverResults
         model={status === "ready" ? model : null}
+        results={status === "ready" ? payloadResults(payload, origin) : []}
+        appearance={appearance === "night" ? "night" : "day"}
         renderCard={renderCard}
         onLike={like}
         onSearchAnother={searchAnother}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { discoverBarcode, discoverSearch, likeCompany } from "./api";
+import { PRICE_UNAVAILABLE, priceLine, safeLogoUrl } from "./cardText";
 import {
   DISCOVER_COPY,
   barcodeResultModel,
@@ -9,6 +10,7 @@ import {
   normalizeBarcode,
   searchResultModel,
 } from "./discoverView";
+import { APPEARANCE, priceChangeColor } from "./theme";
 
 const COPY = DISCOVER_COPY;
 
@@ -19,8 +21,142 @@ function badgeKind(state) {
   return "miss";
 }
 
+function textOf(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+export function discoverMarkName(result) {
+  if (!result || typeof result !== "object") return "";
+  return textOf(result.brand_name)
+    || textOf(result.brandName)
+    || textOf(result.parent_name)
+    || textOf(result.parentName);
+}
+
+export function discoverMonogramLetter(result) {
+  const letter = discoverMarkName(result).charAt(0).toUpperCase();
+  return letter || "?";
+}
+
+// http(s) only. A failed load is remembered per brand and URL, so a new
+// brand or a new URL is tried again and unsafe schemes stay on the monogram.
+export function discoverLogoSrc(result, failed) {
+  const safe = safeLogoUrl(result && result.logo_url);
+  if (!safe) return "";
+  const brand = discoverMarkName(result);
+  if (
+    failed
+    && typeof failed === "object"
+    && failed.url === safe
+    && failed.brand === brand
+  ) {
+    return "";
+  }
+  return safe;
+}
+
+export function resolveDiscoverSource(item, raw) {
+  const extra = item && typeof item === "object" ? item : {};
+  const source = raw && typeof raw === "object" ? raw : {};
+  return {
+    state: textOf(extra.state) || textOf(source.state),
+    logo_url: hasOwn(source, "logo_url") ? source.logo_url : extra.logo_url,
+    brand_name: textOf(source.brand_name) || textOf(extra.brand_name) || textOf(extra.brandName),
+    parent_name: textOf(source.parent_name) || textOf(extra.parent_name) || textOf(extra.parentName),
+    ticker: textOf(source.ticker) || textOf(extra.ticker),
+    current_price: hasOwn(source, "current_price") ? source.current_price : extra.current_price,
+    price_change_percent: hasOwn(source, "price_change_percent")
+      ? source.price_change_percent
+      : extra.price_change_percent,
+  };
+}
+
+export function discoverQuoteText(result) {
+  if (!result || result.state !== "other_public") return "";
+  if (result.current_price == null || result.price_change_percent == null) return "";
+  const line = priceLine({
+    current_price: result.current_price,
+    price_change_percent: result.price_change_percent,
+  });
+  if (!line || line === PRICE_UNAVAILABLE) return "";
+  return line;
+}
+
+// Night uses the deck's price colors. Day's price yellow is for the dark
+// hero, so the cream canvas uses the since-liked up/down ink instead.
+export function discoverQuoteColor(appearance, percent) {
+  const down = typeof percent === "number" && Number.isFinite(percent) && percent < 0;
+  if (appearance === "night") return priceChangeColor("night", percent);
+  return down ? APPEARANCE.day.sinceDownText : APPEARANCE.day.sinceUpText;
+}
+
+function payloadResults(payload, origin) {
+  if (!payload || typeof payload !== "object") return [];
+  if (origin === "barcode") {
+    return payload.result && typeof payload.result === "object" ? [payload.result] : [];
+  }
+  return Array.isArray(payload.results) ? payload.results : [];
+}
+
+const LOGO_BADGE = {
+  backgroundColor: "#FFFFFF",
+  borderRadius: 11,
+  width: 36,
+  height: 36,
+  padding: 4,
+  overflow: "hidden",
+  alignItems: "center",
+  justifyContent: "center",
+  display: "flex",
+  flexShrink: 0,
+};
+
+const MONOGRAM_STYLE = {
+  width: 36,
+  height: 36,
+  borderRadius: 11,
+  background: "#FFFFFF",
+  color: "#1A1714",
+  border: "1px solid var(--card-border)",
+  fontSize: 16,
+  fontWeight: 700,
+  lineHeight: "34px",
+  textAlign: "center",
+  flexShrink: 0,
+};
+
+export function CompanyMark({ result, failed = null }) {
+  const [errored, setErrored] = useState(null);
+  const broken = errored || failed;
+  const src = discoverLogoSrc(result, broken);
+  const brand = discoverMarkName(result);
+  if (!src) {
+    return (
+      <div className="monogram discover-monogram" aria-hidden="true" style={MONOGRAM_STYLE}>
+        {discoverMonogramLetter(result)}
+      </div>
+    );
+  }
+  return (
+    <div className="logo-badge" style={LOGO_BADGE}>
+      <img
+        src={src}
+        alt={brand ? `${brand} logo` : ""}
+        onError={() => setErrored({ brand, url: src })}
+        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+      />
+    </div>
+  );
+}
+
 export function DiscoverResults({
   model,
+  results,
+  appearance = "day",
   renderCard,
   onLike,
   onSearchAnother,
@@ -57,41 +193,66 @@ export function DiscoverResults({
   }
   return (
     <div className="discover-list">
-      {model.items.map((item, index) => (
-        <article key={`${item.state}-${item.ticker || item.brandName}-${index}`} className="discover-result">
-          <p className={`badge badge-${badgeKind(item.state)}`}>{item.badge}</p>
-          {item.ownershipLine ? <p className="ownership">{item.ownershipLine}</p> : null}
-          {item.scannedLine ? <p className="scanned">{item.scannedLine}</p> : null}
-          {item.explanation ? <p className="discover-copy">{item.explanation}</p> : null}
-          {item.helper ? <p className="helper">{item.helper}</p> : null}
-          {item.alreadyMatchedNote ? <p className="helper">{item.alreadyMatchedNote}</p> : null}
-          {item.privateCallout ? (
-            <div className="callout">
-              <p className="callout-title">{item.privateCallout.heading}</p>
-              <p>{item.privateCallout.body}</p>
-            </div>
-          ) : null}
-          {item.card && renderCard ? <div className="discover-card">{renderCard(item.card)}</div> : null}
-          {item.showLike ? (
-            <button
-              type="button"
-              className={item.alreadyLiked ? "discover-liked" : "primary"}
-              disabled={item.alreadyLiked || likingTicker === item.ticker}
-              onClick={() => onLike(item)}
-            >
-              {item.likeLabel}
-            </button>
-          ) : null}
-          {item.actionLabel ? (
-            <button type="button" onClick={onSearchAnother}>{item.actionLabel}</button>
-          ) : null}
-        </article>
-      ))}
+      {model.items.map((item, index) => {
+        const source = resolveDiscoverSource(item, Array.isArray(results) ? results[index] : undefined);
+        const marked = item.state === "private" || item.state === "other_public";
+        const quote = marked ? discoverQuoteText(source) : "";
+        const title = item.ownershipLine || discoverMarkName(source);
+        return (
+          <article key={`${item.state}-${item.ticker || item.brandName}-${index}`} className="discover-result">
+            <p className={`badge badge-${badgeKind(item.state)}`}>{item.badge}</p>
+            {marked ? (
+              <div className="discover-head">
+                <CompanyMark result={source} />
+                {title || quote ? (
+                  <div className="discover-head-copy">
+                    {title ? <p className="ownership">{title}</p> : null}
+                    {quote ? (
+                      <p
+                        className="discover-quote"
+                        style={{ color: discoverQuoteColor(appearance, source.price_change_percent) }}
+                      >
+                        {quote}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            ) : (
+              item.ownershipLine ? <p className="ownership">{item.ownershipLine}</p> : null
+            )}
+            {item.scannedLine ? <p className="scanned">{item.scannedLine}</p> : null}
+            {item.explanation ? <p className="discover-copy">{item.explanation}</p> : null}
+            {item.helper ? <p className="helper">{item.helper}</p> : null}
+            {item.alreadyMatchedNote ? <p className="helper">{item.alreadyMatchedNote}</p> : null}
+            {item.privateCallout ? (
+              <div className="callout">
+                <p className="callout-title">{item.privateCallout.heading}</p>
+                <p>{item.privateCallout.body}</p>
+              </div>
+            ) : null}
+            {item.card && renderCard ? <div className="discover-card">{renderCard(item.card)}</div> : null}
+            {item.showLike ? (
+              <button
+                type="button"
+                className={item.alreadyLiked ? "discover-liked" : "primary"}
+                disabled={item.alreadyLiked || likingTicker === item.ticker}
+                onClick={() => onLike(item)}
+              >
+                {item.likeLabel}
+              </button>
+            ) : null}
+            {item.actionLabel ? (
+              <button type="button" onClick={onSearchAnother}>{item.actionLabel}</button>
+            ) : null}
+          </article>
+        );
+      })}
     </div>
   );
 }
 
-export default function DiscoverScreen({ userId, likedTickers = [], onLiked, renderCard }) {
+export default function DiscoverScreen({ userId, likedTickers = [], onLiked, renderCard, appearance = "day" }) {
   const [query, setQuery] = useState("");
   const [barcodeInput, setBarcodeInput] = useState("");
   const [barcodeOpen, setBarcodeOpen] = useState(false);
@@ -346,6 +507,8 @@ export default function DiscoverScreen({ userId, likedTickers = [], onLiked, ren
       {likeError ? <p className="error">{likeError}</p> : null}
       <DiscoverResults
         model={status === "ready" ? model : null}
+        results={status === "ready" ? payloadResults(payload, origin) : []}
+        appearance={appearance === "night" ? "night" : "day"}
         renderCard={renderCard}
         onLike={like}
         onSearchAnother={searchAnother}
