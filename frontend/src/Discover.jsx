@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BrokerOpenLink } from "./BrokerControls";
 import { discoverBarcode, discoverSearch, likeCompany } from "./api";
 import { DEFAULT_BROKER_ID, isPublicDiscoverMatch } from "./brokers";
+import { stockPreviewFrom } from "./socialView";
 import { PRICE_UNAVAILABLE, priceLine, safeLogoUrl } from "./cardText";
 import {
   DISCOVER_COPY,
@@ -168,6 +169,7 @@ export function DiscoverResults({
   onTryAgain,
   onScanAnother,
   likingTicker,
+  onShare,
 }) {
   if (!model) return null;
   if (model.kind === "not_found") {
@@ -202,6 +204,7 @@ export function DiscoverResults({
         const marked = item.state === "private" || item.state === "other_public";
         const quote = marked ? discoverQuoteText(source) : "";
         const title = item.ownershipLine || discoverMarkName(source);
+        const preview = isPublicDiscoverMatch(item) ? stockPreviewFrom(item.card, source, item) : null;
         return (
           <article key={`${item.state}-${item.ticker || item.brandName}-${index}`} className="discover-result">
             <p className={`badge badge-${badgeKind(item.state)}`}>{item.badge}</p>
@@ -246,6 +249,9 @@ export function DiscoverResults({
                 {item.likeLabel}
               </button>
             ) : null}
+            {preview ? (
+              <button type="button" className="share-btn" onClick={() => onShare && onShare(preview)}>Share</button>
+            ) : null}
             {isPublicDiscoverMatch(item) ? (
               <BrokerOpenLink brokerId={brokerId} ticker={item.ticker} />
             ) : null}
@@ -266,6 +272,7 @@ export default function DiscoverScreen({
   renderCard,
   appearance = "day",
   brokerId = DEFAULT_BROKER_ID,
+  onShare,
 }) {
   const [query, setQuery] = useState("");
   const [barcodeInput, setBarcodeInput] = useState("");
@@ -558,6 +565,7 @@ export default function DiscoverScreen({
         onTryAgain={retry}
         onScanAnother={scanAnother}
         likingTicker={likingTicker}
+        onShare={onShare}
       />
     </section>
   );

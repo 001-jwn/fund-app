@@ -6,6 +6,7 @@
 // then http://localhost:8000. This file never reads an API key.
 
 import { normalizeApiBase, preferencesPutBody, resolveDevApiBase } from "./alertsView.js";
+import { SESSION_STORAGE_KEY, sessionTokenFrom } from "./socialView.js";
 
 export const NETWORK_ERROR = "Can't reach the server right now. Check your connection and try again.";
 
@@ -18,6 +19,63 @@ const CODE_FALLBACKS = {
   data_unavailable: "This information isn't available yet. Check back a little later.",
   server_error: GENERIC_ERROR,
 };
+
+let memorySession = "";
+
+function authHeaders() {
+  const token = memorySession.trim();
+  if (!token) return {};
+  return { Authorization: `Bearer ${token}` };
+}
+
+async function sessionStorage() {
+  try {
+    const module = await import("@react-native-async-storage/async-storage");
+    return module.default || null;
+  } catch (_err) {
+    return null;
+  }
+}
+
+// Expo Go persists the token in AsyncStorage. The in-memory copy is what
+// each request sends, so loadSessionToken() runs before the first social call.
+export function getSessionToken() {
+  return memorySession;
+}
+
+export async function loadSessionToken() {
+  const storage = await sessionStorage();
+  if (storage && typeof storage.getItem === "function") {
+    try {
+      const value = await storage.getItem(SESSION_STORAGE_KEY);
+      if (typeof value === "string") memorySession = value.trim();
+    } catch (_err) {
+      // Keep the token already in memory.
+    }
+  }
+  return memorySession;
+}
+
+export async function setSessionToken(token) {
+  memorySession = typeof token === "string" ? token.trim() : "";
+  const storage = await sessionStorage();
+  if (storage) {
+    try {
+      if (memorySession && typeof storage.setItem === "function") {
+        await storage.setItem(SESSION_STORAGE_KEY, memorySession);
+      } else if (typeof storage.removeItem === "function") {
+        await storage.removeItem(SESSION_STORAGE_KEY);
+      }
+    } catch (_err) {
+      // The session still applies for this visit.
+    }
+  }
+  return memorySession;
+}
+
+export async function clearSessionToken() {
+  return setSessionToken("");
+}
 
 function hostUriFromNative(native) {
   if (!native || typeof native !== "object") return "";
@@ -117,6 +175,7 @@ async function request(path, options = {}) {
       ...options,
       headers: {
         "Content-Type": "application/json",
+        ...authHeaders(),
         ...(options.headers || {}),
       },
     });
@@ -256,5 +315,106 @@ export function registerPushToken(userId, expoPushToken) {
   return request("/notifications/register", {
     method: "POST",
     body: JSON.stringify({ user_id: user, expo_push_token: token }),
+  });
+}
+
+async function storeSession(data) {
+  const token = sessionTokenFrom(data);
+  if (token) await setSessionToken(token);
+  return data;
+}
+
+export function socialRegister(body) {
+  return request("/social/register", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  }).then(storeSession);
+}
+
+export function socialLogin(body) {
+  return request("/social/login", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  }).then(storeSession);
+}
+
+export async function socialLogout() {
+  try {
+    const data = await request("/social/logout", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    await clearSessionToken();
+    return data && typeof data === "object" ? data : { ok: true };
+  } catch (err) {
+    if (err && (err.status === 404 || err.status === 401)) {
+      await clearSessionToken();
+      return { ok: true };
+    }
+    throw err;
+  }
+}
+
+export function socialMe() {
+  return request("/social/me");
+}
+
+export function socialUpdateMe(body) {
+  return request("/social/me", {
+    method: "PUT",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export function searchUsers(query) {
+  const params = new URLSearchParams({ q: query == null ? "" : String(query) });
+  return request(`/users/search?${params.toString()}`);
+}
+
+export function requestFriend(body) {
+  return request("/friends/request", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export function acceptFriend(body) {
+  return request("/friends/accept", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export function declineFriend(body) {
+  return request("/friends/decline", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export function getFriends() {
+  return request("/friends");
+}
+
+export function getSocialFeed(limit = 30) {
+  const params = new URLSearchParams({ limit: String(limit) });
+  return request(`/social/feed?${params.toString()}`);
+}
+
+export function getShareStock(ticker) {
+  const symbol = encodeURIComponent(ticker == null ? "" : String(ticker).trim());
+  return request(`/social/share/stock/${symbol}`);
+}
+
+export function getMessages(withUserId, limit = 50) {
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (withUserId) params.set("with_user_id", String(withUserId));
+  return request(`/social/messages?${params.toString()}`);
+}
+
+export function sendMessage(body) {
+  return request("/social/messages", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
   });
 }

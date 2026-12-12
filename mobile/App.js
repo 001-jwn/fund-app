@@ -35,17 +35,22 @@ import { collectionsAfterFailure } from "./collectionsView";
 import { newsViewModel } from "./newsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
+  clearSessionToken,
   dislikeCompany,
   getCards,
   getCollections,
   getHealth,
   getMatches,
+  getSessionToken,
   getUpdates,
   likeCompany,
+  loadSessionToken,
   markAlertsSeen,
   onboard,
+  socialMe,
   unlikeCompany,
 } from "./api";
+import { AccountCard, ShareSheet, SocialScreen } from "./Social";
 import {
   LIVE_DATA_BANNER,
   becauseLikedText,
@@ -76,6 +81,11 @@ import {
   sparklineStroke,
   storedThemeMode,
 } from "./theme";
+import {
+  SOCIAL_COPY,
+  profileFromSession,
+  stockPreviewFrom,
+} from "./socialView";
 
 const USER_KEY = "fund_user_id";
 const SESSION_MISSING = "We couldn't find your saved picks. Please choose your interests again.";
@@ -788,6 +798,12 @@ export default function App() {
   const [liveQuotes, setLiveQuotes] = useState("off");
   const [alertsOpen, setAlertsOpen] = useState(false);
   const [unliking, setUnliking] = useState("");
+  const [socialProfile, setSocialProfile] = useState(null);
+  const [accountStatus, setAccountStatus] = useState("anonymous");
+  const [shareStock, setShareStock] = useState(null);
+  const [shareProblem, setShareProblem] = useState("");
+  const [sessionEpoch, setSessionEpoch] = useState(0);
+  const socialLoad = useRef(0);
   const swipeLock = useRef(false);
   const appearance = resolveAppearance(themeMode, systemScheme);
   const colors = APPEARANCE[appearance];
@@ -845,6 +861,7 @@ export default function App() {
       AsyncStorage.getItem(THEME_STORAGE_KEY),
       AsyncStorage.getItem(INTERESTS_STORAGE_KEY),
       AsyncStorage.getItem(BROKER_STORAGE_KEY),
+      loadSessionToken(),
     ])
       .then(([stored, theme, interests, broker]) => {
         if (cancelled) return;
@@ -881,6 +898,49 @@ export default function App() {
       cancelled = true;
     };
   }, [ready, screen]);
+
+  useEffect(() => {
+    if (!ready) return undefined;
+    const id = socialLoad.current + 1;
+    socialLoad.current = id;
+    let cancelled = false;
+    if (!getSessionToken()) {
+      setSocialProfile(null);
+      setAccountStatus("anonymous");
+      return undefined;
+    }
+    setAccountStatus((current) => (current === "ready" ? current : "loading"));
+    socialMe()
+      .then((data) => {
+        if (cancelled || id !== socialLoad.current) return;
+        const profile = profileFromSession(data);
+        if (!profile) {
+          clearSessionToken();
+          setSocialProfile(null);
+          setAccountStatus("anonymous");
+          return;
+        }
+        setSocialProfile(profile);
+        setAccountStatus("ready");
+        if (profile.user_id && profile.user_id !== userIdRef.current) {
+          AsyncStorage.setItem(USER_KEY, profile.user_id).catch(() => {});
+          setUserId(profile.user_id);
+        }
+      })
+      .catch((err) => {
+        if (cancelled || id !== socialLoad.current) return;
+        if (err && (err.status === 401 || err.status === 404)) {
+          clearSessionToken();
+          setSocialProfile(null);
+          setAccountStatus("anonymous");
+          return;
+        }
+        setAccountStatus("unavailable");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, sessionEpoch]);
 
   useEffect(() => {
     if (!ready || screen !== "swipe" || !userId) return undefined;
@@ -1078,6 +1138,12 @@ export default function App() {
   }, [screen, userId, liveQuotes, current]);
 
   async function forgetUser(message) {
+    await clearSessionToken();
+    socialLoad.current += 1;
+    setSocialProfile(null);
+    setAccountStatus("anonymous");
+    setShareStock(null);
+    setShareProblem("");
     await AsyncStorage.removeItem(USER_KEY);
     await AsyncStorage.removeItem(INTERESTS_STORAGE_KEY);
     setUserId("");
@@ -1180,6 +1246,50 @@ export default function App() {
     setScreen(next);
     setMenuOpen(false);
     setError("");
+  }
+
+  function acceptSocialSession(result, refresh) {
+    socialLoad.current += 1;
+    const profile = profileFromSession(result);
+    if (!profile) {
+      setSocialProfile(null);
+      setAccountStatus("anonymous");
+      return;
+    }
+    setSocialProfile(profile);
+    setAccountStatus("ready");
+    if (profile.user_id) {
+      const same = profile.user_id === userIdRef.current;
+      AsyncStorage.setItem(USER_KEY, profile.user_id).catch(() => {});
+      if (!same) setUserId(profile.user_id);
+      if (refresh || !same) setReloadKey((value) => value + 1);
+    } else if (refresh) {
+      setReloadKey((value) => value + 1);
+    }
+  }
+
+  function onSignedOut() {
+    socialLoad.current += 1;
+    setSocialProfile(null);
+    setAccountStatus("anonymous");
+    setShareStock(null);
+  }
+
+  function openShare(card) {
+    const preview = stockPreviewFrom(card);
+    if (!preview) return;
+    setShareProblem("");
+    setShareStock(preview);
+  }
+
+  function closeShare() {
+    setShareStock(null);
+    setShareProblem("");
+  }
+
+  function openProfileFromShare() {
+    closeShare();
+    openScreen("profile");
   }
 
   async function swipe(action) {
@@ -1349,6 +1459,7 @@ export default function App() {
                     >
                       <CompanyCard card={current} showNews onLinkError={setError} />
                     </SwipeableCard>
+                    <Action label="Share" onPress={() => openShare(current)} />
                     <View style={styles.circles}>
                       <Pressable
                         style={[styles.passBtn, busy ? styles.disabled : null]}
@@ -1399,6 +1510,7 @@ export default function App() {
                   active={screen === "discover"}
                   likedTickers={matches.map((match) => match.ticker)}
                   onLiked={onDiscoverLiked}
+                  onShare={openShare}
                   renderCard={(card) => (
                     <CompanyCard card={card} showNews onLinkError={setError} />
                   )}
@@ -1453,6 +1565,7 @@ export default function App() {
                           showQuarter={false}
                           onLinkError={setError}
                         >
+                          <Action label="Share" onPress={() => openShare(match)} />
                           <BrokerOpenButton
                             brokerId={brokerId}
                             ticker={match.ticker}
@@ -1495,9 +1608,33 @@ export default function App() {
               </View>
             ) : null}
 
+            {ready && screen === "social" ? (
+              <SocialScreen
+                status={accountStatus}
+                profile={socialProfile}
+                brokerId={brokerId}
+                appearance={appearance}
+                onOpenProfile={() => openScreen("profile")}
+                onShare={openShare}
+                onRetry={() => setSessionEpoch((value) => value + 1)}
+                onLinkError={setError}
+              />
+            ) : null}
+
             {ready && screen === "profile" ? (
               <View>
                 <Text style={styles.heading}>Profile</Text>
+                <AccountCard
+                  userId={userId}
+                  profile={socialProfile}
+                  status={accountStatus}
+                  appearance={appearance}
+                  onClaimed={(result) => acceptSocialSession(result, false)}
+                  onSignedIn={(result) => acceptSocialSession(result, true)}
+                  onSignedOut={onSignedOut}
+                  onProfile={setSocialProfile}
+                  onRetry={() => setSessionEpoch((value) => value + 1)}
+                />
                 <Text style={styles.profileLabel}>Interests</Text>
                 <Text style={styles.subtitle}>These are the interests in your deck. Saving a new set starts a fresh deck.</Text>
                 <View style={styles.interestGrid}>
@@ -1561,10 +1698,19 @@ export default function App() {
                 <SidebarButton label="Discover" selected={screen === "discover"} onPress={() => openScreen("discover")} />
                 <SidebarButton label="Categories" selected={screen === "categories"} onPress={() => openScreen("categories")} />
                 <SidebarButton label="Matches" selected={screen === "matches"} onPress={() => openScreen("matches")} />
+                <SidebarButton label={SOCIAL_COPY.screenTitle} selected={screen === "social"} onPress={() => openScreen("social")} />
                 <SidebarButton label="Profile" selected={screen === "profile"} onPress={() => openScreen("profile")} />
               </View>
             </View>
           ) : null}
+          <ShareSheet
+            stock={shareStock}
+            problem={shareProblem}
+            signedIn={accountStatus === "ready" && Boolean(socialProfile && socialProfile.handle)}
+            appearance={appearance}
+            onClose={closeShare}
+            onOpenProfile={openProfileFromShare}
+          />
           <CalmAlerts
             open={alertsOpen}
             userId={userId}
