@@ -205,3 +205,27 @@ class BarcodeCache(Base):
     brands: Mapped[str | None] = mapped_column(Text, nullable=True)
     brand_owner: Mapped[str | None] = mapped_column(Text, nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class DiscoverFinnhubCache(Base):
+    """One cached Finnhub discover lookup, keyed by normalized query.
+
+    `create_all` adds this table on a new or existing database. A hit keeps
+    search and profile fields for 7 days and quote fields for 10 minutes.
+    A confirmed miss keeps `found` false for 24 hours. Upstream errors are
+    not written here.
+    """
+
+    __tablename__ = "discover_finnhub_cache"
+
+    query_key: Mapped[str] = mapped_column(Text, primary_key=True)
+    found: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    ticker: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    company_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    exchange: Mapped[str | None] = mapped_column(Text, nullable=True)
+    industry: Mapped[str | None] = mapped_column(Text, nullable=True)
+    logo_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    current_price: Mapped[float | None] = mapped_column(Float, nullable=True)
+    price_change_percent: Mapped[float | None] = mapped_column(Float, nullable=True)
+    quote_fetched_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

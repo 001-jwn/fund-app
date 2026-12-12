@@ -96,9 +96,9 @@ def configure_engine(url: str | None = None):
 def init_db() -> None:
     """Create missing tables and additive columns.
 
-    `barcode_cache` is new in Milestone 6. `create_all` adds it on a fresh
-    file and on a database that already has users, swipes, matches, alerts,
-    and cached companies. It does not rebuild those tables.
+    `barcode_cache` and `discover_finnhub_cache` are added by `create_all`
+    on a fresh file and on a database that already has users, swipes,
+    matches, alerts, and cached companies. Existing rows are left alone.
     """
     # Import models so they register on Base before create_all.
     from app import models  # noqa: F401

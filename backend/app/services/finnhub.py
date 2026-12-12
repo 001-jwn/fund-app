@@ -20,6 +20,7 @@ import hashlib
 import json
 import math
 import os
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -35,6 +36,27 @@ DEFAULT_CACHE_DIR = Path(__file__).resolve().parents[2] / "cache" / "finnhub"
 
 # Stay under 60/min: ~1.1s between calls ≈ 54/min. Also << 30/sec.
 DEFAULT_MIN_INTERVAL_SEC = 1.1
+
+_pace_lock = threading.Lock()
+_last_paced_at = 0.0
+
+
+def pace_finnhub(min_interval_sec: float | None = None) -> None:
+    """Sleep so every Finnhub caller shares one 1.1s gap.
+
+    Discover fallback and the card refresher both use this. A non-positive
+    interval does not sleep, but it still counts as a call.
+    """
+    global _last_paced_at
+    interval = DEFAULT_MIN_INTERVAL_SEC if min_interval_sec is None else min_interval_sec
+    with _pace_lock:
+        now = time.monotonic()
+        if interval > 0 and _last_paced_at:
+            wait = interval - (now - _last_paced_at)
+            if wait > 0:
+                time.sleep(wait)
+                now = time.monotonic()
+        _last_paced_at = now
 
 # TTLs (seconds). Prices ~10 min, news 30–60 min, profile ~weekly.
 # 10 minutes keeps an 80-stock cold start from refreshing quotes before it finishes.
@@ -236,9 +258,7 @@ class FinnhubClient:
         path.write_text(json.dumps(payload), encoding="utf-8")
 
     def _throttle(self) -> None:
-        elapsed = time.time() - self._last_request_at
-        if elapsed < self.min_interval_sec:
-            time.sleep(self.min_interval_sec - elapsed)
+        pace_finnhub(self.min_interval_sec)
 
     def _get(self, endpoint: str, params: dict[str, str], ttl: int) -> Any:
         path = self._cache_path(endpoint, params)

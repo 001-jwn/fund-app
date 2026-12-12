@@ -1,9 +1,10 @@
 """Brand search and cached UPC/EAN lookup.
 
-Search reads the checked-in directory and the company table. It never calls
-the network. Barcode lookup calls three public product databases only after a
-cache miss, and only when live calls are allowed. Tests and FUND_OFFLINE=1
-skip those calls unless the HTTP helper is replaced.
+Search reads the checked-in directory and the company table. When both return
+nothing, a cached Finnhub lookup can resolve one US-listed company. That
+lookup stays off in tests and when FUND_OFFLINE=1 unless the Finnhub HTTP
+helper is replaced. Barcode lookup calls three public product databases only
+after a cache miss, and only when live calls are allowed.
 """
 
 from __future__ import annotations
@@ -31,10 +32,12 @@ from app.models import (
     BarcodeCache,
     Company,
     CompanyInterest,
+    DiscoverFinnhubCache,
     Like,
     User,
     UserInterest,
 )
+from app.services import finnhub as finnhub_mod
 from app.services.cards import choose_interest_link, public_card
 
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
@@ -47,6 +50,16 @@ MIN_INTERVAL_SECONDS = 0.25
 FOUND_TTL_SECONDS = 2_592_000
 MISS_TTL_SECONDS = 86_400
 MAX_RESPONSE_BYTES = 1_000_000
+
+# Discover's Finnhub fallback. Search+profile stay for 7 days, quotes for
+# 10 minutes, and a confirmed miss for 24 hours. Errors are not cached.
+FINNHUB_TIMEOUT_SECONDS = 4.0
+FINNHUB_PROFILE_TTL_SECONDS = 604_800
+FINNHUB_QUOTE_TTL_SECONDS = 600
+FINNHUB_MISS_TTL_SECONDS = 86_400
+FINNHUB_BASE = "https://finnhub.io/api/v1"
+_US_EQUITY_TYPES = frozenset({"Common Stock", "ADR", "REIT"})
+_US_SYMBOL = re.compile(r"^[A-Z]{1,5}(\.[AB])?$")
 
 # Exact brand/name, then alias, company name, ticker, parent.
 # Prefix is +10 and a word or token-prefix match is +20.
@@ -114,6 +127,7 @@ class DirectoryEntry:
     ticker: str | None
     parent_name: str | None
     note: str | None
+    logo_url: str | None
     index: int
 
 
@@ -125,6 +139,7 @@ class Resolved:
     parent_name: str | None
     ticker: str | None
     directory_note: str | None
+    logo_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -206,6 +221,7 @@ def load_directory() -> tuple[DirectoryEntry, ...]:
                 ticker=ticker_text,
                 parent_name=str(parent).strip() if isinstance(parent, str) and parent.strip() else None,
                 note=str(note).strip() if isinstance(note, str) and note.strip() else None,
+                logo_url=_http_logo(raw.get("logo_url")),
                 index=index,
             )
         )
@@ -348,6 +364,7 @@ def _search_hits(query: str, companies: list[Company], limit: int) -> list[Resol
                     parent_name=entry.parent_name,
                     ticker=entry.ticker,
                     directory_note=entry.note,
+                    logo_url=entry.logo_url,
                 ),
             )
         )
@@ -489,6 +506,10 @@ def _cards_by_ticker(
 
 def _result_payload(item: Resolved, card: dict | None, already_liked: bool) -> dict:
     catalog = item.state == "catalog_public"
+    if catalog:
+        logo = _http_logo(card.get("logo_url")) if isinstance(card, dict) else None
+    else:
+        logo = _http_logo(item.logo_url)
     return {
         "state": item.state,
         "brand_name": item.brand_name,
@@ -499,6 +520,9 @@ def _result_payload(item: Resolved, card: dict | None, already_liked: bool) -> d
         "note": note_for(item),
         "already_liked": already_liked if catalog else False,
         "card": card if catalog else None,
+        "logo_url": logo,
+        "current_price": None,
+        "price_change_percent": None,
     }
 
 
@@ -517,6 +541,12 @@ def search_brands(
     )
     hits = _search_hits(text, companies, limit)
     by_ticker = {company.ticker: company for company in companies}
+    attempted: set[str] = set()
+    fallback_rows: list[dict] = []
+    if not hits and len(text) >= 2:
+        kind, fallback, attempted = _fallback_lookup(db, view, text, by_ticker)
+        if kind == "hit" and fallback is not None:
+            fallback_rows.append(fallback)
     catalog_tickers = [
         item.ticker for item in hits if item.state == "catalog_public" and item.ticker
     ]
@@ -528,6 +558,8 @@ def search_brands(
         if item.state == "catalog_public" and item.ticker:
             card, already = cards.get(item.ticker, (None, False))
         results.append(_result_payload(item, card, already))
+    results.extend(fallback_rows)
+    _hydrate_directory_quotes(db, results, attempted)
     return {
         "query": text,
         "results": results,
@@ -712,13 +744,16 @@ def _result_for_entry(
         parent_name=entry.parent_name,
         ticker=entry.ticker,
         directory_note=entry.note,
+        logo_url=entry.logo_url,
     )
     card = None
     already = False
     if item.state == "catalog_public" and item.ticker:
         cards = _cards_by_ticker(db, [item.ticker], view, {})
         card, already = cards.get(item.ticker, (None, False))
-    return _result_payload(item, card, already)
+    payload = _result_payload(item, card, already)
+    _hydrate_directory_quotes(db, [payload], set())
+    return payload
 
 
 def _from_cached_product(
@@ -737,6 +772,18 @@ def _from_cached_product(
         matched[0].brand if matched is not None else None,
     )
     if matched is None:
+        fallback = _barcode_fallback(db, view, brands, brand_owner)
+        if fallback is not None:
+            return _barcode_payload(
+                barcode=barcode,
+                state=fallback["state"],
+                product_name=product_name,
+                scanned_brand=scanned,
+                source=source,
+                lookup_available=True,
+                result=fallback,
+                message=None,
+            )
         return _barcode_payload(
             barcode=barcode,
             state="not_found",
@@ -995,3 +1042,480 @@ def lookup_barcode(db: Session, code: str, user_id: str | None = None) -> dict:
         fetched.brands,
         fetched.brand_owner,
     )
+
+
+def _http_logo(value: object) -> str | None:
+    """Keep http(s) logo URLs. Anything else becomes None."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    lowered = text.lower()
+    if lowered.startswith("https://") or lowered.startswith("http://"):
+        return text
+    return None
+
+
+def _public_company_note(exchange: str | None, industry: str | None) -> str:
+    market = (exchange or "").strip()
+    sector = (industry or "").strip()
+    if market and sector:
+        return f"Public company traded on {market} ({sector})."
+    if market:
+        return f"Public company traded on {market}."
+    if sector:
+        return f"Public company ({sector})."
+    return "Public company."
+
+
+def _description_has_query(query: str, description: object) -> bool:
+    if not isinstance(description, str):
+        return False
+    words = normalize_name(query).split()
+    if not words:
+        return False
+    hay = set(normalize_name(description).split())
+    return all(word in hay for word in words)
+
+
+def pick_us_equity(query: str, results: list) -> dict | None:
+    """Top US equity from a Finnhub `/search` result list.
+
+    An exact ticker may be any security type. Every other row must be a
+    Common Stock, ADR, or REIT, use a clean US symbol, and (for a query of
+    at least 3 characters) contain the normalized query words in its
+    description. At most one match is returned.
+    """
+    text = (query or "").strip()
+    if len(text) < 2 or not isinstance(results, list):
+        return None
+    exact: list[dict] = []
+    described: list[dict] = []
+    allow_description = len(text) >= 3
+    folded = text.casefold()
+    for item in results:
+        if not isinstance(item, dict):
+            continue
+        symbol = str(item.get("symbol") or "").strip().upper()
+        if not symbol or _US_SYMBOL.fullmatch(symbol) is None:
+            continue
+        is_exact = symbol.casefold() == folded
+        kind = str(item.get("type") or "").strip()
+        if not is_exact and kind not in _US_EQUITY_TYPES:
+            continue
+        if is_exact:
+            exact.append(item)
+            continue
+        if allow_description and _description_has_query(text, item.get("description")):
+            described.append(item)
+    if exact:
+        return exact[0]
+    if described:
+        return described[0]
+    return None
+
+
+def finnhub_get_json(url: str, timeout: float = FINNHUB_TIMEOUT_SECONDS) -> tuple[int, dict | list | None]:
+    """GET one Finnhub URL through the shared 1.1s throttle.
+
+    The API token stays in a header. HTTP statuses, including 429, come
+    back as codes. Timeouts and transport failures raise UpstreamError and
+    must not be cached.
+    """
+    finnhub_mod.pace_finnhub()
+    token = os.environ.get("FINNHUB_API_KEY", "").strip()
+    request = urllib.request.Request(
+        url,
+        headers={
+            "X-Finnhub-Token": token,
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = response.read(MAX_RESPONSE_BYTES + 1)
+            status = getattr(response, "status", 200)
+    except urllib.error.HTTPError as exc:
+        return exc.code, None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise UpstreamError(str(exc)) from exc
+    if len(payload) > MAX_RESPONSE_BYTES:
+        raise UpstreamError("response too large")
+    try:
+        body = json.loads(payload.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise UpstreamError("bad json") from exc
+    if isinstance(body, (dict, list)):
+        return int(status), body
+    raise UpstreamError("bad json")
+
+
+_DEFAULT_FINNHUB_GET = finnhub_get_json
+
+
+def _finnhub_enabled() -> bool:
+    """True for an injected helper, or for a keyed live process outside pytest."""
+    if finnhub_get_json is not _DEFAULT_FINNHUB_GET:
+        return True
+    if not os.environ.get("FINNHUB_API_KEY", "").strip():
+        return False
+    flag = os.environ.get("FUND_OFFLINE", "").strip().lower()
+    if flag in {"1", "true", "yes", "on"}:
+        return False
+    if "pytest" in sys.modules:
+        return False
+    return True
+
+
+def _finnhub_url(path: str, params: dict[str, str]) -> str:
+    return FINNHUB_BASE + "/" + path + "?" + urllib.parse.urlencode(params)
+
+
+def _cache_age(when: datetime | None, now: datetime) -> float | None:
+    if when is None:
+        return None
+    if when.tzinfo is not None:
+        when = when.astimezone(timezone.utc).replace(tzinfo=None)
+    return (now - when).total_seconds()
+
+
+def _within_ttl(when: datetime | None, now: datetime, ttl: float) -> bool:
+    age = _cache_age(when, now)
+    if age is None:
+        return False
+    if age < 0:
+        return True
+    return age < ttl
+
+
+def _quote_pair(row: DiscoverFinnhubCache) -> tuple[float | None, float | None]:
+    price, pct = finnhub_mod._price_from_quote(
+        {"c": row.current_price, "dp": row.price_change_percent}
+    )
+    return price, pct
+
+
+def _finnhub_call(path: str, params: dict[str, str]) -> tuple[str, dict | None]:
+    """Return ('ok', body) or ('error', None). Errors are not cached."""
+    try:
+        status, body = finnhub_get_json(_finnhub_url(path, params), FINNHUB_TIMEOUT_SECONDS)
+    except (UpstreamError, TimeoutError, urllib.error.URLError, OSError):
+        return "error", None
+    if status != 200 or not isinstance(body, dict):
+        return "error", None
+    return "ok", body
+
+
+def _upsert_cache(db: Session, key: str, **fields) -> DiscoverFinnhubCache:
+    row = db.get(DiscoverFinnhubCache, key)
+    if row is None:
+        row = DiscoverFinnhubCache(query_key=key, found=False, fetched_at=utcnow())
+        db.add(row)
+    for name, value in fields.items():
+        setattr(row, name, value)
+    db.commit()
+    db.refresh(row)
+    return row
+
+
+def _remember_miss(db: Session, key: str) -> None:
+    now = utcnow()
+    _upsert_cache(
+        db,
+        key,
+        found=False,
+        ticker=None,
+        company_name=None,
+        exchange=None,
+        industry=None,
+        logo_url=None,
+        current_price=None,
+        price_change_percent=None,
+        quote_fetched_at=None,
+        fetched_at=now,
+    )
+
+
+def _remember_hit(
+    db: Session,
+    key: str,
+    *,
+    ticker: str,
+    name: str,
+    exchange: str | None,
+    industry: str | None,
+    logo: str | None,
+    price: float | None,
+    pct: float | None,
+    quote_at: datetime | None,
+) -> DiscoverFinnhubCache:
+    return _upsert_cache(
+        db,
+        key,
+        found=True,
+        ticker=ticker,
+        company_name=name,
+        exchange=exchange,
+        industry=industry,
+        logo_url=logo,
+        current_price=price,
+        price_change_percent=pct,
+        quote_fetched_at=quote_at,
+        fetched_at=utcnow(),
+    )
+
+
+def _search_is_conclusive(body: dict) -> bool:
+    return "count" in body or "result" in body
+
+
+def _resolve_live(
+    db: Session,
+    key: str,
+    query: str,
+) -> tuple[str, DiscoverFinnhubCache | None, set[str]]:
+    """Look up one query. ('hit', row, tickers), ('miss', None, empty), or error."""
+    kind, body = _finnhub_call("search", {"q": query.strip(), "exchange": "US"})
+    if kind != "ok" or body is None or not _search_is_conclusive(body):
+        return "error", None, set()
+    results = body.get("result") if isinstance(body.get("result"), list) else []
+    picked = pick_us_equity(query, results)
+    if picked is None:
+        _remember_miss(db, key)
+        return "miss", None, set()
+    symbol = str(picked.get("symbol") or "").strip().upper()
+    kind, profile = _finnhub_call("stock/profile2", {"symbol": symbol})
+    if kind != "ok" or profile is None:
+        return "error", None, set()
+    if len(profile) == 0:
+        _remember_miss(db, key)
+        return "miss", None, set()
+    name = _clean(profile.get("name")) or query.strip()
+    exchange = _clean(profile.get("exchange"))
+    industry = _clean(profile.get("finnhubIndustry"))
+    logo = _http_logo(profile.get("logo"))
+    price = None
+    pct = None
+    quote_at = None
+    qkind, quote = _finnhub_call("quote", {"symbol": symbol})
+    if qkind == "ok" and isinstance(quote, dict):
+        price, pct = finnhub_mod._price_from_quote(quote)
+        quote_at = utcnow()
+    row = _remember_hit(
+        db,
+        key,
+        ticker=symbol,
+        name=name,
+        exchange=exchange,
+        industry=industry,
+        logo=logo,
+        price=price,
+        pct=pct,
+        quote_at=quote_at,
+    )
+    return "hit", row, {symbol}
+
+
+def _refresh_quote(db: Session, row: DiscoverFinnhubCache) -> None:
+    if not row.ticker:
+        return
+    kind, quote = _finnhub_call("quote", {"symbol": row.ticker})
+    if kind != "ok" or not isinstance(quote, dict):
+        return
+    price, pct = finnhub_mod._price_from_quote(quote)
+    row.current_price = price
+    row.price_change_percent = pct
+    row.quote_fetched_at = utcnow()
+    db.commit()
+    db.refresh(row)
+
+
+def _freshest_quote_row(
+    db: Session,
+    ticker: str,
+    now: datetime,
+) -> DiscoverFinnhubCache | None:
+    symbol = ticker.strip().upper()
+    if not symbol:
+        return None
+    rows = (
+        db.query(DiscoverFinnhubCache)
+        .filter(DiscoverFinnhubCache.ticker == symbol)
+        .all()
+    )
+    fresh = [
+        row
+        for row in rows
+        if _within_ttl(row.quote_fetched_at, now, FINNHUB_QUOTE_TTL_SECONDS)
+    ]
+    if not fresh:
+        return None
+    fresh.sort(key=lambda row: row.quote_fetched_at or datetime.min, reverse=True)
+    return fresh[0]
+
+
+def _result_from_resolution(
+    db: Session,
+    view: _UserView,
+    row: DiscoverFinnhubCache,
+    companies: dict[str, Company],
+) -> dict | None:
+    ticker = (row.ticker or "").strip().upper()
+    if not ticker:
+        return None
+    company = companies.get(ticker)
+    if company is not None and company.status == "active":
+        short = (company.short_name or "").strip()
+        item = Resolved(
+            state="catalog_public",
+            brand_name=short or company.company_name,
+            matched_alias=None,
+            parent_name=company.company_name,
+            ticker=company.ticker,
+            directory_note=None,
+        )
+        cards = _cards_by_ticker(db, [company.ticker], view, companies)
+        card, already = cards.get(company.ticker, (None, False))
+        return _result_payload(item, card, already)
+    name = (row.company_name or "").strip() or ticker
+    item = Resolved(
+        state="other_public",
+        brand_name=name,
+        matched_alias=None,
+        parent_name=name,
+        ticker=ticker,
+        directory_note=_public_company_note(row.exchange, row.industry),
+        logo_url=row.logo_url,
+    )
+    payload = _result_payload(item, None, False)
+    if _within_ttl(row.quote_fetched_at, utcnow(), FINNHUB_QUOTE_TTL_SECONDS):
+        price, pct = _quote_pair(row)
+        payload["current_price"] = price
+        payload["price_change_percent"] = pct
+    return payload
+
+
+def _fallback_lookup(
+    db: Session,
+    view: _UserView,
+    query: str,
+    companies: dict[str, Company],
+) -> tuple[str, dict | None, set[str]]:
+    """Resolve one query. kind is hit, miss, error, or skipped."""
+    if not _finnhub_enabled():
+        return "skipped", None, set()
+    text = query.strip()
+    if len(text) < 2:
+        return "skipped", None, set()
+    key = normalize_name(text)
+    if not key:
+        return "skipped", None, set()
+    now = utcnow()
+    row = db.get(DiscoverFinnhubCache, key)
+    if row is not None and not row.found and _within_ttl(row.fetched_at, now, FINNHUB_MISS_TTL_SECONDS):
+        return "miss", None, set()
+    if row is not None and row.found and _within_ttl(row.fetched_at, now, FINNHUB_PROFILE_TTL_SECONDS):
+        attempted: set[str] = set()
+        symbol = (row.ticker or "").strip().upper()
+        if symbol and not _within_ttl(row.quote_fetched_at, now, FINNHUB_QUOTE_TTL_SECONDS):
+            attempted.add(symbol)
+            _refresh_quote(db, row)
+        result = _result_from_resolution(db, view, row, companies)
+        if result is None:
+            return "error", None, attempted
+        return "hit", result, attempted
+    kind, resolved, attempted = _resolve_live(db, key, text)
+    if kind != "hit" or resolved is None:
+        return kind, None, attempted
+    result = _result_from_resolution(db, view, resolved, companies)
+    if result is None:
+        return "error", None, attempted
+    return "hit", result, attempted
+
+
+def _active_companies(db: Session) -> dict[str, Company]:
+    rows = db.query(Company).filter(Company.status == "active").all()
+    return {company.ticker: company for company in rows}
+
+
+def _barcode_fallback(
+    db: Session,
+    view: _UserView,
+    brands: str | None,
+    brand_owner: str | None,
+) -> dict | None:
+    """Try Finnhub for a scanned brand, then its owner, after a directory miss."""
+    if not _finnhub_enabled():
+        return None
+    seen: set[str] = set()
+    candidates: list[str] = []
+    for token in _split_tokens(brands) + _split_tokens(brand_owner):
+        text = token.strip()
+        key = normalize_name(text)
+        if len(text) < 2 or not key or key in seen:
+            continue
+        seen.add(key)
+        candidates.append(text)
+    if not candidates:
+        return None
+    companies = _active_companies(db)
+    for text in candidates:
+        kind, result, _attempted = _fallback_lookup(db, view, text, companies)
+        if kind == "hit" and result is not None:
+            return result
+        if kind == "error":
+            return None
+    return None
+
+
+def _fetch_directory_quote(db: Session, symbol: str) -> tuple[float | None, float | None]:
+    kind, quote = _finnhub_call("quote", {"symbol": symbol})
+    if kind != "ok" or not isinstance(quote, dict):
+        return None, None
+    price, pct = finnhub_mod._price_from_quote(quote)
+    now = utcnow()
+    key = "ticker:" + symbol
+    row = db.get(DiscoverFinnhubCache, key)
+    if row is None:
+        row = DiscoverFinnhubCache(
+            query_key=key,
+            found=True,
+            ticker=symbol,
+            fetched_at=now,
+        )
+        db.add(row)
+    row.ticker = symbol
+    row.found = True
+    row.current_price = price
+    row.price_change_percent = pct
+    row.quote_fetched_at = now
+    if row.fetched_at is None:
+        row.fetched_at = now
+    db.commit()
+    return price, pct
+
+
+def _hydrate_directory_quotes(db: Session, results: list[dict], skip_live: set[str]) -> None:
+    """Fill other_public prices from a fresh quote cache, or one live quote."""
+    resolved: dict[str, tuple[float | None, float | None]] = {}
+    now = utcnow()
+    for result in results:
+        if result.get("state") != "other_public":
+            continue
+        ticker = result.get("ticker")
+        if not isinstance(ticker, str) or not ticker.strip():
+            continue
+        symbol = ticker.strip().upper()
+        if symbol not in resolved:
+            cached = _freshest_quote_row(db, symbol, now)
+            if cached is not None:
+                resolved[symbol] = _quote_pair(cached)
+            elif symbol in skip_live or not _finnhub_enabled():
+                resolved[symbol] = (None, None)
+            else:
+                resolved[symbol] = _fetch_directory_quote(db, symbol)
+                now = utcnow()
+        price, pct = resolved[symbol]
+        result["current_price"] = price
+        result["price_change_percent"] = pct

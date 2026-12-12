@@ -222,6 +222,12 @@ class DiscoverResultOut(BaseModel):
     note: str | None = None
     already_liked: bool = False
     card: CardOut | None = None
+    # Logos for private and other_public come from the directory or Finnhub.
+    # catalog_public copies card.logo_url. Prices are only filled for
+    # other_public when a quote has a positive last price.
+    logo_url: str | None = None
+    current_price: float | None = None
+    price_change_percent: float | None = None
 
 
 class DiscoverSearchOut(BaseModel):

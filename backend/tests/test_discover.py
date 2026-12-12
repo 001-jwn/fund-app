@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import timedelta
 from pathlib import Path
@@ -79,22 +80,32 @@ def test_directory_and_copy_integrity(client):
     catalog = [entry for entry in entries if entry["ownership"] == "catalog_public"]
     catalog_tickers = {entry["ticker"] for entry in catalog}
 
-    assert directory["version"] == "1.0"
-    assert len(entries) == 323
-    assert counts == {"catalog_public": 252, "other_public": 25, "private": 46}
+    assert directory["version"] == "2.0"
+    assert len(entries) == 1559
+    assert counts == {"catalog_public": 476, "other_public": 937, "private": 146}
     assert len(catalog_tickers) == 80
-    assert directory["stats"]["total_entries"] == 323
-    assert directory["stats"]["catalog_public_entries"] == 252
+    assert directory["stats"]["total_entries"] == 1559
+    assert directory["stats"]["catalog_public_entries"] == 476
     assert directory["stats"]["catalog_tickers_covered"] == 80
-    assert directory["stats"]["other_public_entries"] == 25
-    assert directory["stats"]["private_entries"] == 46
+    assert directory["stats"]["other_public_entries"] == 937
+    assert directory["stats"]["private_entries"] == 146
+    assert directory["stats"]["verified_logo_domains"] == 273
     assert directory["stats"]["total_searchable_names_and_aliases"] == sum(
         1 + len(entry["aliases"]) for entry in entries
     )
     assert all(entry["ticker"] for entry in catalog)
     assert all(entry["ticker"] for entry in entries if entry["ownership"] == "other_public")
     assert all(entry["ticker"] is None for entry in entries if entry["ownership"] == "private")
-    assert len(load_directory()) == 323
+    assert all(
+        isinstance(entry.get("logo_url"), str) and entry["logo_url"].startswith("https://")
+        for entry in entries
+        if entry["ownership"] in {"private", "other_public"}
+    )
+    assert all("logo_url" not in entry for entry in catalog)
+    loaded = load_directory()
+    assert len(loaded) == 1559
+    assert sum(1 for entry in loaded if entry.state != "catalog_public" and entry.logo_url) == 1083
+    assert all(entry.logo_url is None for entry in loaded if entry.state == "catalog_public")
 
     from app.db import SessionLocal
     from app.models import Company
@@ -112,10 +123,11 @@ def test_directory_and_copy_integrity(client):
 
     private_brands = [entry["brand"] for entry in entries if entry["ownership"] == "private"]
     blurbs = copy["private_company_blurbs"]["entries"]
-    assert copy["meta"]["task_id"] == "CW6-1"
-    assert copy["meta"]["version"] == "1.0"
-    assert copy["private_company_blurbs"]["count"] == 46
-    assert len(private_brands) == 46
+    assert copy["meta"]["task_id"] == "CW6.5-1"
+    assert copy["meta"]["version"] == "2.0"
+    assert copy["private_company_blurbs"]["count"] == 146
+    assert len(private_brands) == 146
+    assert len(blurbs) == 146
     assert set(blurbs) == set(private_brands)
     assert all(isinstance(text, str) and text.strip() for text in blurbs.values())
 
@@ -139,10 +151,22 @@ def test_directory_and_copy_integrity(client):
     collisions = {key: value for key, value in owners.items() if len(value) > 1}
     assert collisions == {}
 
-    raw = (DIRECTORY_PATH.read_text(encoding="utf-8") + COPY_PATH.read_text(encoding="utf-8")).lower()
+    directory_bytes = DIRECTORY_PATH.read_bytes()
+    copy_bytes = COPY_PATH.read_bytes()
+    assert (
+        hashlib.sha256(directory_bytes).hexdigest()
+        == "d94b955ede2d1dd110fd2a522f409f848ea04d267116049b71073cd95332d3e4"
+    )
+    assert (
+        hashlib.sha256(copy_bytes).hexdigest()
+        == "42ae49e41b310336a4619880dd5e57c83602915ea6bb2cf9b035176c93fe3e54"
+    )
+    raw = (directory_bytes + copy_bytes).decode("utf-8").lower()
     assert "api_key" not in raw
-    assert "secret" not in raw
     assert "bearer " not in raw
+    assert "secret_key" not in raw
+    assert "client_secret" not in raw
+    assert "password" not in raw
 
 
 def test_search_covers_all_four_states_and_normalizes_punctuation(client):
@@ -666,6 +690,7 @@ def test_existing_sqlite_gains_barcode_cache_without_losing_rows(tmp_path, monke
                 )
             }
         assert "barcode_cache" not in names
+        assert "discover_finnhub_cache" not in names
 
         session = dbmod.SessionLocal()
         when = utcnow()
@@ -741,6 +766,25 @@ def test_existing_sqlite_gains_barcode_cache_without_losing_rows(tmp_path, monke
                 "brand_owner",
                 "fetched_at",
             } <= columns
+            quote_columns = {
+                row[1]
+                for row in session.connection().exec_driver_sql(
+                    "PRAGMA table_info(discover_finnhub_cache)"
+                )
+            }
+            assert {
+                "query_key",
+                "found",
+                "ticker",
+                "company_name",
+                "exchange",
+                "industry",
+                "logo_url",
+                "current_price",
+                "price_change_percent",
+                "quote_fetched_at",
+                "fetched_at",
+            } <= quote_columns
         finally:
             session.close()
     finally:
