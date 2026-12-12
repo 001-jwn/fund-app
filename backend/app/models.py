@@ -229,3 +229,36 @@ class DiscoverFinnhubCache(Base):
     price_change_percent: Mapped[float | None] = mapped_column(Float, nullable=True)
     quote_fetched_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class NotificationPreference(Base):
+    """Per-user calm push settings. Missing row means the defaults."""
+
+    __tablename__ = "notification_preferences"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    expo_push_token: Mapped[str | None] = mapped_column(Text, nullable=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    quiet_hours_start: Mapped[str] = mapped_column(String(5), default="22:00", nullable=False)
+    quiet_hours_end: Mapped[str] = mapped_column(String(5), default="08:00", nullable=False)
+    timezone: Mapped[str] = mapped_column(String(80), default="America/New_York", nullable=False)
+    alert_big_moves: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    alert_earnings: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    alert_sec_filings: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class NotificationDelivery(Base):
+    """One sent push. event_key is unique per user so the same event is not sent twice."""
+
+    __tablename__ = "notification_deliveries"
+    __table_args__ = (UniqueConstraint("user_id", "event_key", name="uq_notification_delivery_user_event"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    ticker: Mapped[str] = mapped_column(String(32))
+    event_type: Mapped[str] = mapped_column(String(16))
+    event_key: Mapped[str] = mapped_column(Text)
+    title: Mapped[str] = mapped_column(Text)
+    body: Mapped[str] = mapped_column(Text)
+    sent_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

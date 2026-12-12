@@ -173,7 +173,13 @@ class AlertsSeenOut(BaseModel):
 
 class HealthOut(BaseModel):
     status: str
-    finnhub: str
+    database: str
+    db_backend: Literal["postgresql", "sqlite"]
+    companies_seeded: int
+    finnhub_configured: bool
+    # "on"/"off" keeps the existing web and iPhone live-quote indicator working.
+    finnhub: Literal["on", "off"]
+    background_refresh_enabled: bool
 
 
 class CollectionItemOut(BaseModel):
@@ -256,4 +262,47 @@ API_DISCOVER_RESPONSES = {
     405: {"model": ApiErrorOut},
     422: {"model": ApiErrorOut},
     500: {"model": ApiErrorOut},
+}
+
+
+class NotificationRegisterIn(BaseModel):
+    user_id: str
+    expo_push_token: str
+
+
+class NotificationRegisterOut(BaseModel):
+    ok: bool
+    user_id: str
+    registered: bool
+
+
+class NotificationPreferencesIn(BaseModel):
+    user_id: str
+    enabled: bool | None = None
+    quiet_hours_start: str | None = None
+    quiet_hours_end: str | None = None
+    timezone: str | None = None
+    alert_big_moves: bool | None = None
+    alert_earnings: bool | None = None
+    alert_sec_filings: bool | None = None
+
+
+class NotificationPreferencesOut(BaseModel):
+    user_id: str
+    enabled: bool
+    quiet_hours_start: str
+    quiet_hours_end: str
+    timezone: str
+    alert_big_moves: bool
+    alert_earnings: bool
+    alert_sec_filings: bool
+    max_per_day: int = 2
+    has_push_token: bool
+
+
+# Register and preference updates return 400 for a bad token, clock, or timezone,
+# and 404 when the user id is unknown. GET has no 400 of its own.
+API_NOTIFICATION_RESPONSES = {
+    400: {"model": ApiErrorOut},
+    **API_ERROR_RESPONSES,
 }

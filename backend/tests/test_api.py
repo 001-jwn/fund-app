@@ -24,7 +24,21 @@ def _cards(client, user_id, limit=50):
 def test_health_without_finnhub_key(client):
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "finnhub": "off"}
+    from app.db import SessionLocal
+    from app.models import Company
+
+    session = SessionLocal()
+    count = session.query(Company).count()
+    session.close()
+    assert response.json() == {
+        "status": "ok",
+        "database": "ok",
+        "db_backend": "sqlite",
+        "companies_seeded": count,
+        "finnhub_configured": False,
+        "finnhub": "off",
+        "background_refresh_enabled": False,
+    }
 
 
 def test_onboarding_creates_user_and_rejects_bad_input(client):

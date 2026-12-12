@@ -17,6 +17,8 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("SEC_USER_AGENT", "")
     # Barcode providers stay offline unless a test replaces the fetcher.
     monkeypatch.setenv("FUND_OFFLINE", "1")
+    # The scheduled refresh stays off unless a test opts in and patches the pytest guard.
+    monkeypatch.delenv("FUND_BACKGROUND_REFRESH", raising=False)
     # Hidden collaborative signals stay off unless a test sets this to exactly "1".
     monkeypatch.delenv("FUND_COLLAB_SIGNALS", raising=False)
 

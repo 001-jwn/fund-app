@@ -231,6 +231,9 @@ def test_openapi_documents_400_and_405_with_the_api_error_model(client):
         ("/discover/search", "get"): "DiscoverSearchOut",
         ("/discover/barcode/{code}", "get"): "DiscoverBarcodeOut",
         ("/health", "get"): "HealthOut",
+        ("/notifications/register", "post"): "NotificationRegisterOut",
+        ("/notifications/preferences", "get"): "NotificationPreferencesOut",
+        ("/notifications/preferences", "put"): "NotificationPreferencesOut",
     }
     returns_400 = {
         ("/onboarding", "post"),
@@ -239,6 +242,8 @@ def test_openapi_documents_400_and_405_with_the_api_error_model(client):
         ("/collections", "get"),
         ("/discover/search", "get"),
         ("/discover/barcode/{code}", "get"),
+        ("/notifications/register", "post"),
+        ("/notifications/preferences", "put"),
     }
     seen = set()
     for path, methods in schema["paths"].items():

@@ -1,19 +1,21 @@
 """Database setup.
 
-SQLite is the local default. The same models work with PostgreSQL later:
-set DATABASE_URL to a postgresql:// URL and no model code has to change.
+SQLite is the local default. Set DATABASE_URL to a postgres:// or
+postgresql:// URL for PostgreSQL. Those URLs are rewritten to
+postgresql+psycopg:// so SQLAlchemy 2 can open them.
 """
 
 from __future__ import annotations
 
 import os
+import re
 import sqlite3
 import time
 from collections.abc import Generator
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -39,21 +41,43 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_database_url(url: str) -> str:
+    """Rewrite postgres URLs to the SQLAlchemy 2 psycopg driver.
+
+    postgresql:// is checked before postgres://. The longer scheme starts
+    with the shorter one, so the other order would rewrite it twice.
+    """
+    stripped = url.strip()
+    if stripped.startswith("postgresql+psycopg://"):
+        return stripped
+    if stripped.startswith("postgresql://"):
+        return "postgresql+psycopg://" + stripped[len("postgresql://") :]
+    if stripped.startswith("postgres://"):
+        return "postgresql+psycopg://" + stripped[len("postgres://") :]
+    return stripped
+
+
 def database_url() -> str:
     url = os.environ.get("DATABASE_URL", "").strip()
     if url:
-        return url
+        return normalize_database_url(url)
     return "sqlite:///" + DEFAULT_SQLITE_PATH.as_posix()
 
 
 def make_engine(url: str):
     """Create an engine. Two SQLite engines may open the same file."""
-    connect_args: dict = {}
+    url = normalize_database_url(url)
+    engine_kwargs: dict = {"future": True}
     if url.startswith("sqlite"):
         # The background Finnhub thread and request handlers share this file.
-        connect_args["check_same_thread"] = False
-        connect_args["timeout"] = SQLITE_CONNECT_TIMEOUT_SECONDS
-    engine = create_engine(url, connect_args=connect_args, future=True)
+        # check_same_thread and the WAL pragma are SQLite-only.
+        engine_kwargs["connect_args"] = {
+            "check_same_thread": False,
+            "timeout": SQLITE_CONNECT_TIMEOUT_SECONDS,
+        }
+    elif url.startswith("postgresql"):
+        engine_kwargs["pool_pre_ping"] = True
+    engine = create_engine(url, **engine_kwargs)
     if url.startswith("sqlite"):
 
         @event.listens_for(engine, "connect")
@@ -129,21 +153,11 @@ _MISSING_COMPANY_COLUMNS = (
 
 
 def _add_missing_company_columns() -> None:
-    """Add company columns on a SQLite file created before them.
+    """Add company columns on a database created before them.
 
     Do not drop or recreate the table. Rows already in the file stay.
     """
-    if ENGINE is None or ENGINE.dialect.name != "sqlite":
-        return
-    with ENGINE.begin() as conn:
-        rows = conn.exec_driver_sql("PRAGMA table_info(companies)").fetchall()
-        if not rows:
-            return
-        present = {row[1] for row in rows}
-        for name, column_type in _MISSING_COMPANY_COLUMNS:
-            if name in present:
-                continue
-            conn.exec_driver_sql(f"ALTER TABLE companies ADD COLUMN {name} {column_type}")
+    _add_missing_columns("companies", _MISSING_COMPANY_COLUMNS)
 
 
 # Columns added for filing-text confirmation. create_all does not alter an existing table.
@@ -170,18 +184,8 @@ _MISSING_SEC_FILING_COLUMNS = (
 
 
 def _add_missing_sec_filing_columns() -> None:
-    """Add filing columns on a SQLite file created before text confirmation."""
-    if ENGINE is None or ENGINE.dialect.name != "sqlite":
-        return
-    with ENGINE.begin() as conn:
-        rows = conn.exec_driver_sql("PRAGMA table_info(sec_filings)").fetchall()
-        if not rows:
-            return
-        present = {row[1] for row in rows}
-        for name, column_type in _MISSING_SEC_FILING_COLUMNS:
-            if name in present:
-                continue
-            conn.exec_driver_sql(f"ALTER TABLE sec_filings ADD COLUMN {name} {column_type}")
+    """Add filing columns on a database created before text confirmation."""
+    _add_missing_columns("sec_filings", _MISSING_SEC_FILING_COLUMNS)
 
 
 # Columns added for the like-price snapshot. create_all does not alter an existing table.
@@ -191,22 +195,75 @@ _MISSING_LIKE_COLUMNS = (
 
 
 def _add_missing_like_columns() -> None:
-    """Add like columns on a SQLite file created before them.
+    """Add like columns on a database created before them.
 
     Do not drop or recreate the table. Rows already in the file stay, and
     liked_price stays NULL until a new like snapshots a cached price.
     """
-    if ENGINE is None or ENGINE.dialect.name != "sqlite":
+    _add_missing_columns("likes", _MISSING_LIKE_COLUMNS)
+
+
+_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_DDL_TYPES = frozenset(
+    {
+        "TEXT",
+        "FLOAT",
+        "BOOLEAN",
+        "DATETIME",
+        "TIMESTAMP",
+        "VARCHAR(16)",
+        "VARCHAR(24)",
+        "VARCHAR(32)",
+        "VARCHAR(64)",
+    }
+)
+
+
+def _ddl_type(column_type: str, dialect_name: str) -> str:
+    """Portable column type. PostgreSQL has TIMESTAMP, not DATETIME."""
+    if dialect_name == "postgresql" and column_type == "DATETIME":
+        return "TIMESTAMP"
+    return column_type
+
+
+def _add_missing_columns(table_name: str, columns: tuple[tuple[str, str], ...]) -> None:
+    """Add columns that inspect() does not already see.
+
+    Uses SQLAlchemy's inspector so the same startup path works on SQLite
+    and PostgreSQL. A second run finds the new columns and does nothing.
+    """
+    if ENGINE is None:
         return
-    with ENGINE.begin() as conn:
-        rows = conn.exec_driver_sql("PRAGMA table_info(likes)").fetchall()
-        if not rows:
-            return
-        present = {row[1] for row in rows}
-        for name, column_type in _MISSING_LIKE_COLUMNS:
-            if name in present:
+    if _IDENT.fullmatch(table_name) is None:
+        raise RuntimeError("invalid table name")
+    inspector = inspect(ENGINE)
+    if not inspector.has_table(table_name):
+        return
+    present = {column["name"] for column in inspector.get_columns(table_name)}
+    dialect_name = ENGINE.dialect.name
+    pending: list[tuple[str, str]] = []
+    for name, column_type in columns:
+        if name in present:
+            continue
+        if _IDENT.fullmatch(name) is None:
+            raise RuntimeError("invalid column name")
+        ddl = _ddl_type(column_type, dialect_name)
+        if ddl not in _DDL_TYPES:
+            raise RuntimeError("invalid column type")
+        pending.append((name, ddl))
+    if not pending:
+        return
+    # One transaction per column. A duplicate-column error on PostgreSQL
+    # aborts that transaction, and the next column still gets its own.
+    for name, ddl in pending:
+        try:
+            with ENGINE.begin() as conn:
+                conn.exec_driver_sql(f"ALTER TABLE {table_name} ADD COLUMN {name} {ddl}")
+        except Exception as exc:
+            message = str(exc).lower()
+            if "duplicate column" in message or "already exists" in message:
                 continue
-            conn.exec_driver_sql(f"ALTER TABLE likes ADD COLUMN {name} {column_type}")
+            raise
 
 
 def get_db() -> Generator[Session, None, None]:
