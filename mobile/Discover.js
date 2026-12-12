@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { BrokerOpenButton } from "./BrokerControls";
 import { discoverBarcode, discoverSearch, likeCompany } from "./api";
 import { DEFAULT_BROKER_ID, isPublicDiscoverMatch } from "./brokers";
+import { stockPreviewFrom } from "./socialView";
 import { PRICE_UNAVAILABLE, priceLine, safeLogoUrl } from "./cardText";
 import {
   DISCOVER_COPY,
@@ -326,6 +327,7 @@ export function DiscoverResults({
   onScanAnother,
   likingTicker,
   onLinkError,
+  onShare,
   colors,
   styles,
 }) {
@@ -369,6 +371,7 @@ export function DiscoverResults({
         const marked = item.state === "private" || item.state === "other_public";
         const quote = marked ? discoverQuoteText(source) : "";
         const title = item.ownershipLine || discoverMarkName(source);
+        const preview = isPublicDiscoverMatch(item) ? stockPreviewFrom(item.card, source, item) : null;
         return (
           <View key={`${item.state}-${item.ticker || item.brandName}-${index}`} style={styles.result}>
             <View style={[styles.badge, { backgroundColor: tone.bg, borderWidth: tone.border ? 1 : 0, borderColor: tone.border }]}>
@@ -412,6 +415,16 @@ export function DiscoverResults({
                 <Text style={item.alreadyLiked ? styles.likedText : styles.primaryText}>{item.likeLabel}</Text>
               </Pressable>
             ) : null}
+            {preview ? (
+              <Pressable
+                onPress={() => onShare && onShare(preview)}
+                accessibilityRole="button"
+                accessibilityLabel="Share"
+                style={styles.quiet}
+              >
+                <Text style={styles.quietText}>Share</Text>
+              </Pressable>
+            ) : null}
             {isPublicDiscoverMatch(item) ? (
               <BrokerOpenButton
                 brokerId={brokerId}
@@ -440,6 +453,7 @@ export default function DiscoverScreen({
   appearance = "day",
   brokerId = DEFAULT_BROKER_ID,
   onLinkError,
+  onShare,
   active = true,
 }) {
   const colors = APPEARANCE[appearance === "night" ? "night" : "day"];
@@ -761,6 +775,7 @@ export default function DiscoverScreen({
         onTryAgain={retry}
         onScanAnother={openScanner}
         likingTicker={likingTicker}
+        onShare={onShare}
         colors={colors}
         styles={styles}
       />

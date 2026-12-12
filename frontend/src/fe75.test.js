@@ -234,6 +234,7 @@ test("shared pure modules stay byte-identical, including the news view", () => {
     ["frontend/src/alertsView.js", "mobile/alertsView.js"],
     ["frontend/src/brokers.js", "mobile/brokers.js"],
     ["frontend/src/newsView.js", "mobile/newsView.js"],
+    ["frontend/src/socialView.js", "mobile/socialView.js"],
   ];
   for (const [web, phone] of pairs) {
     assert.equal(read(web), read(phone), web);
