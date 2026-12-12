@@ -9,6 +9,7 @@ import {
   barcodeValidationMessage,
   blankQueryMessage,
   discoverErrorMessage,
+  discoverLikeHints,
   normalizeBarcode,
   searchResultModel,
 } from "./discoverView";
@@ -240,7 +241,7 @@ export function DiscoverResults({
                 type="button"
                 className={item.alreadyLiked ? "discover-liked" : "primary"}
                 disabled={item.alreadyLiked || likingTicker === item.ticker}
-                onClick={() => onLike(item)}
+                onClick={() => onLike(item, source)}
               >
                 {item.likeLabel}
               </button>
@@ -431,15 +432,42 @@ export default function DiscoverScreen({
     else runSearch(lastAction.query);
   }
 
-  async function like(item) {
+  async function like(item, source) {
     if (!item || !item.ticker || item.alreadyLiked || likingTicker) return;
     setLikingTicker(item.ticker);
     setLikeError("");
     try {
-      await likeCompany(userId, item.ticker, "discover");
+      const hints = discoverLikeHints({
+        ...(item.card && typeof item.card === "object" ? item.card : {}),
+        company_name: item.companyName,
+        parent_name: (source && source.parent_name) || item.parentName,
+        logo_url: source && source.logo_url,
+        logoUrl: item.logoUrl,
+        current_price: source && source.current_price,
+        currentPrice: item.currentPrice,
+        price_change_percent: source && source.price_change_percent,
+        priceChangePercent: item.priceChangePercent,
+        short_description: item.shortDescription,
+        explanation: item.explanation,
+      });
+      await likeCompany(userId, item.ticker, "discover", hints);
       setLocalLiked((prev) => (prev.includes(item.ticker) ? prev : [...prev, item.ticker]));
       setRevoked((prev) => prev.filter((ticker) => ticker !== item.ticker));
-      if (onLiked) await onLiked(item.card || { ticker: item.ticker });
+      const preview = item.card && typeof item.card === "object" ? item.card : {
+        ticker: item.ticker,
+        company_name: hints.company_name || item.brandName || item.ticker,
+        logo_url: hints.logo_url ?? null,
+        current_price: hints.current_price ?? null,
+        price_change_percent: hints.price_change_percent ?? null,
+        short_description: hints.short_description ?? null,
+        is_curated: false,
+        interest: "Discover",
+        why_line: "Saved from Discover",
+        price_available: hints.current_price != null && hints.price_change_percent != null,
+        news_available: false,
+        news_status: "unavailable",
+      };
+      if (onLiked) await onLiked(preview);
     } catch (_err) {
       setLikeError(COPY.errors.likeFailed);
     } finally {

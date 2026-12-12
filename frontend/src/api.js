@@ -108,9 +108,25 @@ export function getCards(userId, limit = 10) {
   return request(`/cards?${params.toString()}`);
 }
 
-export function likeCompany(userId, ticker, source) {
+const DISCOVER_LIKE_FIELDS = [
+  "company_name",
+  "logo_url",
+  "current_price",
+  "price_change_percent",
+  "short_description",
+];
+
+export function likeCompany(userId, ticker, source, hints) {
   const body = { user_id: userId, ticker };
   if (source) body.source = source;
+  if (hints && typeof hints === "object") {
+    for (const key of DISCOVER_LIKE_FIELDS) {
+      if (!Object.prototype.hasOwnProperty.call(hints, key)) continue;
+      const value = hints[key];
+      if (value === null || typeof value === "undefined") continue;
+      body[key] = value;
+    }
+  }
   return request("/like", {
     method: "POST",
     body: JSON.stringify(body),
