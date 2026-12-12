@@ -58,6 +58,9 @@ class OnboardingOut(BaseModel):
 class SwipeIn(BaseModel):
     user_id: str
     ticker: str
+    # "discover" may like an active company outside onboarding interests.
+    # Omitted requests stay on the swipe rules.
+    source: Literal["swipe", "discover"] = "swipe"
 
 
 class SwipeOut(BaseModel):
@@ -206,4 +209,45 @@ class CollectionsOut(BaseModel):
 COLLECTIONS_ERROR_RESPONSES = {
     400: {"model": ApiErrorOut},
     **API_ERROR_RESPONSES,
+}
+
+
+class DiscoverResultOut(BaseModel):
+    state: Literal["catalog_public", "other_public", "private"]
+    brand_name: str
+    matched_alias: str | None = None
+    parent_name: str | None = None
+    ticker: str | None = None
+    ownership_line: str
+    note: str | None = None
+    already_liked: bool = False
+    card: CardOut | None = None
+
+
+class DiscoverSearchOut(BaseModel):
+    query: str
+    results: list[DiscoverResultOut] = Field(default_factory=list)
+    empty_message: str | None = None
+
+
+class DiscoverBarcodeOut(BaseModel):
+    barcode: str
+    state: Literal["catalog_public", "other_public", "private", "not_found"]
+    product_name: str | None = None
+    scanned_brand: str | None = None
+    source: str | None = None
+    lookup_available: bool = True
+    result: DiscoverResultOut | None = None
+    message: str | None = None
+
+
+# Search returns 400 for a blank query and 422 for a limit outside 1..20.
+# Barcode returns 400 for a code that is not 8 to 14 digits.
+# Both return 404 when user_id is present and unknown.
+API_DISCOVER_RESPONSES = {
+    400: {"model": ApiErrorOut},
+    404: {"model": ApiErrorOut},
+    405: {"model": ApiErrorOut},
+    422: {"model": ApiErrorOut},
+    500: {"model": ApiErrorOut},
 }
