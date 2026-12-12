@@ -4,7 +4,11 @@ import {
   GENERIC_ERROR,
   NETWORK_ERROR,
   getHealth,
+  getNotificationPreferences,
   messageForHttpError,
+  putNotificationPreferences,
+  registerPushToken,
+  webApiBase,
 } from "./api.js";
 
 const CODES = {
@@ -150,7 +154,7 @@ test("request() uses the same sentences and never the status text", async (t) =>
   });
 });
 
-test("the phone client uses the same http sentences and its own missing-address line", async (t) => {
+test("the phone client uses the same http sentences and a hosted or local origin", async (t) => {
   const previous = process.env.EXPO_PUBLIC_API_URL;
   process.env.EXPO_PUBLIC_API_URL = "http://127.0.0.1:9";
   const phone = await import("../../mobile/api.js");
@@ -188,12 +192,114 @@ test("the phone client uses the same http sentences and its own missing-address 
     return true;
   });
 
+  let seen = "";
+  globalThis.fetch = async (url, options) => {
+    seen = `${options && options.method ? options.method : "GET"} ${url}`;
+    return jsonResponse(200, { status: "ok" });
+  };
+  process.env.EXPO_PUBLIC_API_URL = " http://127.0.0.1:9/// ";
+  assert.deepEqual(await phone.getHealth(), { status: "ok" });
+  assert.equal(seen, "GET http://127.0.0.1:9/health");
+
+  process.env.EXPO_PUBLIC_API_URL = "   ";
+  await phone.getHealth();
+  assert.equal(seen, "GET http://localhost:8000/health");
+
   delete process.env.EXPO_PUBLIC_API_URL;
-  await assert.rejects(phone.getHealth(), (err) => {
-    assert.equal(
-      err.message,
-      "The server address isn't set. In mobile/.env, set EXPO_PUBLIC_API_URL to your Mac, then start Expo again."
-    );
-    return true;
+  assert.equal(
+    phone.phoneApiBase({ configured: "", hostUri: "exp://10.0.0.8:8081" }),
+    "http://10.0.0.8:8000"
+  );
+  assert.equal(
+    phone.phoneApiBase({ configured: " https://fund.example/ ", hostUri: "10.0.0.8:8081" }),
+    "https://fund.example"
+  );
+  await phone.getHealth();
+  assert.equal(seen, "GET http://localhost:8000/health");
+});
+
+test("hosted and local API origins stay trimmed, and calm alert routes match the contract", async (t) => {
+  assert.equal(webApiBase(" https://fund.example.com/// "), "https://fund.example.com");
+  assert.equal(webApiBase(""), "/api");
+  assert.equal(webApiBase("   "), "/api");
+  assert.equal(webApiBase(), "/api");
+
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url: String(url), options });
+    if (String(url).includes("/notifications/register")) {
+      return jsonResponse(200, { ok: true, user_id: "user-1", registered: true });
+    }
+    return jsonResponse(200, {
+      user_id: "user-1",
+      enabled: true,
+      quiet_hours_start: "22:00",
+      quiet_hours_end: "08:00",
+      timezone: "America/New_York",
+      alert_big_moves: true,
+      alert_earnings: false,
+      alert_sec_filings: true,
+      max_per_day: 2,
+      has_push_token: false,
+    });
+  };
+  t.after(() => {
+    globalThis.fetch = original;
   });
+
+  await getNotificationPreferences("user-1");
+  await putNotificationPreferences("user-1", {
+    enabled: true,
+    max_per_day: 9,
+    has_push_token: true,
+    quiet_hours_start: "21:00",
+  });
+  assert.deepEqual(await registerPushToken("user-1", "   "), {
+    ok: true,
+    user_id: "user-1",
+    registered: false,
+  });
+  assert.deepEqual(await registerPushToken("", "ExponentPushToken[abc]"), {
+    ok: true,
+    user_id: "",
+    registered: false,
+  });
+  await registerPushToken("user-1", " ExponentPushToken[abc] ");
+
+  assert.equal(calls[0].url, "/api/notifications/preferences?user_id=user-1");
+  assert.equal(calls[1].options.method, "PUT");
+  assert.equal(calls[1].url, "/api/notifications/preferences");
+  assert.deepEqual(JSON.parse(calls[1].options.body), {
+    user_id: "user-1",
+    enabled: true,
+    quiet_hours_start: "21:00",
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(calls[2].options.method, "POST");
+  assert.equal(calls[2].url, "/api/notifications/register");
+  assert.deepEqual(JSON.parse(calls[2].options.body), {
+    user_id: "user-1",
+    expo_push_token: "ExponentPushToken[abc]",
+  });
+
+  const previous = process.env.EXPO_PUBLIC_API_URL;
+  process.env.EXPO_PUBLIC_API_URL = " https://fund.example/ ";
+  const phone = await import("../../mobile/api.js");
+  t.after(() => {
+    if (previous === undefined) delete process.env.EXPO_PUBLIC_API_URL;
+    else process.env.EXPO_PUBLIC_API_URL = previous;
+  });
+  calls.length = 0;
+  await phone.getNotificationPreferences("user-9");
+  await phone.putNotificationPreferences("user-9", { alert_earnings: false });
+  await phone.registerPushToken("user-9", "");
+  await phone.registerPushToken("user-9", "ExponentPushToken[phone]");
+  assert.equal(calls[0].url, "https://fund.example/notifications/preferences?user_id=user-9");
+  assert.deepEqual(JSON.parse(calls[1].options.body), {
+    user_id: "user-9",
+    alert_earnings: false,
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(calls[2].url, "https://fund.example/notifications/register");
 });

@@ -26,6 +26,11 @@ function read(relative) {
   return fs.readFileSync(path.join(repoRoot, relative), "utf8");
 }
 
+function hasVendorToken(buffer) {
+  const token = `${"finn"}${"hub"}`;
+  return buffer.toString("latin1").toLowerCase().includes(token);
+}
+
 function camelize(value) {
   if (Array.isArray(value)) return value.map(camelize);
   if (!value || typeof value !== "object") return value;
@@ -394,13 +399,14 @@ test("discover requests and discover likes use the backend contract", async (t) 
   assert.equal(Object.hasOwn(JSON.parse(calls[3].options.body), "source"), false);
 });
 
-test("shared pure modules stay byte-identical and FINNHUB stays out of the clients", () => {
+test("shared pure modules stay byte-identical and the quote vendor token stays out of the clients", () => {
   const pairs = [
     ["frontend/src/theme.js", "mobile/theme.js"],
     ["frontend/src/collectionsView.js", "mobile/collectionsView.js"],
     ["frontend/src/cardText.js", "mobile/cardText.js"],
     ["frontend/src/discoverView.js", "mobile/discoverView.js"],
     ["frontend/src/alertView.js", "mobile/alertView.js"],
+    ["frontend/src/alertsView.js", "mobile/alertsView.js"],
   ];
   for (const [web, phone] of pairs) {
     assert.equal(read(web), read(phone), web);
@@ -428,10 +434,10 @@ test("shared pure modules stay byte-identical and FINNHUB stays out of the clien
           if (name === "node_modules" || name === "dist" || name === ".expo") continue;
           const child = path.join(dir, name);
           if (fs.statSync(child).isDirectory()) stack.push(child);
-          else if (fs.readFileSync(child).includes("FINNHUB")) hits.push(path.relative(repoRoot, child));
+          else if (hasVendorToken(fs.readFileSync(child))) hits.push(path.relative(repoRoot, child));
         }
       }
-    } else if (fs.readFileSync(full).includes("FINNHUB")) {
+    } else if (hasVendorToken(fs.readFileSync(full))) {
       hits.push(relative);
     }
   }
