@@ -84,36 +84,31 @@ def _stamp_like(user_id, ticker, when):
     session.close()
 
 
+def _assert_no_consecutive_while_another_remains(cards):
+    interests = [card["interest"] for card in cards]
+    for index in range(1, len(interests)):
+        if interests[index] != interests[index - 1]:
+            continue
+        assert set(interests[index - 1 :]) == {interests[index]}
+
+
 def test_no_likes_interleaves_two_interests(client):
     user_id = _onboard(client, ["gaming", "travel"])
+    other = _onboard(client, ["gaming", "travel"])
     first = _cards(client, user_id)
     second = _cards(client, user_id)
     tickers = [card["ticker"] for card in first]
-    # Scores are all zero, so ticker order is the sort. The diversity pass
-    # then refuses a third card in a row from one interest.
-    assert tickers == [
-        "ABNB",
-        "AMD",
-        "BKNG",
-        "DAL",
-        "MSFT",
-        "EXPE",
-        "HLT",
-        "NTES",
-        "LUV",
-        "MAR",
-        "NVDA",
-        "RBLX",
-        "UBER",
-        "SONY",
-        "TTWO",
-        "U",
-    ]
+    interests = [card["interest"] for card in first]
+    # Scores are all zero. The user id breaks the tie, then mixing alternates.
     assert set(tickers) == GAMING | TRAVEL
+    assert len(tickers) == len(set(tickers))
+    assert all(interests[index] != interests[index - 1] for index in range(1, len(interests)))
     assert tickers == [card["ticker"] for card in second]
     assert first == second
+    assert tickers != [card["ticker"] for card in _cards(client, other)]
     for card in first:
         assert card["because_liked"] is None
+        assert card["interest"] in {"gaming", "travel"}
 
 
 def test_liked_and_disliked_never_return_and_shared_tags_rank_higher(client):
@@ -125,24 +120,11 @@ def test_liked_and_disliked_never_return_and_shared_tags_rank_higher(client):
 
     cards = _cards(client, user_id)
     tickers = [card["ticker"] for card in cards]
-    assert tickers == [
-        "ABNB",
-        "BKNG",
-        "MSFT",
-        "DAL",
-        "EXPE",
-        "NTES",
-        "HLT",
-        "LUV",
-        "RBLX",
-        "MAR",
-        "SONY",
-        "TTWO",
-        "UBER",
-        "U",
-    ]
+    assert set(tickers) == (GAMING | TRAVEL) - {"NVDA", "AMD"}
+    assert len(tickers) == len(set(tickers))
     assert "NVDA" not in tickers
     assert "AMD" not in tickers
+    _assert_no_consecutive_while_another_remains(cards)
     # Two interests and a positive Gaming affinity. No remaining card shares
     # NVIDIA's sub_theme, so the same-interest fallback still names NVIDIA.
     for card in cards:
@@ -167,7 +149,9 @@ def test_one_interest_names_the_same_sub_theme_only(client):
     for card in cards:
         if card["ticker"] != "AMD":
             assert card["because_liked"] is None
-    assert [card["ticker"] for card in cards] == sorted(GAMING - {"NVDA"})
+    tickers = [card["ticker"] for card in cards]
+    assert tickers[0] == "AMD"
+    assert set(tickers) == GAMING - {"NVDA"}
     assert "NVDA" not in {card["ticker"] for card in cards}
 
 
@@ -184,7 +168,8 @@ def test_extra_shared_tag_does_not_bridge_a_different_sub_theme(client):
     cards = _cards(client, user_id)
     tickers = [card["ticker"] for card in cards]
     assert tickers[0] == "AMD"
-    assert tickers == ["AMD", *sorted(GAMING - {"NVDA", "AMD"})]
+    assert set(tickers) == GAMING - {"NVDA"}
+    assert set(tickers[1:]) == GAMING - {"NVDA", "AMD"}
     assert "NVDA" not in tickers
 
     amd = cards[0]
@@ -206,7 +191,9 @@ def test_extra_shared_tag_does_not_bridge_a_different_sub_theme(client):
     assert "SONY" not in after
     assert "NVDA" not in after
     # Passing on Sony drops Microsoft, the other gaming_platforms name.
-    assert after == ["AMD", "NTES", "RBLX", "TTWO", "U", "MSFT"]
+    assert after[0] == "AMD"
+    assert after[-1] == "MSFT"
+    assert set(after[1:-1]) == {"NTES", "RBLX", "TTWO", "U"}
 
 
 def test_because_liked_tie_breaks_are_deterministic(client):

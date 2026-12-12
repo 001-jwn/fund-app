@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 from datetime import datetime
 from typing import NamedTuple
 
@@ -200,12 +201,16 @@ def order_feed_cards(
     *,
     db: Session | None = None,
     user_id: str | None = None,
+    rng: random.Random | None = None,
+    shuffle_seed: str | int | None = None,
 ) -> list[dict]:
     """Cards that match a picked interest, highest rank_score first.
 
-    The diversity pass runs after the score sort. `limit` is applied by the
-    caller. Live points come from cached rows only. A collaborative lift is
-    added only when FUND_COLLAB_SIGNALS is exactly "1".
+    Equal scores break on the user id. When two or more interests are picked,
+    mixing will not place the same interest twice in a row while another of
+    those interests still has a card. `limit` is applied by the caller. Live
+    points come from cached rows only. A collaborative lift is added only when
+    FUND_COLLAB_SIGNALS is exactly "1".
     """
     from app.services.ranking import build_ranked_cards
 
@@ -219,4 +224,6 @@ def order_feed_cards(
         earnings_by_ticker,
         db=db,
         user_id=user_id,
+        rng=rng,
+        shuffle_seed=shuffle_seed,
     )

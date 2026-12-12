@@ -138,8 +138,12 @@ def test_noncanonical_limit_is_422_and_valid_limits_match_main(client):
     user_id = _onboard(client, ["gaming"])
     omitted = client.get("/cards", params={"user_id": user_id})
     assert omitted.status_code == 200
-    assert omitted.content == FIXTURE.read_bytes()
     main_cards = json.loads(FIXTURE.read_text(encoding="utf-8"))["cards"]
+    omitted_cards = omitted.json()["cards"]
+    # Card bodies stay locked. Order inside a tied score follows the user id.
+    assert {card["ticker"]: card for card in omitted_cards} == {
+        card["ticker"]: card for card in main_cards
+    }
 
     for number in (1, 10, 50):
         response = client.get("/cards", params={"user_id": user_id, "limit": str(number)})
@@ -147,7 +151,7 @@ def test_noncanonical_limit_is_422_and_valid_limits_match_main(client):
         if number >= len(main_cards):
             assert response.content == omitted.content
         else:
-            assert response.json()["cards"] == main_cards[:number]
+            assert response.json()["cards"] == omitted_cards[:number]
 
     for url in (
         f"/cards?user_id={user_id}&limit=10.0",
@@ -316,16 +320,21 @@ def test_reserved_rate_limited_and_data_unavailable_codes(client):
     assert re.search(r"\bSEC\b", missing.text) is None
 
 
-def test_omitted_limit_matches_main_bytes(client):
-    """GET /cards with no limit matches the locked gaming body, including empty insight fields."""
+def test_omitted_limit_matches_explicit_limit_and_the_locked_card_bodies(client):
+    """GET /cards with no limit matches limit=10, and each gaming card matches the locked body."""
+    import json
+
     user_id = _onboard(client, ["gaming"])
     omitted = client.get("/cards", params={"user_id": user_id})
     explicit = client.get("/cards", params={"user_id": user_id, "limit": 10})
     assert omitted.status_code == 200
     assert explicit.status_code == 200
-    assert omitted.content == FIXTURE.read_bytes()
     assert explicit.content == omitted.content
     assert len(omitted.json()["cards"]) == 8
+    locked = json.loads(FIXTURE.read_text(encoding="utf-8"))["cards"]
+    assert {card["ticker"]: card for card in omitted.json()["cards"]} == {
+        card["ticker"]: card for card in locked
+    }
 
 
 def test_limit_returns_the_same_card_fields(client):
@@ -356,6 +365,10 @@ def test_limit_returns_the_same_card_fields(client):
     session.close()
 
     user_id = _onboard(client, ["gaming"])
+    full = client.get("/cards", params={"user_id": user_id, "limit": 50})
+    assert full.status_code == 200
+    full_cards = full.json()["cards"]
+    assert {card["ticker"] for card in full_cards} >= {"AAA1", "AAA2", "AAA3", "AAA4"}
     omitted = client.get("/cards", params={"user_id": user_id})
     ten = client.get("/cards", params={"user_id": user_id, "limit": 10})
     two = client.get("/cards", params={"user_id": user_id, "limit": 2})
@@ -363,7 +376,7 @@ def test_limit_returns_the_same_card_fields(client):
     assert omitted.content == ten.content
     omitted_cards = omitted.json()["cards"]
     assert len(omitted_cards) == 10
-    assert [card["ticker"] for card in omitted_cards[:2]] == ["AAA1", "AAA2"]
+    assert omitted_cards == full_cards[:10]
     two_cards = two.json()["cards"]
     assert two_cards == omitted_cards[:2]
     assert set(two_cards[0]) == set(omitted_cards[0])
