@@ -44,6 +44,23 @@ UNKNOWN_INTEREST = (
 )
 PICK_ONE_INTEREST = "Pick at least one interest."
 
+# Social accounts, friends, and messages. These sentences are the API contract.
+ACCOUNT_ALREADY_CLAIMED = "Account already claimed"
+HANDLE_ALREADY_TAKEN = "Handle already taken"
+INVALID_HANDLE = "Use 3 to 24 letters, numbers, or underscores for your handle."
+PASSWORD_TOO_SHORT = "Use at least 6 characters for your password."
+AUTH_REQUIRED = "Please sign in to continue."
+PERSON_NOT_FOUND = "We couldn't find that person."
+CANNOT_ADD_YOURSELF = "You can't add yourself."
+ALREADY_FRIENDS = "You're already friends."
+REQUEST_PENDING = "That friend request is already pending."
+FRIEND_TARGET_REQUIRED = "Enter a handle or choose someone to add."
+FRIEND_RESOLVE_REQUIRED = "Choose a request or a handle."
+NOT_A_FRIEND = "You can only do that with a friend."
+MESSAGE_REQUIRED = "Write a message or choose a stock to share."
+MESSAGE_TOO_LONG = "That message is too long. Keep it under 1000 characters."
+RECIPIENT_REQUIRED = "Choose someone to message."
+
 NOT_FOUND = "We couldn't find that. Please try again."
 BAD_REQUEST = "That didn't work. Please try again."
 RATE_LIMITED = "Lots of requests right now. Wait a moment and try again."
@@ -69,6 +86,21 @@ _ALLOWED_DETAILS = {
     PRIVATE_COMPANY,
     UNKNOWN_INTEREST,
     PICK_ONE_INTEREST,
+    ACCOUNT_ALREADY_CLAIMED,
+    HANDLE_ALREADY_TAKEN,
+    INVALID_HANDLE,
+    PASSWORD_TOO_SHORT,
+    AUTH_REQUIRED,
+    PERSON_NOT_FOUND,
+    CANNOT_ADD_YOURSELF,
+    ALREADY_FRIENDS,
+    REQUEST_PENDING,
+    FRIEND_TARGET_REQUIRED,
+    FRIEND_RESOLVE_REQUIRED,
+    NOT_A_FRIEND,
+    MESSAGE_REQUIRED,
+    MESSAGE_TOO_LONG,
+    RECIPIENT_REQUIRED,
     *FALLBACKS.values(),
 }
 
