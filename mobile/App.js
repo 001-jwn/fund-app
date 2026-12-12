@@ -26,6 +26,7 @@ import {
   updatesNavLabel,
 } from "./alertView";
 import CollectionsSection from "./Collections";
+import DiscoverScreen from "./Discover";
 import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
 import UpdatesFeed from "./UpdatesFeed";
 import {
@@ -1120,6 +1121,22 @@ export default function App() {
     ]);
   }
 
+  async function onDiscoverLiked(card) {
+    const ticker = card && card.ticker;
+    if (ticker) {
+      setMatches((prev) => (
+        prev.some((match) => match.ticker === ticker) ? prev : [{ ...card }, ...prev]
+      ));
+      setQueue((prev) => prev.filter((item) => item.ticker !== ticker));
+    }
+    try {
+      const data = await getMatches(userId);
+      setMatches(data.matches || []);
+    } catch (err) {
+      if (err && err.status === 404) forgetUser(SESSION_MISSING);
+    }
+  }
+
   const showBanner = showLiveDataBanner({ screen, card: current, matches });
   const screenLoadError = loadErrorScreen === screen ? loadError : "";
 
@@ -1244,6 +1261,21 @@ export default function App() {
               </View>
             ) : null}
 
+            {ready && userId ? (
+              <View style={screen === "discover" ? undefined : { display: "none" }}>
+                <DiscoverScreen
+                  userId={userId}
+                  appearance={appearance}
+                  active={screen === "discover"}
+                  likedTickers={matches.map((match) => match.ticker)}
+                  onLiked={onDiscoverLiked}
+                  renderCard={(card) => (
+                    <CompanyCard card={card} showNews onLinkError={setError} />
+                  )}
+                />
+              </View>
+            ) : null}
+
             {ready && screen === "matches" ? (
               <View>
                 <Text style={styles.heading}>Matches</Text>
@@ -1309,6 +1341,7 @@ export default function App() {
           {ready && userId ? (
             <View style={styles.tabBar}>
               <TabButton label="Swipe" selected={screen === "swipe"} onPress={() => setScreen("swipe")} />
+              <TabButton label="Discover" selected={screen === "discover"} onPress={() => setScreen("discover")} />
               <TabButton label="Matches" selected={screen === "matches"} onPress={() => setScreen("matches")} />
               <TabButton
                 label={updatesNavLabel(unseenCount)}

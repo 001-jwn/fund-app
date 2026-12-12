@@ -635,3 +635,158 @@ button.circle.like {
   justify-content: center;
   margin-top: var(--space-md);
 }
+
+.discover-label {
+  display: block;
+  width: 100%;
+  color: var(--secondary);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  margin: var(--space-sm) 0 4px;
+}
+
+.discover-search,
+.barcode-panel {
+  margin: var(--space-sm) 0;
+}
+
+.discover-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.discover-search-row button {
+  flex: 0 0 auto;
+}
+
+.discover-search-row input {
+  flex: 1 1 180px;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--fs-body);
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.discover-search-row input::placeholder {
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-sm);
+}
+
+button.chip {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  background: var(--card);
+  color: var(--text);
+}
+
+button.discover-toggle {
+  padding-left: 0;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.barcode-panel {
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  border-radius: 16px;
+  padding: var(--space-md);
+}
+
+.discover-copy {
+  margin: var(--space-sm) 0;
+  line-height: 1.45;
+}
+
+.discover-title {
+  margin: var(--space-sm) 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.discover-result {
+  margin-top: var(--space-md);
+}
+
+.discover-result .ownership {
+  margin: var(--space-sm) 0;
+  font-weight: 700;
+}
+
+.discover-result .scanned {
+  margin: 0 0 var(--space-sm);
+  color: var(--secondary);
+  font-size: var(--fs-caption);
+}
+
+.discover-card {
+  margin: var(--space-sm) 0;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.badge-catalog {
+  background: var(--money-bg);
+  color: var(--money-kicker);
+}
+
+.badge-public {
+  background: var(--good-bg);
+  color: var(--good-kicker);
+}
+
+.badge-private {
+  background: var(--card);
+  color: var(--secondary);
+  border: 1px solid var(--card-border);
+}
+
+.badge-miss {
+  background: var(--watch-bg);
+  color: var(--watch-kicker);
+}
+
+.callout {
+  border: 1px solid var(--card-border);
+  background: var(--switch-bg);
+  border-radius: 14px;
+  padding: 12px;
+  margin: var(--space-sm) 0;
+}
+
+.callout-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+button.discover-liked {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+  color: var(--good-kicker);
+  font-weight: 700;
+}
+
+.discover-result > button {
+  margin-top: var(--space-sm);
+}

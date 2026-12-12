@@ -112,10 +112,12 @@ export function getCards(userId, limit = 10) {
   return request(`/cards?${params.toString()}`);
 }
 
-export function likeCompany(userId, ticker) {
+export function likeCompany(userId, ticker, source) {
+  const body = { user_id: userId, ticker };
+  if (source) body.source = source;
   return request("/like", {
     method: "POST",
-    body: JSON.stringify({ user_id: userId, ticker }),
+    body: JSON.stringify(body),
   });
 }
 
@@ -154,4 +156,20 @@ export function markAlertsSeen(userId) {
     method: "POST",
     body: JSON.stringify({ user_id: userId }),
   });
+}
+
+export function discoverSearch(query, userId, limit = 8) {
+  const params = new URLSearchParams();
+  params.set("q", query == null ? "" : String(query));
+  params.set("limit", String(limit));
+  if (typeof userId === "string" && userId.trim()) params.set("user_id", userId.trim());
+  return request(`/discover/search?${params.toString()}`);
+}
+
+export function discoverBarcode(code, userId) {
+  const params = new URLSearchParams();
+  if (typeof userId === "string" && userId.trim()) params.set("user_id", userId.trim());
+  const path = `/discover/barcode/${encodeURIComponent(code == null ? "" : String(code))}`;
+  const query = params.toString();
+  return request(query ? `${path}?${query}` : path);
 }
