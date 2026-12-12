@@ -841,6 +841,7 @@ export default function App() {
         <div hidden={screen !== "discover"}>
           <DiscoverScreen
             userId={userId}
+            appearance={appearance}
             likedTickers={matches.map((match) => match.ticker)}
             onLiked={onDiscoverLiked}
             renderCard={(card) => (

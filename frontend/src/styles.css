@@ -726,6 +726,29 @@ button.discover-toggle {
   font-weight: 700;
 }
 
+.discover-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: var(--space-sm) 0;
+}
+
+.discover-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.discover-head .ownership {
+  margin: 0;
+}
+
+.discover-quote {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .discover-result .scanned {
   margin: 0 0 var(--space-sm);
   color: var(--secondary);
