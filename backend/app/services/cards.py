@@ -133,6 +133,8 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         "bear_case": _copy_text(company.bear_case),
         "sparkline_points": points_for_card(company.sparkline_json),
         "is_curated": company_is_curated(company),
+        "interest_pills": [],
+        "matched_pills": [],
     }
 
 

@@ -12,15 +12,16 @@ import hashlib
 import math
 import random
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
 from sqlalchemy.orm import Session
 
-from app.models import Company, CompanyInterest, EarningsCalendar
+from app.interest_pills import match_details
+from app.models import Company, CompanyInterest, CompanyInterestPill, EarningsCalendar
 from app.services.cards import (
     DislikedCompany,
     LikedCompany,
     because_liked_name,
-    choose_interest_link,
     company_is_curated,
     public_card,
 )
@@ -93,6 +94,16 @@ def latest_trading_session_date(now: datetime | None = None):
     return day
 
 
+def _pills_by_ticker(db: Session | None) -> dict[str, set[str]]:
+    """Pill slugs keyed by ticker. A non-session db (tests) loads nothing."""
+    if not isinstance(db, Session):
+        return {}
+    grouped: dict[str, set[str]] = {}
+    for row in db.query(CompanyInterestPill).all():
+        grouped.setdefault(row.ticker, set()).add(row.pill)
+    return grouped
+
+
 def build_ranked_cards(
     companies: list[Company],
     links_by_ticker: dict[str, list[CompanyInterest]],
@@ -133,22 +144,35 @@ def build_ranked_cards(
             tags_by_ticker=tags_by_ticker,
             candidate_tickers={company.ticker for company in companies},
         )
+    pills_by_ticker = _pills_by_ticker(db)
     scored: list[tuple[int, str, dict]] = []
     for company in companies:
         if not company_is_curated(company):
             continue
         links = links_by_ticker.get(company.ticker, [])
-        link = choose_interest_link(links, user_interests)
-        if link is None:
+        presented = match_details(
+            user_interests,
+            [link.interest for link in links],
+            pills_by_ticker.get(company.ticker, ()),
+            {link.interest: link.why_line for link in links},
+        )
+        if presented is None:
             continue
         tags = tags_by_ticker.get(company.ticker, set())
         sub_theme = clean_sub_theme(company.sub_theme)
-        swipe = swipe_score(link.interest, sub_theme, liked, passed)
+        score_interest = presented["score_interest"]
+        swipe = swipe_score(score_interest, sub_theme, liked, passed)
         live_points = live_score(company, calendars.get(company.ticker), moment, live_on=live)
-        card = public_card(company, link)
+        card = public_card(
+            company,
+            SimpleNamespace(interest=score_interest, why_line=presented["why_line"]),
+        )
+        card["interest"] = presented["card_interest"]
+        card["interest_pills"] = list(presented["interest_pills"])
+        card["matched_pills"] = list(presented["matched_pills"])
         card["because_liked"] = _because_liked(
             tags,
-            link.interest,
+            score_interest,
             sub_theme,
             user_interests,
             liked,

@@ -16,13 +16,17 @@ from app.schemas import CardOut, HealthOut
 
 
 def _interest_tickers(interest: str) -> set[str]:
+    from app.interest_pills import GROUP_BY_SLUG
+
     path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
-    return {
-        row["ticker"]
-        for row in payload["companies"]
-        if any(item.get("interest") == interest for item in row.get("interests") or [])
-    }
+    found = set()
+    for row in payload["companies"]:
+        legacy = any(item.get("interest") == interest for item in row.get("interests") or [])
+        via_pill = any(GROUP_BY_SLUG.get(str(pill)) == interest for pill in row.get("interest_pills") or [])
+        if legacy or via_pill:
+            found.add(row["ticker"])
+    return found
 
 
 GAMING = _interest_tickers("gaming")
@@ -61,6 +65,8 @@ CARD_KEYS = {
     "bear_case",
     "sparkline_points",
     "is_curated",
+    "interest_pills",
+    "matched_pills",
 }
 
 # R1 after a Tesla like, Rivian still on auto_ev: Rivian alone on top, then a tie.

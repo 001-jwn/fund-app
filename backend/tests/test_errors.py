@@ -225,6 +225,9 @@ def test_openapi_documents_400_and_405_with_the_api_error_model(client):
     error_ref = "#/components/schemas/ApiErrorOut"
     success = {
         ("/onboarding", "post"): "OnboardingOut",
+        ("/interests/pills", "get"): "InterestPillsOut",
+        ("/users/{user_id}/interests", "get"): "UserInterestsOut",
+        ("/users/{user_id}/interests", "put"): "UserInterestsOut",
         ("/cards", "get"): "CardsOut",
         ("/like", "post"): "SwipeOut",
         ("/dislike", "post"): "SwipeOut",
@@ -256,6 +259,7 @@ def test_openapi_documents_400_and_405_with_the_api_error_model(client):
     }
     returns_400 = {
         ("/onboarding", "post"),
+        ("/users/{user_id}/interests", "put"),
         ("/like", "post"),
         ("/dislike", "post"),
         ("/collections", "get"),

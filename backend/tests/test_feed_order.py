@@ -12,13 +12,17 @@ from pathlib import Path
 
 
 def _interest_tickers(interest: str) -> set[str]:
+    from app.interest_pills import GROUP_BY_SLUG
+
     path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
-    return {
-        row["ticker"]
-        for row in payload["companies"]
-        if any(item.get("interest") == interest for item in row.get("interests") or [])
-    }
+    found = set()
+    for row in payload["companies"]:
+        legacy = any(item.get("interest") == interest for item in row.get("interests") or [])
+        via_pill = any(GROUP_BY_SLUG.get(str(pill)) == interest for pill in row.get("interest_pills") or [])
+        if legacy or via_pill:
+            found.add(row["ticker"])
+    return found
 
 
 GAMING = _interest_tickers("gaming")
@@ -124,11 +128,9 @@ def test_no_likes_interleaves_two_interests(client):
     first = _cards(client, user_id)
     second = _cards(client, user_id)
     tickers = [card["ticker"] for card in first]
-    interests = [card["interest"] for card in first]
-    # Scores are all zero. The user id breaks the tie, then mixing alternates.
     assert set(tickers) == GAMING | TRAVEL
     assert len(tickers) == len(set(tickers))
-    assert all(interests[index] != interests[index - 1] for index in range(1, len(interests)))
+    _assert_no_consecutive_while_another_remains(first)
     assert tickers == [card["ticker"] for card in second]
     assert first == second
     assert tickers != [card["ticker"] for card in _cards(client, other)]

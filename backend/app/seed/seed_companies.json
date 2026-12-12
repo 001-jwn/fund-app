@@ -10,7 +10,8 @@
     "EA and EB are DELISTED as of Nov 2026 verification — kept in seed; Product Lead said no replacements.",
     "why_line now lives per (ticker, interest) in 'interests' to match company_interests; status uses 'active'|'delisted' to match companies.status.",
     "M5 (2026-12-11): 80 active US-listed stocks across 10 interests. how_they_make_money, bull_case, and bear_case are curated card sentences. Sparkline series are not stored in this file.",
-    "M7.5 (2026-12-12): 80 additional active stocks appended, eight in each of the 10 interests. Copy, dates, sources, exchanges, and logo_url are taken from the curated sources. Sparkline series are not stored in this file."
+    "M7.5 (2026-12-12): 80 additional active stocks appended, eight in each of the 10 interests. Copy, dates, sources, exchanges, and logo_url are taken from the curated sources. Sparkline series are not stored in this file.",
+    "interest_pills lists 1 to 4 canonical pill slugs. The loader syncs company_interest_pills and ignores interest_tags."
   ],
   "unique_ticker_count": 160,
   "delisted_tickers": [],
@@ -47,6 +48,11 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — NVIDIA makes the graphics chips inside many gaming PCs."
         }
+      ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "esports_gear",
+        "ai_chips"
       ],
       "content_sources": [
         "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
@@ -86,6 +92,11 @@
           "why_line": "You picked Gaming — AMD makes the processors and graphics chips inside many gaming PCs and consoles."
         }
       ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "esports_gear",
+        "ai_chips"
+      ],
       "content_sources": [
         "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
       ]
@@ -122,6 +133,9 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — Roblox is one of the most-played game platforms in the world, especially with teens."
         }
+      ],
+      "interest_pills": [
+        "mobile_roblox"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm",
@@ -161,6 +175,10 @@
           "why_line": "You picked Gaming — Take-Two makes hit games like Grand Theft Auto and NBA 2K."
         }
       ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "mobile_roblox"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/946581/000162828026072175/ttwo2q27earningsrelease.htm"
       ]
@@ -197,6 +215,10 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — NetEase makes some of the most-played mobile and PC games in China and beyond."
         }
+      ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "mobile_roblox"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1110646/000110465926098940/tm2623482d1_ex99-1.htm (NetEase Q2 / interim 2026 results announcement, Aug 20, 2026)",
@@ -237,6 +259,10 @@
           "why_line": "You picked Gaming — Unity makes the game-building tools behind many of the titles people play on phones and consoles."
         }
       ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "mobile_roblox"
+      ],
       "content_sources": [
         "https://www.businesswire.com/news/home/20261105010192/en/Unity-Reports-Third-Quarter-2026-Financial-Results"
       ]
@@ -273,6 +299,11 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — Microsoft owns Xbox, Game Pass, and a big library of games people play every day."
         }
+      ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "ai_chips",
+        "cloud_cybersecurity"
       ],
       "content_sources": [
         "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
@@ -311,6 +342,10 @@
           "why_line": "You picked Gaming — Sony makes PlayStation consoles and many of the games people play on them."
         }
       ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "movies_streaming"
+      ],
       "content_sources": [
         "https://www.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/corporate/2026/20261105-2.html",
         "https://www.stocktitan.net/sec-filings/SONY/6-k-sony-group-corp-current-report-foreign-issuer-7dc2b2259cc7.html"
@@ -348,6 +383,10 @@
           "interest": "travel",
           "why_line": "You picked Travel — Booking.com and Kayak are where many people find and book hotels and trips."
         }
+      ],
+      "interest_pills": [
+        "airlines_flights",
+        "hotels_stays"
       ],
       "content_sources": [
         "https://www.stocktitan.net/sec-filings/BKNG/8-k-booking-holdings-inc-reports-material-event-c5a461af88ef.html",
@@ -388,6 +427,9 @@
           "why_line": "You picked Travel — Airbnb is how many people book homes and unique stays instead of a hotel."
         }
       ],
+      "interest_pills": [
+        "hotels_stays"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1559720/000119312526449727/d437988dex991.htm"
       ]
@@ -424,6 +466,9 @@
           "interest": "travel",
           "why_line": "You picked Travel — Marriott hotels like Courtyard, Westin, and Ritz-Carlton are places many people stay on trips."
         }
+      ],
+      "interest_pills": [
+        "hotels_stays"
       ],
       "content_sources": [
         "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-reports-third-quarter-2026-results"
@@ -462,6 +507,9 @@
           "why_line": "You picked Travel — Hilton hotels like Hampton and DoubleTree are common stays for trips and work travel."
         }
       ],
+      "interest_pills": [
+        "hotels_stays"
+      ],
       "content_sources": [
         "https://ir.hilton.com/news-events/investor-news/detail/419/hilton-reports-third-quarter-results"
       ]
@@ -498,6 +546,9 @@
           "interest": "travel",
           "why_line": "You picked Travel — Delta is one of the big airlines people fly for vacations and visits."
         }
+      ],
+      "interest_pills": [
+        "airlines_flights"
       ],
       "content_sources": [
         "https://ir.delta.com/news/news-details/2026/Delta-Air-Lines-Announces-September-Quarter-2026-Financial-Results/default.aspx"
@@ -536,6 +587,9 @@
           "why_line": "You picked Travel — Southwest is a go-to airline for many people flying around the U.S."
         }
       ],
+      "interest_pills": [
+        "airlines_flights"
+      ],
       "content_sources": [
         "https://investors.southwest.com/news-events/press-releases/detail/1947/southwest-airlines-reports-third-quarter-2026-results-record-revenue-performance-drives-year-over-year-margin-expansion"
       ]
@@ -572,6 +626,10 @@
           "interest": "travel",
           "why_line": "You picked Travel — Expedia, Hotels.com, and Vrbo are tools many people use to plan and book trips."
         }
+      ],
+      "interest_pills": [
+        "airlines_flights",
+        "hotels_stays"
       ],
       "content_sources": [
         "https://ir.expediagroup.com/news-and-events/news/news-details/2026/Expedia-Group-Reports-Third-Quarter-2026-Results/default.aspx"
@@ -610,6 +668,9 @@
           "why_line": "You picked Travel — Uber is how many people get around cities when they visit somewhere new."
         }
       ],
+      "interest_pills": [
+        "hotels_stays"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm"
       ]
@@ -647,6 +708,9 @@
           "why_line": "You picked Music — Live Nation and Ticketmaster are behind many of the concerts people go to."
         }
       ],
+      "interest_pills": [
+        "concerts_live"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000052/lyv-2026q3xex991er.htm"
       ]
@@ -683,6 +747,10 @@
           "interest": "music",
           "why_line": "You picked Music — Spotify is one of the main apps people open to stream songs and podcasts."
         }
+      ],
+      "interest_pills": [
+        "streaming_music",
+        "news_podcasts"
       ],
       "content_sources": [
         "https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/",
@@ -722,6 +790,9 @@
           "why_line": "You picked Music — Warner Music works with many of the artists whose songs fill playlists and charts."
         }
       ],
+      "interest_pills": [
+        "streaming_music"
+      ],
       "content_sources": [
         "https://investors.wmg.com/news-events/news-releases/news-details/2026/Warner-Music-Group-Corp--Reports-Results-for-Fiscal-Third-Quarter-Ended-June-30-2026/default.aspx",
         "https://www.sec.gov/Archives/edgar/data/1319161/000131916126000040/q42026ex991.htm (WMG fiscal Q4 2026 results, Nov 19, 2026)"
@@ -760,6 +831,11 @@
           "why_line": "You picked Music — Apple Music is one of the big ways people stream songs on iPhones and other devices."
         }
       ],
+      "interest_pills": [
+        "streaming_music",
+        "smartphones_gadgets",
+        "wearables_trackers"
+      ],
       "content_sources": [
         "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
       ]
@@ -797,6 +873,10 @@
           "why_line": "You picked Music — Amazon Music and Alexa are how many people stream songs at home and on the go."
         }
       ],
+      "interest_pills": [
+        "streaming_music",
+        "cloud_cybersecurity"
+      ],
       "content_sources": [
         "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
       ]
@@ -833,6 +913,9 @@
           "interest": "music",
           "why_line": "You picked Music — Sirius XM is the audio many people hear in the car for music and talk shows."
         }
+      ],
+      "interest_pills": [
+        "streaming_music"
       ],
       "content_sources": [
         "https://investor.siriusxm.com/sec-filings/all-sec-filings/content/0000908937-26-000027/siriq32026earningsrelease.htm",
@@ -872,6 +955,9 @@
           "why_line": "You picked Music — Sphere is the big Las Vegas venue where people go for immersive shows and concert residencies."
         }
       ],
+      "interest_pills": [
+        "concerts_live"
+      ],
       "content_sources": [
         "https://www.businesswire.com/news/home/20261105830110/en/Sphere-Entertainment-Co.-Reports-Third-Quarter-2026-Results"
       ]
@@ -908,6 +994,11 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — Tesla makes many of the electric cars people see on the road."
         }
+      ],
+      "interest_pills": [
+        "electric_vehicles",
+        "ai_chips",
+        "clean_energy_solar"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
@@ -947,6 +1038,9 @@
           "why_line": "You picked Automobile — Toyota makes everyday cars and hybrids like the Camry and RAV4 that many families drive."
         }
       ],
+      "interest_pills": [
+        "electric_vehicles"
+      ],
       "content_sources": [
         "https://global.toyota/pages/global_toyota/ir/financial-results/2027_2q_summary_en.pdf"
       ]
@@ -983,6 +1077,9 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — Ford builds trucks and SUVs like the F-150 and Bronco that many people drive."
         }
+      ],
+      "interest_pills": [
+        "electric_vehicles"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/37996/000003799626000190/exhibit99tooctober282026.htm"
@@ -1021,6 +1118,9 @@
           "why_line": "You picked Automobile — GM makes Chevy, GMC, and Cadillac vehicles many people buy and drive."
         }
       ],
+      "interest_pills": [
+        "electric_vehicles"
+      ],
       "content_sources": [
         "https://investor.gm.com/static-files/c79ce1e6-c1f9-41cc-b503-1b98e1dbdfb2"
       ]
@@ -1057,6 +1157,9 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — Rivian makes electric trucks and SUVs for people who want adventure-ready EVs."
         }
+      ],
+      "interest_pills": [
+        "electric_vehicles"
       ],
       "content_sources": [
         "https://rivian.com/newsroom/article/rivian-releases-third-quarter-2026-financial-results"
@@ -1095,6 +1198,9 @@
           "why_line": "You picked Automobile — Ferrari makes the iconic sports cars many car fans follow and dream about."
         }
       ],
+      "interest_pills": [
+        "classic_sports_cars"
+      ],
       "content_sources": [
         "https://www.globenewswire.com/news-release/2026/11/03/3394014/0/en/strong-mix-and-personalizations-sustain-q3-growth-and-further-2026-guidance-upgrade.html"
       ]
@@ -1132,6 +1238,10 @@
           "why_line": "You picked Automobile — Aptiv builds the electronics and safety systems inside many of today's cars."
         }
       ],
+      "interest_pills": [
+        "electric_vehicles",
+        "auto_parts_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000071/aptvq32026ex991.htm"
       ]
@@ -1168,6 +1278,9 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — BorgWarner makes parts that help both gas and electric cars run."
         }
+      ],
+      "interest_pills": [
+        "auto_parts_diy"
       ],
       "content_sources": [
         "https://www.borgwarner.com/newsroom/press-releases/2026/10/29/borgwarner-reports-strong-third-quarter-2026-results--increases-2026-adjusted-eps-guidance--announces-9-awards-across-portfolio-to-support-long-term-profitable-growth",
@@ -1207,6 +1320,9 @@
           "why_line": "You picked Food & Drink — McDonald's is one of the world's most recognizable fast-food chains."
         }
       ],
+      "interest_pills": [
+        "fast_casual_dining"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm"
       ]
@@ -1243,6 +1359,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Chipotle is a go-to fast-casual spot for burritos and bowls."
         }
+      ],
+      "interest_pills": [
+        "fast_casual_dining"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm"
@@ -1281,6 +1400,10 @@
           "why_line": "You picked Food & Drink — Starbucks is the world's largest coffeehouse chain."
         }
       ],
+      "interest_pills": [
+        "coffee_cafes",
+        "fast_casual_dining"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/829224/000082922426000154/sbux-09272026xearningsrele.htm"
       ]
@@ -1317,6 +1440,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Coca-Cola owns Coke, Sprite, and dozens of everyday drink brands."
         }
+      ],
+      "interest_pills": [
+        "energy_cold_drinks"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/ko-20261002.htm"
@@ -1355,6 +1481,10 @@
           "why_line": "You picked Food & Drink — PepsiCo is behind Pepsi, Gatorade, Lay's, and Doritos."
         }
       ],
+      "interest_pills": [
+        "energy_cold_drinks",
+        "snacks_groceries"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm"
       ]
@@ -1391,6 +1521,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Monster Beverage makes Monster Energy and Reign energy drinks."
         }
+      ],
+      "interest_pills": [
+        "energy_cold_drinks"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/865752/000110465926123503/mnst-20260930x10q.htm"
@@ -1429,6 +1562,9 @@
           "why_line": "You picked Food & Drink — Hershey makes Reese's, Hershey's chocolate, and SkinnyPop."
         }
       ],
+      "interest_pills": [
+        "snacks_groceries"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/47111/000162828026068136/hsy-20260927.htm"
       ]
@@ -1465,6 +1601,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Mondelez makes global snack staples like Oreo, Ritz, and Cadbury."
         }
+      ],
+      "interest_pills": [
+        "snacks_groceries"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1103982/000162828026068256/mdlz-20260930.htm"
@@ -1503,6 +1642,12 @@
           "why_line": "You picked Tech & AI — Alphabet owns Google Search, YouTube, Google Cloud, and Gemini AI."
         }
       ],
+      "interest_pills": [
+        "ai_chips",
+        "smartphones_gadgets",
+        "cloud_cybersecurity",
+        "movies_streaming"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
       ]
@@ -1539,6 +1684,10 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — Meta runs Instagram, Facebook, and WhatsApp and invests heavily in AI."
         }
+      ],
+      "interest_pills": [
+        "ai_chips",
+        "social_dating_apps"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
@@ -1577,6 +1726,10 @@
           "why_line": "You picked Tech & AI — Palantir builds AI software used by major companies and governments."
         }
       ],
+      "interest_pills": [
+        "ai_chips",
+        "space_defense"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
       ]
@@ -1613,6 +1766,9 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — Salesforce builds cloud software, Slack, and AI tools for businesses."
         }
+      ],
+      "interest_pills": [
+        "cloud_cybersecurity"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm"
@@ -1651,6 +1807,9 @@
           "why_line": "You picked Tech & AI — Oracle runs major cloud data centers and business database software."
         }
       ],
+      "interest_pills": [
+        "cloud_cybersecurity"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
       ]
@@ -1687,6 +1846,9 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — Adobe makes Photoshop, Acrobat, and Firefly AI creative tools."
         }
+      ],
+      "interest_pills": [
+        "cloud_cybersecurity"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
@@ -1725,6 +1887,9 @@
           "why_line": "You picked Tech & AI — Broadcom builds custom AI chips and networking gear for big tech."
         }
       ],
+      "interest_pills": [
+        "ai_chips"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
       ]
@@ -1761,6 +1926,9 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — TSMC manufactures the cutting-edge AI and phone chips for Apple and NVIDIA."
         }
+      ],
+      "interest_pills": [
+        "ai_chips"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm"
@@ -1799,6 +1967,9 @@
           "why_line": "You picked Tech & AI — Arm designs the chip blueprints inside most smartphones and many AI servers."
         }
       ],
+      "interest_pills": [
+        "ai_chips"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm"
       ]
@@ -1835,6 +2006,10 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Walmart is the world's largest everyday-low-price retailer."
         }
+      ],
+      "interest_pills": [
+        "everyday_fashion",
+        "home_diy"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm"
@@ -1873,6 +2048,10 @@
           "why_line": "You picked Retail & Apparel — Costco runs the popular membership warehouse clubs."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion",
+        "home_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm"
       ]
@@ -1909,6 +2088,10 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Target is a staple U.S. retailer for clothing, home goods, and groceries."
         }
+      ],
+      "interest_pills": [
+        "everyday_fashion",
+        "home_diy"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/tgt-20261031.htm"
@@ -1947,6 +2130,9 @@
           "why_line": "You picked Retail & Apparel — Home Depot is the top retail chain for home projects and contractors."
         }
       ],
+      "interest_pills": [
+        "home_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm"
       ]
@@ -1983,6 +2169,9 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — TJX owns T.J. Maxx, Marshalls, and HomeGoods."
         }
+      ],
+      "interest_pills": [
+        "everyday_fashion"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/109198/000010919826000062/tjx-20261031.htm"
@@ -2021,6 +2210,9 @@
           "why_line": "You picked Retail & Apparel — Ulta Beauty is the biggest U.S. chain for makeup and skincare."
         }
       ],
+      "interest_pills": [
+        "beauty_skincare"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1403568/000110465926134326/ulta-20261031x10q.htm"
       ]
@@ -2057,6 +2249,9 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Ralph Lauren is behind Polo and classic American fashion."
         }
+      ],
+      "interest_pills": [
+        "everyday_fashion"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1037038/000162828026070697/rl-20260926.htm"
@@ -2095,6 +2290,9 @@
           "why_line": "You picked Retail & Apparel — Gap owns Old Navy, Gap, Banana Republic, and Athleta."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/39911/000162828026075650/gap-20261031.htm"
       ]
@@ -2131,6 +2329,11 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Nike owns the Nike, Jordan, and Converse athletic brands."
         }
+      ],
+      "interest_pills": [
+        "sneakers_streetwear",
+        "everyday_fashion",
+        "running_gym"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm"
@@ -2169,6 +2372,10 @@
           "why_line": "You picked Sports & Fitness — Lululemon is a leading brand in yoga and workout apparel."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion",
+        "running_gym"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/lulu-20261101.htm"
       ]
@@ -2205,6 +2412,10 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — On makes the fast-growing Cloud running shoes and sportswear."
         }
+      ],
+      "interest_pills": [
+        "sneakers_streetwear",
+        "running_gym"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1858985/000185898526000025/a26q3-ex991xpressrelease.htm"
@@ -2243,6 +2454,10 @@
           "why_line": "You picked Sports & Fitness — Deckers owns HOKA running shoes and UGG footwear."
         }
       ],
+      "interest_pills": [
+        "sneakers_streetwear",
+        "outdoor_camping"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/910521/000162828026068116/deck-20260930.htm"
       ]
@@ -2279,6 +2494,9 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Planet Fitness runs thousands of low-cost neighborhood gyms."
         }
+      ],
+      "interest_pills": [
+        "running_gym"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000051/plnt-20260930.htm"
@@ -2317,6 +2535,10 @@
           "why_line": "You picked Sports & Fitness — Peloton combines home workout bikes and treadmills with class subscriptions."
         }
       ],
+      "interest_pills": [
+        "running_gym",
+        "wearables_trackers"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1639825/000163982526000048/pton-20260930.htm"
       ]
@@ -2353,6 +2575,11 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Dick's Sporting Goods is the biggest U.S. sports gear retailer."
         }
+      ],
+      "interest_pills": [
+        "running_gym",
+        "outdoor_camping",
+        "pro_sports_leagues"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1089063/000108906326000041/dks-20261031.htm"
@@ -2391,6 +2618,9 @@
           "why_line": "You picked Sports & Fitness — TKO owns UFC and WWE live sports and entertainment."
         }
       ],
+      "interest_pills": [
+        "pro_sports_leagues"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1973266/000119312526447266/tko-20260930.htm"
       ]
@@ -2427,6 +2657,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — Netflix is the global leader in subscription video streaming."
         }
+      ],
+      "interest_pills": [
+        "movies_streaming"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm"
@@ -2465,6 +2698,11 @@
           "why_line": "You picked Streaming & Media — Disney runs Disney+, Hulu, ESPN, movie studios, and theme parks."
         }
       ],
+      "interest_pills": [
+        "theme_parks",
+        "pro_sports_leagues",
+        "movies_streaming"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
       ]
@@ -2501,6 +2739,10 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — Comcast owns NBCUniversal, Peacock streaming, and Xfinity."
         }
+      ],
+      "interest_pills": [
+        "theme_parks",
+        "movies_streaming"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066863/cmcsa-20260930.htm"
@@ -2539,6 +2781,10 @@
           "why_line": "You picked Streaming & Media — Fox runs Fox Sports, Fox News, and the free Tubi streaming app."
         }
       ],
+      "interest_pills": [
+        "movies_streaming",
+        "news_podcasts"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1754301/000162828026068670/fox-20260930.htm"
       ]
@@ -2575,6 +2821,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — IMAX powers giant-screen blockbuster movie theaters worldwide."
         }
+      ],
+      "interest_pills": [
+        "movies_streaming"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/921582/000162828026070652/imax-20260930.htm"
@@ -2613,6 +2862,9 @@
           "why_line": "You picked Streaming & Media — Reddit runs one of the internet's largest community platforms."
         }
       ],
+      "interest_pills": [
+        "social_dating_apps"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm"
       ]
@@ -2649,6 +2901,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — Pinterest is a visual discovery and shopping platform."
         }
+      ],
+      "interest_pills": [
+        "social_dating_apps"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1506293/000150629326000153/pins-20260930.htm"
@@ -2687,6 +2942,9 @@
           "why_line": "You picked Streaming & Media — Snap owns Snapchat, one of the biggest visual messaging apps."
         }
       ],
+      "interest_pills": [
+        "social_dating_apps"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1564408/000156440826000067/snap-20260930.htm"
       ]
@@ -2723,6 +2981,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — Eli Lilly makes blockbuster diabetes and weight-loss medicines."
         }
+      ],
+      "interest_pills": [
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
@@ -2761,6 +3022,9 @@
           "why_line": "You picked Health & Wellness — Novo Nordisk makes Ozempic and Wegovy for diabetes and obesity."
         }
       ],
+      "interest_pills": [
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/353278/000162828026069805/caq32026.htm"
       ]
@@ -2797,6 +3061,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — Johnson & Johnson makes major prescription drugs and medical devices."
         }
+      ],
+      "interest_pills": [
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
@@ -2835,6 +3102,9 @@
           "why_line": "You picked Health & Wellness — UnitedHealth is the biggest U.S. health insurer and care network."
         }
       ],
+      "interest_pills": [
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
       ]
@@ -2871,6 +3141,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — Intuitive Surgical builds the da Vinci robotic surgery systems."
         }
+      ],
+      "interest_pills": [
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm"
@@ -2909,6 +3182,10 @@
           "why_line": "You picked Health & Wellness — DexCom makes wearable glucose sensors that connect to phones."
         }
       ],
+      "interest_pills": [
+        "wearables_trackers",
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000195/dxcm-20260930.htm"
       ]
@@ -2945,6 +3222,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — CVS Health runs CVS pharmacies and Aetna health insurance."
         }
+      ],
+      "interest_pills": [
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/64803/000006480326000108/cvs-20260930.htm"
@@ -2983,6 +3263,9 @@
           "why_line": "You picked Health & Wellness — Hims & Hers offers online doctor visits and home-delivered treatments."
         }
       ],
+      "interest_pills": [
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm"
       ]
@@ -3019,6 +3302,10 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — Logitech makes mice, keyboards, headsets, and racing wheels used by gamers and streamers."
         }
+      ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "esports_gear"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000063/logi-20260930.htm"
@@ -3057,6 +3344,10 @@
           "why_line": "You picked Gaming — Corsair builds PC gaming parts, peripherals, and Elgato streaming gear."
         }
       ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "esports_gear"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1743759/000119312526449777/crsr-20260930.htm"
       ]
@@ -3093,6 +3384,9 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — Hasbro owns Magic: The Gathering, Dungeons & Dragons, and classic tabletop games."
         }
+      ],
+      "interest_pills": [
+        "board_games_toys"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/46080/000004608026000065/has-20260927.htm"
@@ -3131,6 +3425,9 @@
           "why_line": "You picked Gaming — Mattel owns UNO and turns its classic toy brands into games and entertainment."
         }
       ],
+      "interest_pills": [
+        "board_games_toys"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/63276/000162828026071218/mat-20260930.htm"
       ]
@@ -3167,6 +3464,10 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — Sea owns Garena, the mobile game publisher behind global hit Free Fire."
         }
+      ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "mobile_roblox"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1703399/000119312526455420/d17880dex991.htm"
@@ -3205,6 +3506,9 @@
           "why_line": "You picked Gaming — DraftKings is one of the largest online sports betting and fantasy gaming apps in North America."
         }
       ],
+      "interest_pills": [
+        "pro_sports_leagues"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1883685/000188368526000041/dkng-20260930.htm"
       ]
@@ -3241,6 +3545,11 @@
           "interest": "gaming",
           "why_line": "You picked Gaming — GameStop is the well-known video game, console, and collectibles retailer."
         }
+      ],
+      "interest_pills": [
+        "console_pc_gaming",
+        "esports_gear",
+        "board_games_toys"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm"
@@ -3279,6 +3588,9 @@
           "why_line": "You picked Gaming — AppLovin powers the ad and user-growth software behind thousands of mobile games."
         }
       ],
+      "interest_pills": [
+        "mobile_roblox"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm"
       ]
@@ -3315,6 +3627,9 @@
           "interest": "travel",
           "why_line": "You picked Travel — American Airlines flies one of the largest route networks in the US and abroad."
         }
+      ],
+      "interest_pills": [
+        "airlines_flights"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/6201/000000620126000065/aal-20260930.htm"
@@ -3353,6 +3668,9 @@
           "why_line": "You picked Travel — United Airlines connects major US hubs to destinations across the globe."
         }
       ],
+      "interest_pills": [
+        "airlines_flights"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm"
       ]
@@ -3389,6 +3707,9 @@
           "interest": "travel",
           "why_line": "You picked Travel — Carnival is the world's largest cruise operator across nine vacation brands."
         }
+      ],
+      "interest_pills": [
+        "cruises_resorts"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/815097/000081509726000107/ccl-20260831.htm"
@@ -3427,6 +3748,9 @@
           "why_line": "You picked Travel — Royal Caribbean runs some of the world's biggest cruise ships and private island resorts."
         }
       ],
+      "interest_pills": [
+        "cruises_resorts"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/884887/000088488726000044/rcl-20260930.htm"
       ]
@@ -3463,6 +3787,9 @@
           "interest": "travel",
           "why_line": "You picked Travel — Norwegian Cruise Line runs ocean and luxury cruises around the world."
         }
+      ],
+      "interest_pills": [
+        "cruises_resorts"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1513761/000110465926120217/nclh-20260930x10q.htm"
@@ -3501,6 +3828,9 @@
           "why_line": "You picked Travel — Hyatt runs upscale hotels and resorts in major cities and vacation spots worldwide."
         }
       ],
+      "interest_pills": [
+        "hotels_stays"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1468174/000146817426000034/h-20260930.htm"
       ]
@@ -3537,6 +3867,9 @@
           "interest": "travel",
           "why_line": "You picked Travel — Lyft is one of North America's most used apps for airport rides and getting around town."
         }
+      ],
+      "interest_pills": [
+        "hotels_stays"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1759509/000162828026071225/lyft-20260930.htm"
@@ -3575,6 +3908,10 @@
           "why_line": "You picked Travel — Tripadvisor helps travelers read reviews and book tours and activities through Viator."
         }
       ],
+      "interest_pills": [
+        "airlines_flights",
+        "hotels_stays"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1526520/000119312526448566/trip-20260930.htm"
       ]
@@ -3611,6 +3948,9 @@
           "interest": "music",
           "why_line": "You picked Music — Sonos builds wireless home speakers, soundbars, and headphones for music lovers."
         }
+      ],
+      "interest_pills": [
+        "headphones_audio"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1314727/000131472726000086/sono-20260627.htm"
@@ -3649,6 +3989,9 @@
           "why_line": "You picked Music — Dolby Atmos powers spatial audio on streaming apps, headphones, speakers, and car stereos."
         }
       ],
+      "interest_pills": [
+        "headphones_audio"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1308547/000130854726000013/dlb-20260626.htm"
       ]
@@ -3685,6 +4028,9 @@
           "interest": "music",
           "why_line": "You picked Music — Cirrus Logic makes the audio chips inside millions of smartphones and laptops."
         }
+      ],
+      "interest_pills": [
+        "headphones_audio"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/772406/000077240626000054/crus-20260926.htm"
@@ -3723,6 +4069,9 @@
           "why_line": "You picked Music — Koss has been designing iconic everyday and studio headphones since 1958."
         }
       ],
+      "interest_pills": [
+        "headphones_audio"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/56701/000005670126000048/koss-20260930x10q.htm"
       ]
@@ -3759,6 +4108,9 @@
           "interest": "music",
           "why_line": "You picked Music — Tencent Music operates China's biggest music streaming and audio apps."
         }
+      ],
+      "interest_pills": [
+        "streaming_music"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1744676/000095010326017589/dp256931_ex9901.htm"
@@ -3797,6 +4149,9 @@
           "why_line": "You picked Music — Reservoir Media owns and manages music copyrights and song catalogs played worldwide."
         }
       ],
+      "interest_pills": [
+        "streaming_music"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1824403/000110465926122663/rsvr-20260930x10q.htm"
       ]
@@ -3833,6 +4188,9 @@
           "interest": "music",
           "why_line": "You picked Music — MSG Entertainment runs iconic concert venues including Madison Square Garden and Radio City."
         }
+      ],
+      "interest_pills": [
+        "concerts_live"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1952073/000162828026070156/msge-20260930.htm"
@@ -3871,6 +4229,9 @@
           "why_line": "You picked Music — StubHub is a go-to marketplace for buying and selling concert and live-event tickets."
         }
       ],
+      "interest_pills": [
+        "concerts_live"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1337634/000162828026072878/stub-20260930.htm"
       ]
@@ -3907,6 +4268,10 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — Honda builds everyday staples like the Civic, Accord, CR-V, and motorcycles."
         }
+      ],
+      "interest_pills": [
+        "electric_vehicles",
+        "classic_sports_cars"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/715153/000119312526454310/d164844d6k.htm"
@@ -3945,6 +4310,9 @@
           "why_line": "You picked Automobile — Stellantis owns major car and truck brands including Jeep, Ram, Dodge, and Fiat."
         }
       ],
+      "interest_pills": [
+        "electric_vehicles"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1605484/000160548426000092/stellantisnvq32026interimr.htm"
       ]
@@ -3981,6 +4349,9 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — Harley-Davidson is America's most recognizable motorcycle maker."
         }
+      ],
+      "interest_pills": [
+        "classic_sports_cars"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/793952/000079395226000070/hog-20260930.htm"
@@ -4019,6 +4390,9 @@
           "why_line": "You picked Automobile — AutoZone runs thousands of auto-parts stores keeping everyday cars on the road."
         }
       ],
+      "interest_pills": [
+        "auto_parts_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/866787/000110465926073525/azo-20260509x10q.htm"
       ]
@@ -4055,6 +4429,9 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — O'Reilly Auto Parts supplies replacement parts to drivers and local mechanics nationwide."
         }
+      ],
+      "interest_pills": [
+        "auto_parts_diy"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/898173/000089817326000053/orly-20260930x10q.htm"
@@ -4093,6 +4470,9 @@
           "why_line": "You picked Automobile — Goodyear makes tires for millions of cars, trucks, and SUVs worldwide."
         }
       ],
+      "interest_pills": [
+        "auto_parts_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm"
       ]
@@ -4129,6 +4509,9 @@
           "interest": "automobile",
           "why_line": "You picked Automobile — Carvana lets shoppers buy and sell used cars online with home delivery."
         }
+      ],
+      "interest_pills": [
+        "classic_sports_cars"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1690820/000169082026000067/cvna-20260930.htm"
@@ -4167,6 +4550,9 @@
           "why_line": "You picked Automobile — CarMax is America's largest no-haggle used-car retailer."
         }
       ],
+      "interest_pills": [
+        "classic_sports_cars"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000104/kmx-20260831.htm"
       ]
@@ -4203,6 +4589,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Celsius makes popular sugar-free energy drinks sold in stores and gyms nationwide."
         }
+      ],
+      "interest_pills": [
+        "energy_cold_drinks"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1341766/000134176626000062/celh-20260930.htm"
@@ -4241,6 +4630,10 @@
           "why_line": "You picked Food & Drink — Keurig Dr Pepper owns Dr Pepper, Snapple, Canada Dry, and Keurig coffee."
         }
       ],
+      "interest_pills": [
+        "coffee_cafes",
+        "energy_cold_drinks"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000066/kdp-20260930.htm"
       ]
@@ -4277,6 +4670,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Domino's is the world's largest pizza delivery and carryout chain."
         }
+      ],
+      "interest_pills": [
+        "fast_casual_dining"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1286681/000128668126000040/dpz-20260906.htm"
@@ -4315,6 +4711,9 @@
           "why_line": "You picked Food & Drink — Yum! Brands owns Taco Bell, KFC, and Pizza Hut worldwide."
         }
       ],
+      "interest_pills": [
+        "fast_casual_dining"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm"
       ]
@@ -4351,6 +4750,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — CAVA is a fast-growing Mediterranean bowl and pita restaurant chain."
         }
+      ],
+      "interest_pills": [
+        "fast_casual_dining"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1639438/000162828026070344/cava-20261004.htm"
@@ -4389,6 +4791,9 @@
           "why_line": "You picked Food & Drink — Shake Shack is known for its smash burgers, crinkle-cut fries, and milkshakes."
         }
       ],
+      "interest_pills": [
+        "fast_casual_dining"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1620533/000162053326000041/shak-20260930.htm"
       ]
@@ -4425,6 +4830,9 @@
           "interest": "food_drink",
           "why_line": "You picked Food & Drink — Wingstop is the fast-growing chicken wing chain built around digital takeout and delivery."
         }
+      ],
+      "interest_pills": [
+        "fast_casual_dining"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1636222/000162828026067883/wing-20260926.htm"
@@ -4463,6 +4871,9 @@
           "why_line": "You picked Food & Drink — DoorDash is America's most used app for restaurant and grocery delivery."
         }
       ],
+      "interest_pills": [
+        "fast_casual_dining"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000070/dash-20260930.htm"
       ]
@@ -4499,6 +4910,10 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — Qualcomm builds Snapdragon chips and 5G tech powering phones, PCs, and smart cars."
         }
+      ],
+      "interest_pills": [
+        "ai_chips",
+        "smartphones_gadgets"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/804328/000080432826000086/qcom-20260628.htm"
@@ -4537,6 +4952,9 @@
           "why_line": "You picked Tech & AI — Intel designs PC and server processors and runs major chip factories in the US."
         }
       ],
+      "interest_pills": [
+        "ai_chips"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
       ]
@@ -4573,6 +4991,10 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — Dell builds AI data-center servers alongside everyday PCs and monitors."
         }
+      ],
+      "interest_pills": [
+        "ai_chips",
+        "cloud_cybersecurity"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm"
@@ -4611,6 +5033,9 @@
           "why_line": "You picked Tech & AI — Shopify powers the online storefronts and checkout behind millions of brands."
         }
       ],
+      "interest_pills": [
+        "cloud_cybersecurity"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm"
       ]
@@ -4647,6 +5072,10 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — Intuit makes everyday financial software including TurboTax, QuickBooks, and Credit Karma."
         }
+      ],
+      "interest_pills": [
+        "cloud_cybersecurity",
+        "money_fintech"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/intu-20261031.htm"
@@ -4685,6 +5114,9 @@
           "why_line": "You picked Tech & AI — CrowdStrike builds AI-powered cybersecurity software protecting businesses worldwide."
         }
       ],
+      "interest_pills": [
+        "cloud_cybersecurity"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm"
       ]
@@ -4721,6 +5153,9 @@
           "interest": "tech_ai",
           "why_line": "You picked Tech & AI — PayPal owns PayPal checkout and Venmo for online shopping and peer-to-peer payments."
         }
+      ],
+      "interest_pills": [
+        "money_fintech"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm"
@@ -4759,6 +5194,9 @@
           "why_line": "You picked Tech & AI — Block owns Cash App and the Square payment readers used at local cafes and shops."
         }
       ],
+      "interest_pills": [
+        "money_fintech"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm"
       ]
@@ -4795,6 +5233,9 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Lowe's is one of America's biggest home improvement and appliance stores."
         }
+      ],
+      "interest_pills": [
+        "home_diy"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/60667/000006066726000130/low-20261030.htm"
@@ -4833,6 +5274,9 @@
           "why_line": "You picked Retail & Apparel — Kroger operates one of America's largest supermarket networks."
         }
       ],
+      "interest_pills": [
+        "home_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/56873/000110465926136547/kr-20261107x10q.htm"
       ]
@@ -4869,6 +5313,10 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Best Buy is the go-to big-box store for TVs, laptops, phones, and appliances."
         }
+      ],
+      "interest_pills": [
+        "smartphones_gadgets",
+        "home_diy"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/764478/000076447826000049/bby-20261031.htm"
@@ -4907,6 +5355,9 @@
           "why_line": "You picked Retail & Apparel — Ross Dress for Less is one of America's largest off-price clothing and home chains."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/745732/000074573226000041/rost-20260801.htm"
       ]
@@ -4943,6 +5394,9 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Abercrombie & Fitch owns both Abercrombie and Hollister clothing stores."
         }
+      ],
+      "interest_pills": [
+        "everyday_fashion"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000058/anf-20261031.htm"
@@ -4981,6 +5435,9 @@
           "why_line": "You picked Retail & Apparel — Levi's is the iconic denim and jeans brand worn around the world."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/94845/000009484526000047/lvis-20260830.htm"
       ]
@@ -5017,6 +5474,9 @@
           "interest": "retail_apparel",
           "why_line": "You picked Retail & Apparel — Crocs makes the recognizable foam clogs, sandals, and Jibbitz charms."
         }
+      ],
+      "interest_pills": [
+        "sneakers_streetwear"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1334036/000133403626000060/crox-20260930.htm"
@@ -5055,6 +5515,10 @@
           "why_line": "You picked Retail & Apparel — Etsy is the online marketplace for handmade, vintage, and custom-made goods."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion",
+        "home_diy"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000092/etsy-20260930.htm"
       ]
@@ -5091,6 +5555,10 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Amer Sports owns Arc'teryx, Salomon, and Wilson sports gear."
         }
+      ],
+      "interest_pills": [
+        "running_gym",
+        "outdoor_camping"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1988894/000198889426000094/pressreleaseq32026.htm"
@@ -5129,6 +5597,10 @@
           "why_line": "You picked Sports & Fitness — Under Armour makes performance workout clothes, cleats, and athletic shoes."
         }
       ],
+      "interest_pills": [
+        "sneakers_streetwear",
+        "running_gym"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000163/ua-20260930.htm"
       ]
@@ -5165,6 +5637,9 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Columbia makes outdoor jackets, hiking gear, and winter boots."
         }
+      ],
+      "interest_pills": [
+        "outdoor_camping"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1050797/000105079726000162/colm-20260930.htm"
@@ -5203,6 +5678,10 @@
           "why_line": "You picked Sports & Fitness — VF Corp owns The North Face, Vans, and Timberland."
         }
       ],
+      "interest_pills": [
+        "everyday_fashion",
+        "outdoor_camping"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/103379/000010337926000135/vfc-20260926.htm"
       ]
@@ -5239,6 +5718,10 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Garmin builds GPS running watches, cycling computers, and outdoor trackers."
         }
+      ],
+      "interest_pills": [
+        "outdoor_camping",
+        "wearables_trackers"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1121788/000119312526435070/grmn-20260926.htm"
@@ -5277,6 +5760,9 @@
           "why_line": "You picked Sports & Fitness — YETI makes insulated water bottles, tumblers, and rugged outdoor coolers."
         }
       ],
+      "interest_pills": [
+        "outdoor_camping"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/yeti-20261003.htm"
       ]
@@ -5313,6 +5799,9 @@
           "interest": "sports_fitness",
           "why_line": "You picked Sports & Fitness — Acushnet owns Titleist golf balls and clubs plus FootJoy golf shoes."
         }
+      ],
+      "interest_pills": [
+        "pro_sports_leagues"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1672013/000167201326000181/golf-20260930.htm"
@@ -5351,6 +5840,9 @@
           "why_line": "You picked Sports & Fitness — Life Time runs upscale athletic clubs with pools, gyms, and pickleball courts."
         }
       ],
+      "interest_pills": [
+        "running_gym"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1869198/000186919826000055/lth-20260930.htm"
       ]
@@ -5387,6 +5879,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — T-Mobile provides the 5G phone and home internet networks people stream on."
         }
+      ],
+      "interest_pills": [
+        "smartphones_gadgets"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000129/tmus-20260930.htm"
@@ -5425,6 +5920,9 @@
           "why_line": "You picked Streaming & Media — Verizon supplies wireless 5G and Fios fiber internet for streaming and media."
         }
       ],
+      "interest_pills": [
+        "smartphones_gadgets"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm"
       ]
@@ -5461,6 +5959,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — The New York Times owns digital news plus Wordle, Cooking, and The Athletic."
         }
+      ],
+      "interest_pills": [
+        "news_podcasts"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/71691/000007169126000041/nyt-20260930.htm"
@@ -5499,6 +6000,9 @@
           "why_line": "You picked Streaming & Media — Cinemark runs hundreds of movie theaters across the US and Latin America."
         }
       ],
+      "interest_pills": [
+        "movies_streaming"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1385280/000119312526199037/cnk-20260331.htm"
       ]
@@ -5535,6 +6039,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — Formula One Group owns the global Formula 1 racing and broadcast franchise."
         }
+      ],
+      "interest_pills": [
+        "pro_sports_leagues"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1560385/000110465926123344/lmca-20260930x10q.htm"
@@ -5573,6 +6080,9 @@
           "why_line": "You picked Streaming & Media — The Trade Desk powers digital ad buying across ad-supported streaming TV."
         }
       ],
+      "interest_pills": [
+        "movies_streaming"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1671933/000167193326000116/ttd-20260930.htm"
       ]
@@ -5609,6 +6119,9 @@
           "interest": "streaming_media",
           "why_line": "You picked Streaming & Media — Match Group owns Tinder, Hinge, and several major dating apps."
         }
+      ],
+      "interest_pills": [
+        "social_dating_apps"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/891103/000089110326000163/mtch-20260930.htm"
@@ -5647,6 +6160,9 @@
           "why_line": "You picked Streaming & Media — Duolingo is the gamified app millions use daily to learn languages, math, and music."
         }
       ],
+      "interest_pills": [
+        "learning_languages"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1562088/000162828026069692/duol-20260930.htm"
       ]
@@ -5683,6 +6199,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — Abbott makes FreeStyle Libre glucose monitors, medical devices, and Pedialyte."
         }
+      ],
+      "interest_pills": [
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/abt-20260930.htm"
@@ -5721,6 +6240,9 @@
           "why_line": "You picked Health & Wellness — Align Technology makes Invisalign clear aligners and 3D dental scanners."
         }
       ],
+      "interest_pills": [
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/algn-20260930.htm"
       ]
@@ -5757,6 +6279,10 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — Insulet makes the wearable, tubeless Omnipod insulin pump for diabetes care."
         }
+      ],
+      "interest_pills": [
+        "wearables_trackers",
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000192/podd-20260930.htm"
@@ -5795,6 +6321,9 @@
           "why_line": "You picked Health & Wellness — Pfizer develops prescription medicines and vaccines used around the world."
         }
       ],
+      "interest_pills": [
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
       ]
@@ -5831,6 +6360,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — Haleon owns everyday health staples like Advil, Sensodyne, Centrum, and Tums."
         }
+      ],
+      "interest_pills": [
+        "health_wellness_care"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1900304/000165495426009194/q32026pressreleasevf.pdf"
@@ -5869,6 +6401,10 @@
           "why_line": "You picked Health & Wellness — Procter & Gamble owns everyday staples like Crest, Oral-B, Gillette, and Vicks."
         }
       ],
+      "interest_pills": [
+        "beauty_skincare",
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/80424/000008042426000256/pg-20260930.htm"
       ]
@@ -5906,6 +6442,10 @@
           "why_line": "You picked Health & Wellness — Colgate-Palmolive leads global oral care and owns Hill's Pet Nutrition."
         }
       ],
+      "interest_pills": [
+        "beauty_skincare",
+        "health_wellness_care"
+      ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
       ]
@@ -5942,6 +6482,9 @@
           "interest": "health_wellness",
           "why_line": "You picked Health & Wellness — e.l.f. Beauty makes viral, affordable skincare and cosmetics."
         }
+      ],
+      "interest_pills": [
+        "beauty_skincare"
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1600033/000160003326000050/elf-20260930.htm"
