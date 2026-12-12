@@ -123,6 +123,11 @@ def init_db() -> None:
     `barcode_cache` and `discover_finnhub_cache` are added by `create_all`
     on a fresh file and on a database that already has users, swipes,
     matches, alerts, and cached companies. Existing rows are left alone.
+
+    Account columns on `users`, plus `user_sessions`, `friendships`, and
+    `direct_messages`, are added the same way. An older users table gains
+    nullable handle, display name, and password hash columns, and
+    share_activity defaulting to false. Existing rows are not rewritten.
     """
     # Import models so they register on Base before create_all.
     from app import models  # noqa: F401
@@ -133,6 +138,8 @@ def init_db() -> None:
     _add_missing_company_columns()
     _add_missing_sec_filing_columns()
     _add_missing_like_columns()
+    _add_missing_user_columns()
+    _ensure_users_handle_unique_index()
 
 
 # Columns added after the first release. create_all does not alter an existing table.
@@ -205,6 +212,73 @@ def _add_missing_like_columns() -> None:
     _add_missing_columns("likes", _MISSING_LIKE_COLUMNS)
 
 
+# Columns added for claimed accounts. create_all does not alter an existing users table.
+# share_activity defaults off so anonymous rows stay private.
+_MISSING_USER_COLUMNS = (
+    ("handle", "TEXT"),
+    ("display_name", "TEXT"),
+    ("password_hash", "TEXT"),
+    ("share_activity", "BOOLEAN"),
+)
+
+
+def _add_missing_user_columns() -> None:
+    """Add account columns on a users table created before handles existed.
+
+    Existing rows keep their id. handle and password_hash stay NULL, and
+    share_activity is filled with false, so anonymous users keep working.
+    """
+    _add_missing_columns("users", _MISSING_USER_COLUMNS)
+
+
+def _handle_already_unique(inspector) -> bool:
+    """True when handle already has a unique index or a unique constraint."""
+    try:
+        indexes = inspector.get_indexes("users")
+    except Exception:
+        indexes = []
+    for index in indexes:
+        if index.get("unique") and (index.get("column_names") or []) == ["handle"]:
+            return True
+    try:
+        constraints = inspector.get_unique_constraints("users")
+    except Exception:
+        constraints = []
+    for constraint in constraints:
+        if (constraint.get("column_names") or []) == ["handle"]:
+            return True
+    return False
+
+
+def _ensure_users_handle_unique_index() -> None:
+    """Unique index on handle. Multiple NULL handles stay allowed.
+
+    A database created by create_all already has the unique constraint.
+    A database upgraded from an older users table needs the index added.
+    The same SQL runs on SQLite and PostgreSQL.
+    """
+    if ENGINE is None:
+        return
+    inspector = inspect(ENGINE)
+    if not inspector.has_table("users"):
+        return
+    present = {column["name"] for column in inspector.get_columns("users")}
+    if "handle" not in present:
+        return
+    if _handle_already_unique(inspector):
+        return
+    try:
+        with ENGINE.begin() as conn:
+            conn.exec_driver_sql(
+                "CREATE UNIQUE INDEX IF NOT EXISTS uq_users_handle ON users (handle)"
+            )
+    except Exception as exc:
+        message = str(exc).lower()
+        if "already exists" in message or "duplicate" in message:
+            return
+        raise
+
+
 _IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _DDL_TYPES = frozenset(
     {
@@ -238,6 +312,12 @@ def _column_ddl(name: str, column_type: str, dialect_name: str) -> str:
         if column_type != "BOOLEAN":
             raise RuntimeError("invalid column type")
         literal = "TRUE" if dialect_name == "postgresql" else "1"
+        return f"BOOLEAN NOT NULL DEFAULT {literal}"
+    # Opt-in. SQLite stores 0. PostgreSQL stores FALSE. Existing users stay private.
+    if name == "share_activity":
+        if column_type != "BOOLEAN":
+            raise RuntimeError("invalid column type")
+        literal = "FALSE" if dialect_name == "postgresql" else "0"
         return f"BOOLEAN NOT NULL DEFAULT {literal}"
     ddl = _ddl_type(column_type, dialect_name)
     if ddl not in _DDL_TYPES:

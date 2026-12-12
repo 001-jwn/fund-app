@@ -239,6 +239,20 @@ def test_openapi_documents_400_and_405_with_the_api_error_model(client):
         ("/notifications/register", "post"): "NotificationRegisterOut",
         ("/notifications/preferences", "get"): "NotificationPreferencesOut",
         ("/notifications/preferences", "put"): "NotificationPreferencesOut",
+        ("/social/register", "post"): "SocialSessionOut",
+        ("/social/login", "post"): "SocialSessionOut",
+        ("/social/logout", "post"): "SocialOkOut",
+        ("/social/me", "get"): "SocialProfileOut",
+        ("/social/me", "put"): "SocialProfileOut",
+        ("/users/search", "get"): "UserSearchOut",
+        ("/friends/request", "post"): "FriendRequestOut",
+        ("/friends/accept", "post"): "FriendRequestOut",
+        ("/friends/decline", "post"): "SocialOkOut",
+        ("/friends", "get"): "FriendsOut",
+        ("/social/feed", "get"): "ActivityFeedOut",
+        ("/social/share/stock/{ticker}", "get"): "StockShareOut",
+        ("/social/messages", "get"): "DirectMessagesOut",
+        ("/social/messages", "post"): "DirectMessageCreatedOut",
     }
     returns_400 = {
         ("/onboarding", "post"),
@@ -249,6 +263,11 @@ def test_openapi_documents_400_and_405_with_the_api_error_model(client):
         ("/discover/barcode/{code}", "get"),
         ("/notifications/register", "post"),
         ("/notifications/preferences", "put"),
+        ("/social/register", "post"),
+        ("/friends/request", "post"),
+        ("/friends/accept", "post"),
+        ("/friends/decline", "post"),
+        ("/social/messages", "post"),
     }
     seen = set()
     for path, methods in schema["paths"].items():

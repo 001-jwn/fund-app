@@ -22,7 +22,18 @@ from app import db as dbmod
 from app.db import configure_engine, init_db
 from app.errors import DATA_UNAVAILABLE, UnhandledErrorMiddleware, register_exception_handlers
 from app.models import Company
-from app.routers import alerts, cards, collections, discover, matches, notifications, onboarding, swipes, updates
+from app.routers import (
+    alerts,
+    cards,
+    collections,
+    discover,
+    matches,
+    notifications,
+    onboarding,
+    social,
+    swipes,
+    updates,
+)
 from app.schemas import API_SERVER_RESPONSES, ApiErrorOut, HealthOut
 from app.services.live import start_refresher, stop_refresher
 from app.services.scheduler import background_refresh_enabled, start_scheduler, stop_scheduler
@@ -68,7 +79,8 @@ def create_app() -> FastAPI:
     # last. It then wraps UnhandledErrorMiddleware and can stamp CORS headers
     # onto the 500 JSON.
     app.add_middleware(UnhandledErrorMiddleware)
-    # No cookies or auth, so credentials stay off and "*" is a valid default.
+    # Sessions use the Authorization header, not cookies, so credentials stay
+    # off and "*" is a valid default.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allowed_origins(),
@@ -85,6 +97,7 @@ def create_app() -> FastAPI:
     app.include_router(collections.router)
     app.include_router(discover.router)
     app.include_router(notifications.router)
+    app.include_router(social.router)
 
     @app.get("/health", response_model=HealthOut, responses={503: {"model": ApiErrorOut}, **API_SERVER_RESPONSES})
     def health() -> HealthOut:

@@ -319,3 +319,198 @@ API_NOTIFICATION_RESPONSES = {
     400: {"model": ApiErrorOut},
     **API_ERROR_RESPONSES,
 }
+
+
+# Milestone 8 social layer. 401, 403, and 409 stay on the agreed error body.
+API_SOCIAL_WRITE_RESPONSES = {
+    400: {"model": ApiErrorOut},
+    401: {"model": ApiErrorOut},
+    403: {"model": ApiErrorOut},
+    404: {"model": ApiErrorOut},
+    405: {"model": ApiErrorOut},
+    409: {"model": ApiErrorOut},
+    422: {"model": ApiErrorOut},
+    500: {"model": ApiErrorOut},
+}
+API_SOCIAL_READ_RESPONSES = {
+    401: {"model": ApiErrorOut},
+    403: {"model": ApiErrorOut},
+    404: {"model": ApiErrorOut},
+    405: {"model": ApiErrorOut},
+    409: {"model": ApiErrorOut},
+    422: {"model": ApiErrorOut},
+    500: {"model": ApiErrorOut},
+}
+API_SOCIAL_PUBLIC_RESPONSES = {
+    404: {"model": ApiErrorOut},
+    405: {"model": ApiErrorOut},
+    422: {"model": ApiErrorOut},
+    500: {"model": ApiErrorOut},
+}
+
+
+class SocialProfileOut(BaseModel):
+    user_id: str
+    handle: str
+    display_name: str
+    share_activity: bool
+    created_at: str
+
+
+class SocialSessionOut(BaseModel):
+    session_token: str
+    profile: SocialProfileOut
+
+
+class SocialOkOut(BaseModel):
+    ok: bool
+
+
+class RegisterIn(BaseModel):
+    handle: str
+    password: str
+    display_name: str | None = None
+    user_id: str | None = None
+
+
+class LoginIn(BaseModel):
+    handle: str
+    password: str
+
+
+class ProfileUpdateIn(BaseModel):
+    display_name: str | None = None
+    share_activity: bool | None = None
+
+
+class UserSearchHitOut(BaseModel):
+    user_id: str
+    handle: str
+    display_name: str
+    friendship_status: Literal["none", "pending_outgoing", "pending_incoming", "friends"]
+
+
+class UserSearchOut(BaseModel):
+    users: list[UserSearchHitOut]
+
+
+class FriendRequestIn(BaseModel):
+    handle: str | None = None
+    target_user_id: str | None = None
+
+
+class FriendResolveIn(BaseModel):
+    request_id: int | None = None
+    handle: str | None = None
+
+
+class FriendshipOut(BaseModel):
+    request_id: int
+    id: int
+    status: Literal["pending", "accepted"]
+    user_id: str
+    handle: str
+    display_name: str
+    direction: Literal["incoming", "outgoing"]
+    created_at: str
+
+
+class FriendRequestOut(BaseModel):
+    ok: bool
+    friendship: FriendshipOut
+
+
+class FriendEntryOut(BaseModel):
+    request_id: int
+    user_id: str
+    handle: str
+    display_name: str
+    share_activity: bool
+    since: str
+
+
+class FriendsOut(BaseModel):
+    friends: list[FriendEntryOut]
+    incoming_requests: list[FriendEntryOut]
+    outgoing_requests: list[FriendEntryOut]
+
+
+class FeedItemOut(BaseModel):
+    id: str
+    actor_user_id: str
+    actor_handle: str
+    actor_display_name: str
+    kind: Literal["liked_stock"]
+    ticker: str
+    company_name: str
+    short_name: str | None = None
+    logo_url: str | None = None
+    current_price: float | None = None
+    price_change_percent: float | None = None
+    created_at: str
+
+
+class ActivityFeedOut(BaseModel):
+    items: list[FeedItemOut]
+
+
+class StockShareOut(BaseModel):
+    ticker: str
+    company_name: str
+    short_name: str | None = None
+    logo_url: str | None = None
+    short_description: str | None = None
+    current_price: float | None = None
+    price_change_percent: float | None = None
+    price_available: bool
+    interest: str | None = None
+    is_curated: bool
+    share_url_path: str
+
+
+class StockPreviewOut(BaseModel):
+    ticker: str
+    company_name: str
+    short_name: str | None = None
+    logo_url: str | None = None
+    current_price: float | None = None
+    price_change_percent: float | None = None
+
+
+class DirectMessageOut(BaseModel):
+    id: int
+    sender_user_id: str
+    sender_handle: str | None = None
+    recipient_user_id: str
+    recipient_handle: str | None = None
+    body: str | None = None
+    ticker: str | None = None
+    stock_preview: StockPreviewOut | None = None
+    created_at: str
+    read_at: str | None = None
+
+
+class MessageThreadOut(BaseModel):
+    peer_user_id: str
+    peer_handle: str | None = None
+    peer_display_name: str | None = None
+    last_message: DirectMessageOut | None = None
+    unread_count: int
+
+
+class DirectMessagesOut(BaseModel):
+    """Either a thread list or one thread. The unused key is omitted."""
+
+    threads: list[MessageThreadOut] | None = None
+    messages: list[DirectMessageOut] | None = None
+
+
+class DirectMessageCreatedOut(BaseModel):
+    message: DirectMessageOut
+
+
+class MessageIn(BaseModel):
+    recipient_user_id: str | None = None
+    recipient_handle: str | None = None
+    body: str | None = None
+    ticker: str | None = None
