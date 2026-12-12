@@ -364,47 +364,183 @@ button.sidebar-backdrop {
   color: var(--text);
 }
 
-.interest-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 8px 0 16px;
-}
-
-.interest {
-  position: relative;
+.pill-picker-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  margin: 0;
-  padding: 12px 14px;
-  border: 2px solid var(--card-border);
+  margin: 4px 0 8px;
+}
+
+.pill-count {
+  display: inline-flex;
+  align-items: center;
   border-radius: 999px;
+  background: var(--like);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 4px 10px;
+}
+
+.pill-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.pill-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
   background: var(--card);
   color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  cursor: pointer;
 }
 
-.interest input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.interest:has(input:focus-visible) {
+.pill-search input:focus-visible,
+.pill-chip:focus-visible,
+.theme-chip:focus-visible,
+.pill-search-clear:focus-visible {
   outline: 2px solid var(--active-tab);
   outline-offset: 2px;
+}
+
+button.pill-search-clear {
+  flex: none;
+  background: transparent;
+  border: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 4px;
+}
+
+.pill-groups {
+  max-height: min(68vh, 640px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.pill-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+
+.pill-group-head h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.pill-group-count {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pill-group-head button.texty {
+  flex: none;
+  margin: 0;
+  padding: 4px 0;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.pill-wrap,
+.theme-scroller {
+  display: flex;
+  gap: 8px;
+}
+
+.pill-wrap {
+  flex-wrap: wrap;
+}
+
+.theme-scroller {
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: thin;
+}
+
+.pill-chip,
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 8px 12px;
+}
+
+.theme-chip,
+.theme-scroller > .pill-chip {
+  flex: none;
+}
+
+.pill-chip.on,
+.theme-chip.on {
+  border: 2px solid var(--like);
+  background: var(--money-bg);
+  padding: 7px 11px;
+}
+
+.pill-stock {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill-chip.on .pill-stock {
+  color: var(--secondary);
+}
+
+.pill-empty {
+  color: var(--secondary);
+  margin: 8px 0;
+}
+
+.pill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--canvas);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 3px 8px;
+}
+
+.pill-badges.compact .pill-badge {
+  font-size: 11px;
+  padding: 2px 6px;
 }
 
 .banner,

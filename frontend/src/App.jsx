@@ -14,6 +14,7 @@ import { BrokerOpenLink, BrokerPicker } from "./BrokerControls";
 import { BROKER_STORAGE_KEY, normalizeBrokerId } from "./brokers";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
+import InterestPillPicker from "./InterestPillPicker";
 import { collectionsAfterFailure } from "./collectionsView";
 import { newsViewModel } from "./newsView";
 import UpdatesFeed from "./UpdatesFeed";
@@ -23,15 +24,18 @@ import {
   getCards,
   getCollections,
   getHealth,
+  getInterestPills,
   getMatches,
   getSessionToken,
   getShareStock,
   getUpdates,
+  getUserInterests,
   likeCompany,
   markAlertsSeen,
   onboard,
   socialMe,
   unlikeCompany,
+  updateUserInterests,
 } from "./api";
 import { AccountCard, ShareSheet, SocialScreen } from "./Social";
 import {
@@ -43,13 +47,21 @@ import {
   showLiveDataBanner,
 } from "./cardText";
 import {
+  categoryPillChoices,
+  expandLegacyInterestsToPills,
+  getMatchedPillBadges,
+  groupsOf,
+  interestsForPicker,
+  mergePillCatalog,
+  normalizeInterestSelection,
+} from "./interestPills";
+import {
   CANONICAL_INTERESTS,
   INTERESTS_STORAGE_KEY,
   THEME_STORAGE_KEY,
   categoryGradient,
   categoryKicker,
   filledText,
-  mixHex,
   monogramLetter,
   parseStoredInterests,
   priceChangeColor,
@@ -142,11 +154,24 @@ function NewsBlock({ card }) {
   );
 }
 
-function WhyFooter({ card }) {
+function WhyFooter({ card, catalog, maxBadges = 3, compact = false }) {
   const because = becauseLikedText(card);
+  const badges = getMatchedPillBadges(card, catalog, maxBadges);
+  const overflow = badges.overflow || 0;
   return (
     <div className="why-footer">
       <div className="why-label">Why you're seeing this</div>
+      {badges.length || overflow ? (
+        <div className={compact ? "pill-badges compact" : "pill-badges"}>
+          {badges.map((badge) => (
+            <span key={badge.slug} className="pill-badge">
+              {badge.emoji ? <span aria-hidden="true">{badge.emoji}</span> : null}
+              <span>{badge.label}</span>
+            </span>
+          ))}
+          {overflow > 0 ? <span className="pill-badge">+{overflow}</span> : null}
+        </div>
+      ) : null}
       {card.why_line ? <p className="why-line">{card.why_line}</p> : null}
       {because ? <p className="because">{because}</p> : null}
     </div>
@@ -230,7 +255,16 @@ function SinceLiked({ card, appearance }) {
   );
 }
 
-export function CompanyCard({ card, showNews, showQuarter = true, children, appearance = "day", userInterests = [] }) {
+export function CompanyCard({
+  card,
+  showNews,
+  showQuarter = true,
+  children,
+  appearance = "day",
+  userInterests = [],
+  pillCatalog,
+  compactBadges = false,
+}) {
   const price = priceLine(card);
   const category = primaryCategory(card, userInterests);
   const gradient = categoryGradient(category, appearance);
@@ -277,7 +311,12 @@ export function CompanyCard({ card, showNews, showQuarter = true, children, appe
         {showNews && showQuarter ? (
           <p className="row">{card.quarter_label || "Last quarter: not available"}</p>
         ) : null}
-        <WhyFooter card={card} />
+        <WhyFooter
+          card={card}
+          catalog={pillCatalog}
+          maxBadges={compactBadges ? 2 : 3}
+          compact={compactBadges}
+        />
         {children}
       </div>
     </article>
@@ -315,6 +354,11 @@ export default function App() {
   const [matchesPane, setMatchesPane] = useState("saved");
   const [interestDraft, setInterestDraft] = useState([]);
   const [picked, setPicked] = useState([]);
+  const [pillCatalog, setPillCatalog] = useState(() => mergePillCatalog(null));
+  const [categoryQuery, setCategoryQuery] = useState("");
+  const [categoryGroup, setCategoryGroup] = useState("");
+  const [categoryPill, setCategoryPill] = useState("");
+  const draftDirty = useRef(false);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
   const [updates, setUpdates] = useState([]);
@@ -503,11 +547,28 @@ export default function App() {
   }, [screen, userId, reloadKey]);
 
   useEffect(() => {
+    let cancelled = false;
+    getInterestPills()
+      .then((data) => {
+        if (!cancelled) setPillCatalog(mergePillCatalog(data));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     if (screen !== "categories" || !userId) return undefined;
     let cancelled = false;
     setCollectionsLoading(true);
     setCollectionsError(false);
-    getCollections(userId)
+    const pending = categoryPill
+      ? getCollections({ userId, pill: categoryPill })
+      : categoryGroup
+        ? getCollections({ userId, interest: categoryGroup })
+        : getCollections(userId);
+    pending
       .then((data) => {
         if (!cancelled) setCollections(data);
       })
@@ -523,13 +584,26 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [screen, userId, reloadKey, collectionsReloadKey]);
+  }, [screen, userId, reloadKey, collectionsReloadKey, categoryGroup, categoryPill]);
 
   useEffect(() => {
-    if (screen !== "profile") return undefined;
-    setInterestDraft(userInterests);
-    return undefined;
-  }, [screen, userInterests]);
+    if (screen !== "profile" || !userId) return undefined;
+    draftDirty.current = false;
+    let cancelled = false;
+    setInterestDraft(expandLegacyInterestsToPills(userInterests, pillCatalog));
+    getUserInterests(userId)
+      .then((data) => {
+        if (cancelled || draftDirty.current) return;
+        const next = interestsForPicker(data, pillCatalog);
+        setInterestDraft(next);
+        setUserInterests(next);
+        writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(next));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [screen, userId]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -709,6 +783,10 @@ export default function App() {
     setCollectionsError(false);
     setPicked([]);
     setInterestDraft([]);
+    setCategoryQuery("");
+    setCategoryGroup("");
+    setCategoryPill("");
+    draftDirty.current = false;
     setConfirmReset(false);
     setAlertsOpen(false);
     setMenuOpen(false);
@@ -731,10 +809,6 @@ export default function App() {
     }
   }
 
-  function toggleInterest(id) {
-    setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
-  }
-
   function sameInterests(left, right) {
     if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
     const chosen = new Set(right);
@@ -742,7 +816,7 @@ export default function App() {
   }
 
   async function beginWithInterests(interests, nextScreen) {
-    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interests.includes(id));
+    const next = normalizeInterestSelection(interests, pillCatalog);
     if (next.length === 0) {
       setError("Pick at least one interest.");
       return;
@@ -751,8 +825,10 @@ export default function App() {
     setError("");
     try {
       const result = await onboard(next);
+      const saved = interestsForPicker(result, pillCatalog);
+      const stored = saved.length ? saved : next;
       localStorage.setItem(USER_KEY, result.user_id);
-      writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(next));
+      writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(stored));
       setAlerts([]);
       setDigest(null);
       setFilings(null);
@@ -762,8 +838,8 @@ export default function App() {
       setHelpers({ price: false, earnings: false });
       setMatches([]);
       setUserId(result.user_id);
-      setUserInterests(next);
-      setInterestDraft(next);
+      setUserInterests(stored);
+      setInterestDraft(stored);
       setQueue([]);
       setScreen(nextScreen);
     } catch (err) {
@@ -777,14 +853,36 @@ export default function App() {
     beginWithInterests(picked, "swipe");
   }
 
-  function saveInterests() {
-    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interestDraft.includes(id));
-    if (sameInterests(next, userInterests)) return;
-    beginWithInterests(interestDraft, "profile");
+  function updateDraft(next) {
+    draftDirty.current = true;
+    setInterestDraft(next);
   }
 
-  function toggleDraft(id) {
-    setInterestDraft((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  async function saveInterests() {
+    const next = normalizeInterestSelection(interestDraft, pillCatalog);
+    if (next.length === 0) {
+      setError("Pick at least one interest.");
+      return;
+    }
+    const current = expandLegacyInterestsToPills(userInterests, pillCatalog);
+    if (sameInterests(next, current)) return;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await updateUserInterests(userId, next);
+      const saved = interestsForPicker(result, pillCatalog);
+      const stored = saved.length ? saved : next;
+      writeStored(INTERESTS_STORAGE_KEY, JSON.stringify(stored));
+      setUserInterests(stored);
+      setInterestDraft(stored);
+      draftDirty.current = false;
+      setQueue([]);
+      setReloadKey((value) => value + 1);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   function openScreen(next) {
@@ -879,6 +977,7 @@ export default function App() {
   }
 
   const showBanner = showLiveDataBanner({ screen, card: current, matches });
+  const childPills = categoryPillChoices(pillCatalog, categoryQuery, categoryGroup);
   const screenLoadError = screen === "matches"
     ? ((matchesPane === "updates" ? loadErrorScreen === "updates" : loadErrorScreen === "matches") ? loadError : "")
     : (loadErrorScreen === screen ? loadError : "");
@@ -993,33 +1092,8 @@ export default function App() {
       {screen === "onboarding" ? (
         <section>
           <h2>What are you into?</h2>
-          <p className="subtitle">Pick one or more. You can change this later by starting over.</p>
-          <div className="interest-grid">
-            {CANONICAL_INTERESTS.map((interest) => {
-              const selected = picked.includes(interest.id);
-              const accent = categoryGradient(interest.id, appearance).accent;
-              const chip = selected
-                ? {
-                    borderColor: accent,
-                    background: mixHex(
-                      appearance === "night" ? "#111318" : "#FFFFFF",
-                      accent,
-                      appearance === "night" ? 0.34 : 0.16,
-                    ),
-                  }
-                : undefined;
-              return (
-                <label key={interest.id} className="interest" style={chip}>
-                  <input
-                    type="checkbox"
-                    checked={selected}
-                    onChange={() => toggleInterest(interest.id)}
-                  />
-                  <span>{interest.label}</span>
-                </label>
-              );
-            })}
-          </div>
+          <p className="subtitle">Pick one or more. You can change these later in Profile.</p>
+          <InterestPillPicker groups={pillCatalog} selected={picked} onChange={setPicked} />
           <button type="button" className="primary" onClick={start} disabled={busy}>
             Start
           </button>
@@ -1048,7 +1122,13 @@ export default function App() {
           {current && !screenLoadError ? (
             <div className="deck">
               {queue.length > 1 ? <div className="deck-peek" /> : null}
-              <CompanyCard card={current} showNews appearance={appearance} userInterests={userInterests} />
+              <CompanyCard
+                card={current}
+                showNews
+                appearance={appearance}
+                userInterests={userInterests}
+                pillCatalog={pillCatalog}
+              />
               <button type="button" className="share-btn" onClick={() => openShare(current)}>Share</button>
               <div className="swipe-actions">
                 <button
@@ -1078,6 +1158,77 @@ export default function App() {
       {screen === "categories" ? (
         <section>
           <h2>Categories</h2>
+          <div className="pill-search">
+            <input
+              type="search"
+              value={categoryQuery}
+              onChange={(event) => setCategoryQuery(event.target.value)}
+              placeholder="Search interests..."
+              aria-label="Search interests"
+            />
+            {categoryQuery ? (
+              <button type="button" className="pill-search-clear" aria-label="Clear search" onClick={() => setCategoryQuery("")}>
+                Clear
+              </button>
+            ) : null}
+          </div>
+          <div className="theme-scroller" role="tablist" aria-label="Theme groups">
+            <button
+              type="button"
+              className={!categoryGroup && !categoryPill ? "theme-chip on" : "theme-chip"}
+              aria-pressed={!categoryGroup && !categoryPill}
+              onClick={() => {
+                setCategoryGroup("");
+                setCategoryPill("");
+              }}
+            >
+              All
+            </button>
+            {CANONICAL_INTERESTS.map((interest) => {
+              const group = groupsOf(pillCatalog).find((item) => item.slug === interest.id);
+              const on = categoryGroup === interest.id && !categoryPill;
+              return (
+                <button
+                  key={interest.id}
+                  type="button"
+                  className={on ? "theme-chip on" : "theme-chip"}
+                  aria-pressed={on}
+                  onClick={() => {
+                    setCategoryGroup(interest.id);
+                    setCategoryPill("");
+                  }}
+                >
+                  {group && group.emoji ? `${group.emoji} ` : ""}{group ? group.label : interest.label}
+                </button>
+              );
+            })}
+          </div>
+          {childPills.length > 0 ? (
+            <div className="theme-scroller" aria-label="Interest pills">
+              {childPills.map((pill) => {
+                const on = categoryPill === pill.slug;
+                return (
+                  <button
+                    key={pill.slug}
+                    type="button"
+                    className={on ? "pill-chip on" : "pill-chip"}
+                    aria-pressed={on}
+                    onClick={() => {
+                      if (on) {
+                        setCategoryPill("");
+                        return;
+                      }
+                      setCategoryPill(pill.slug);
+                      if (pill.group) setCategoryGroup(pill.group);
+                    }}
+                  >
+                    {pill.emoji ? <span aria-hidden="true">{pill.emoji}</span> : null}
+                    <span>{pill.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
           <CollectionsSection
             data={collections}
             loading={collectionsLoading}
@@ -1103,6 +1254,7 @@ export default function App() {
                 showNews
                 appearance={appearance}
                 userInterests={userInterests}
+                pillCatalog={pillCatalog}
               />
             )}
           />
@@ -1154,6 +1306,8 @@ export default function App() {
                   key={match.ticker}
                   appearance={appearance}
                   userInterests={userInterests}
+                  pillCatalog={pillCatalog}
+                  compactBadges
                 >
                   <button type="button" className="share-btn" onClick={() => openShare(match)}>Share</button>
                   <BrokerOpenLink brokerId={brokerId} ticker={match.ticker} />
@@ -1218,33 +1372,8 @@ export default function App() {
             onRetry={() => setSessionEpoch((value) => value + 1)}
           />
           <h3 className="profile-label">Interests</h3>
-          <p className="subtitle">These are the interests in your deck. Saving a new set starts a fresh deck.</p>
-          <div className="interest-grid">
-            {CANONICAL_INTERESTS.map((interest) => {
-              const selected = interestDraft.includes(interest.id);
-              const accent = categoryGradient(interest.id, appearance).accent;
-              const chip = selected
-                ? {
-                    borderColor: accent,
-                    background: mixHex(
-                      appearance === "night" ? "#111318" : "#FFFFFF",
-                      accent,
-                      appearance === "night" ? 0.34 : 0.16,
-                    ),
-                  }
-                : undefined;
-              return (
-                <label key={interest.id} className="interest" style={chip}>
-                  <input
-                    type="checkbox"
-                    checked={selected}
-                    onChange={() => toggleDraft(interest.id)}
-                  />
-                  <span>{interest.label}</span>
-                </label>
-              );
-            })}
-          </div>
+          <p className="subtitle">These are the interests in your deck. Save to update the companies you see.</p>
+          <InterestPillPicker groups={pillCatalog} selected={interestDraft} onChange={updateDraft} />
           <button type="button" className="primary" onClick={saveInterests} disabled={busy}>
             Save interests
           </button>

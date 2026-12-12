@@ -13,6 +13,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   useColorScheme,
   View,
 } from "react-native";
@@ -31,6 +32,7 @@ import { BrokerOpenButton, BrokerPicker } from "./BrokerControls";
 import { BROKER_STORAGE_KEY, normalizeBrokerId } from "./brokers";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
+import InterestPillPicker from "./InterestPillPicker";
 import { collectionsAfterFailure } from "./collectionsView";
 import { newsViewModel } from "./newsView";
 import UpdatesFeed from "./UpdatesFeed";
@@ -40,15 +42,18 @@ import {
   getCards,
   getCollections,
   getHealth,
+  getInterestPills,
   getMatches,
   getSessionToken,
   getUpdates,
+  getUserInterests,
   likeCompany,
   loadSessionToken,
   markAlertsSeen,
   onboard,
   socialMe,
   unlikeCompany,
+  updateUserInterests,
 } from "./api";
 import { AccountCard, ShareSheet, SocialScreen } from "./Social";
 import {
@@ -60,6 +65,15 @@ import {
   showLiveDataBanner,
 } from "./cardText";
 import { SWIPE_DISTANCE_FRACTION, swipeDecision } from "./swipeDecision";
+import {
+  categoryPillChoices,
+  expandLegacyInterestsToPills,
+  getMatchedPillBadges,
+  groupsOf,
+  interestsForPicker,
+  mergePillCatalog,
+  normalizeInterestSelection,
+} from "./interestPills";
 import {
   APPEARANCE,
   CANONICAL_INTERESTS,
@@ -309,6 +323,52 @@ function createStyles(colors, appearance) {
     whyLabel: { color: colors.secondary, fontSize: 12, fontWeight: "700", textAlign: "center" },
     whyLine: { color: colors.text, fontSize: 14, lineHeight: 19, textAlign: "center", marginTop: 4 },
     because: { color: colors.secondary, fontSize: 13, lineHeight: 18, textAlign: "center", marginTop: 4 },
+    pillBadges: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      justifyContent: "center",
+      gap: 6,
+      marginTop: 8,
+    },
+    pillBadge: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      backgroundColor: colors.canvas,
+      borderRadius: 999,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+    },
+    pillBadgeText: { color: colors.text, fontSize: 12, fontWeight: "600" },
+    pillBadgeTextCompact: { fontSize: 11 },
+    themeChip: {
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      backgroundColor: colors.card,
+      borderRadius: 999,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      marginRight: 8,
+    },
+    themeChipOn: {
+      borderWidth: 2,
+      borderColor: colors.likeBg,
+      backgroundColor: colors.moneyBg,
+    },
+    themeChipText: { color: colors.text, fontSize: 14, fontWeight: "600" },
+    categorySearch: {
+      flex: 1,
+      minHeight: 44,
+      borderWidth: 1,
+      borderColor: colors.cardBorder,
+      backgroundColor: colors.card,
+      color: colors.text,
+      borderRadius: 999,
+      paddingHorizontal: 14,
+      fontSize: 16,
+    },
     detail: { fontSize: 15, lineHeight: 21, color: colors.text },
     circles: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 28, marginTop: 16 },
     passBtn: {
@@ -386,6 +446,7 @@ const ThemeContext = createContext({
   colors: APPEARANCE.day,
   styles: createStyles(APPEARANCE.day, "day"),
   userInterests: [],
+  pillCatalog: mergePillCatalog(null),
 });
 
 function useTheme() {
@@ -431,12 +492,30 @@ function NewsBlock({ card, onLinkError }) {
   );
 }
 
-function WhyFooter({ card }) {
-  const { styles } = useTheme();
+function WhyFooter({ card, maxBadges = 3, compact = false }) {
+  const { styles, pillCatalog } = useTheme();
   const because = becauseLikedText(card);
+  const badges = getMatchedPillBadges(card, pillCatalog, maxBadges);
+  const overflow = badges.overflow || 0;
   return (
     <View style={styles.whyFooter}>
       <Text style={styles.whyLabel}>Why you're seeing this</Text>
+      {badges.length || overflow ? (
+        <View style={styles.pillBadges}>
+          {badges.map((badge) => (
+            <View key={badge.slug} style={styles.pillBadge}>
+              <Text style={[styles.pillBadgeText, compact ? styles.pillBadgeTextCompact : null]}>
+                {badge.emoji ? `${badge.emoji} ` : ""}{badge.label}
+              </Text>
+            </View>
+          ))}
+          {overflow > 0 ? (
+            <View style={styles.pillBadge}>
+              <Text style={[styles.pillBadgeText, compact ? styles.pillBadgeTextCompact : null]}>+{overflow}</Text>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
       {card.why_line ? <Text style={styles.whyLine}>{card.why_line}</Text> : null}
       {because ? <Text style={styles.because}>{because}</Text> : null}
     </View>
@@ -557,7 +636,7 @@ function SinceLiked({ card }) {
   );
 }
 
-function CompanyCard({ card, showNews, showQuarter = true, onLinkError, children }) {
+function CompanyCard({ card, showNews, showQuarter = true, onLinkError, compactBadges = false, children }) {
   const { appearance, colors, styles, userInterests } = useTheme();
   const price = priceLine(card);
   const gradient = categoryGradient(primaryCategory(card, userInterests), appearance);
@@ -603,7 +682,7 @@ function CompanyCard({ card, showNews, showQuarter = true, onLinkError, children
         {showNews && showQuarter ? (
           <Text style={styles.detail}>{card.quarter_label || "Last quarter: not available"}</Text>
         ) : null}
-        <WhyFooter card={card} />
+        <WhyFooter card={card} maxBadges={compactBadges ? 2 : 3} compact={compactBadges} />
         {children}
       </View>
     </View>
@@ -770,6 +849,11 @@ export default function App() {
   const [matchesPane, setMatchesPane] = useState("saved");
   const [interestDraft, setInterestDraft] = useState([]);
   const [picked, setPicked] = useState([]);
+  const [pillCatalog, setPillCatalog] = useState(() => mergePillCatalog(null));
+  const [categoryQuery, setCategoryQuery] = useState("");
+  const [categoryGroup, setCategoryGroup] = useState("");
+  const [categoryPill, setCategoryPill] = useState("");
+  const draftDirty = useRef(false);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
   const [updates, setUpdates] = useState([]);
@@ -809,8 +893,8 @@ export default function App() {
   const colors = APPEARANCE[appearance];
   const styles = useMemo(() => createStyles(colors, appearance), [colors, appearance]);
   const themeValue = useMemo(
-    () => ({ appearance, colors, styles, userInterests }),
-    [appearance, colors, styles, userInterests]
+    () => ({ appearance, colors, styles, userInterests, pillCatalog }),
+    [appearance, colors, styles, userInterests, pillCatalog]
   );
 
   function chooseTheme(mode) {
@@ -970,11 +1054,29 @@ export default function App() {
   }, [ready, screen, userId, reloadKey]);
 
   useEffect(() => {
+    if (!ready) return undefined;
+    let cancelled = false;
+    getInterestPills()
+      .then((data) => {
+        if (!cancelled) setPillCatalog(mergePillCatalog(data));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [ready]);
+
+  useEffect(() => {
     if (!ready || screen !== "categories" || !userId) return undefined;
     let cancelled = false;
     setCollectionsLoading(true);
     setCollectionsError(false);
-    getCollections(userId)
+    const pending = categoryPill
+      ? getCollections({ userId, pill: categoryPill })
+      : categoryGroup
+        ? getCollections({ userId, interest: categoryGroup })
+        : getCollections(userId);
+    pending
       .then((data) => {
         if (!cancelled) setCollections(data);
       })
@@ -990,7 +1092,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [ready, screen, userId, reloadKey, collectionsReloadKey]);
+  }, [ready, screen, userId, reloadKey, collectionsReloadKey, categoryGroup, categoryPill]);
 
   useEffect(() => {
     if (!ready || screen !== "matches" || !userId) return undefined;
@@ -1040,8 +1142,23 @@ export default function App() {
   }, [ready, userId]);
 
   useEffect(() => {
-    if (ready && screen === "profile") setInterestDraft(userInterests);
-  }, [ready, screen, userInterests]);
+    if (!ready || screen !== "profile" || !userId) return undefined;
+    draftDirty.current = false;
+    let cancelled = false;
+    setInterestDraft(expandLegacyInterestsToPills(userInterests, pillCatalog));
+    getUserInterests(userId)
+      .then((data) => {
+        if (cancelled || draftDirty.current) return;
+        const next = interestsForPicker(data, pillCatalog);
+        setInterestDraft(next);
+        setUserInterests(next);
+        AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(next)).catch(() => {});
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, screen, userId]);
 
   useEffect(() => {
     if (!ready || screen !== "matches" || matchesPane !== "updates" || !userId) return undefined;
@@ -1165,6 +1282,10 @@ export default function App() {
     setCollectionsError(false);
     setPicked([]);
     setInterestDraft([]);
+    setCategoryQuery("");
+    setCategoryGroup("");
+    setCategoryPill("");
+    draftDirty.current = false;
     setAlertsOpen(false);
     setMenuOpen(false);
     setMatchesPane("saved");
@@ -1186,10 +1307,6 @@ export default function App() {
     }
   }
 
-  function toggleInterest(id) {
-    setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
-  }
-
   function sameInterests(left, right) {
     if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
     const chosen = new Set(right);
@@ -1197,7 +1314,7 @@ export default function App() {
   }
 
   async function beginWithInterests(interests, nextScreen) {
-    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interests.includes(id));
+    const next = normalizeInterestSelection(interests, pillCatalog);
     if (next.length === 0) {
       setError("Pick at least one interest.");
       return;
@@ -1206,8 +1323,10 @@ export default function App() {
     setError("");
     try {
       const result = await onboard(next);
+      const saved = interestsForPicker(result, pillCatalog);
+      const stored = saved.length ? saved : next;
       await AsyncStorage.setItem(USER_KEY, result.user_id);
-      await AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(next));
+      await AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(stored));
       setAlerts([]);
       setDigest(null);
       setFilings(null);
@@ -1217,8 +1336,8 @@ export default function App() {
       setHelpers({ price: false, earnings: false });
       setMatches([]);
       setUserId(result.user_id);
-      setUserInterests(next);
-      setInterestDraft(next);
+      setUserInterests(stored);
+      setInterestDraft(stored);
       setQueue([]);
       setScreen(nextScreen);
     } catch (err) {
@@ -1232,14 +1351,36 @@ export default function App() {
     beginWithInterests(picked, "swipe");
   }
 
-  function saveInterests() {
-    const next = CANONICAL_INTERESTS.map((item) => item.id).filter((id) => interestDraft.includes(id));
-    if (sameInterests(next, userInterests)) return;
-    beginWithInterests(interestDraft, "profile");
+  function updateDraft(next) {
+    draftDirty.current = true;
+    setInterestDraft(next);
   }
 
-  function toggleDraft(id) {
-    setInterestDraft((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  async function saveInterests() {
+    const next = normalizeInterestSelection(interestDraft, pillCatalog);
+    if (next.length === 0) {
+      setError("Pick at least one interest.");
+      return;
+    }
+    const current = expandLegacyInterestsToPills(userInterests, pillCatalog);
+    if (sameInterests(next, current)) return;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await updateUserInterests(userId, next);
+      const saved = interestsForPicker(result, pillCatalog);
+      const stored = saved.length ? saved : next;
+      await AsyncStorage.setItem(INTERESTS_STORAGE_KEY, JSON.stringify(stored));
+      setUserInterests(stored);
+      setInterestDraft(stored);
+      draftDirty.current = false;
+      setQueue([]);
+      setReloadKey((value) => value + 1);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   function openScreen(next) {
@@ -1358,6 +1499,7 @@ export default function App() {
   }
 
   const showBanner = showLiveDataBanner({ screen, card: current, matches });
+  const childPills = categoryPillChoices(pillCatalog, categoryQuery, categoryGroup);
   const screenLoadError = screen === "matches"
     ? ((matchesPane === "updates" ? loadErrorScreen === "updates" : loadErrorScreen === "matches") ? loadError : "")
     : (loadErrorScreen === screen ? loadError : "");
@@ -1388,6 +1530,7 @@ export default function App() {
             ref={swipeScrollRef}
             style={styles.scroll}
             scrollEnabled={scrollEnabled}
+            keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.content}
           >
             {showBanner ? <Text style={styles.banner}>{LIVE_DATA_BANNER}</Text> : null}
@@ -1396,34 +1539,8 @@ export default function App() {
             {ready && screen === "onboarding" ? (
               <View>
                 <Text style={styles.heading}>What are you into?</Text>
-                <Text style={styles.subtitle}>Pick one or more. You can change this later by starting over.</Text>
-                <View style={styles.interestGrid}>
-                  {CANONICAL_INTERESTS.map((interest) => {
-                    const selected = picked.includes(interest.id);
-                    const accent = categoryGradient(interest.id, appearance).accent;
-                    return (
-                      <View key={interest.id} style={styles.interestCell}>
-                        <Pressable
-                          onPress={() => toggleInterest(interest.id)}
-                          accessibilityRole="checkbox"
-                          accessibilityState={{ checked: selected }}
-                          accessibilityLabel={interest.label}
-                          style={[
-                            styles.choice,
-                            {
-                              borderColor: selected ? accent : colors.cardBorder,
-                              backgroundColor: selected
-                                ? mixHex(colors.card, accent, appearance === "night" ? 0.34 : 0.16)
-                                : colors.card,
-                            },
-                          ]}
-                        >
-                          <Text style={styles.choiceText}>{interest.label}</Text>
-                        </Pressable>
-                      </View>
-                    );
-                  })}
-                </View>
+                <Text style={styles.subtitle}>Pick one or more. You can change these later in Profile.</Text>
+                <InterestPillPicker groups={pillCatalog} selected={picked} onChange={setPicked} colors={colors} />
                 <Action label="Start" primary onPress={start} disabled={busy} />
               </View>
             ) : null}
@@ -1488,6 +1605,83 @@ export default function App() {
             {ready && screen === "categories" ? (
               <View>
                 <Text style={styles.heading}>Categories</Text>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                  <TextInput
+                    value={categoryQuery}
+                    onChangeText={setCategoryQuery}
+                    placeholder="Search interests..."
+                    placeholderTextColor={colors.muted}
+                    accessibilityLabel="Search interests"
+                    autoCorrect={false}
+                    autoCapitalize="none"
+                    style={styles.categorySearch}
+                  />
+                  {categoryQuery ? (
+                    <Pressable onPress={() => setCategoryQuery("")} accessibilityRole="button" accessibilityLabel="Clear search">
+                      <Text style={{ color: colors.secondary, fontWeight: "700" }}>Clear</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
+                  <Pressable
+                    onPress={() => {
+                      setCategoryGroup("");
+                      setCategoryPill("");
+                    }}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: !categoryGroup && !categoryPill }}
+                    style={[styles.themeChip, !categoryGroup && !categoryPill ? styles.themeChipOn : null]}
+                  >
+                    <Text style={styles.themeChipText}>All</Text>
+                  </Pressable>
+                  {CANONICAL_INTERESTS.map((interest) => {
+                    const group = groupsOf(pillCatalog).find((item) => item.slug === interest.id);
+                    const on = categoryGroup === interest.id && !categoryPill;
+                    return (
+                      <Pressable
+                        key={interest.id}
+                        onPress={() => {
+                          setCategoryGroup(interest.id);
+                          setCategoryPill("");
+                        }}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: on }}
+                        style={[styles.themeChip, on ? styles.themeChipOn : null]}
+                      >
+                        <Text style={styles.themeChipText}>
+                          {group && group.emoji ? `${group.emoji} ` : ""}{group ? group.label : interest.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+                {childPills.length > 0 ? (
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
+                    {childPills.map((pill) => {
+                      const on = categoryPill === pill.slug;
+                      return (
+                        <Pressable
+                          key={pill.slug}
+                          onPress={() => {
+                            if (on) {
+                              setCategoryPill("");
+                              return;
+                            }
+                            setCategoryPill(pill.slug);
+                            if (pill.group) setCategoryGroup(pill.group);
+                          }}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: on }}
+                          style={[styles.themeChip, on ? styles.themeChipOn : null]}
+                        >
+                          <Text style={styles.themeChipText}>
+                            {pill.emoji ? `${pill.emoji} ` : ""}{pill.label}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+                ) : null}
                 <CollectionsSection
                   data={collections}
                   loading={collectionsLoading}
@@ -1564,6 +1758,7 @@ export default function App() {
                           showNews={Boolean(match && (match.news_status === "none" || newsViewModel(match)))}
                           showQuarter={false}
                           onLinkError={setError}
+                          compactBadges
                         >
                           <Action label="Share" onPress={() => openShare(match)} />
                           <BrokerOpenButton
@@ -1636,34 +1831,8 @@ export default function App() {
                   onRetry={() => setSessionEpoch((value) => value + 1)}
                 />
                 <Text style={styles.profileLabel}>Interests</Text>
-                <Text style={styles.subtitle}>These are the interests in your deck. Saving a new set starts a fresh deck.</Text>
-                <View style={styles.interestGrid}>
-                  {CANONICAL_INTERESTS.map((interest) => {
-                    const selected = interestDraft.includes(interest.id);
-                    const accent = categoryGradient(interest.id, appearance).accent;
-                    return (
-                      <View key={interest.id} style={styles.interestCell}>
-                        <Pressable
-                          onPress={() => toggleDraft(interest.id)}
-                          accessibilityRole="checkbox"
-                          accessibilityState={{ checked: selected }}
-                          accessibilityLabel={interest.label}
-                          style={[
-                            styles.choice,
-                            {
-                              borderColor: selected ? accent : colors.cardBorder,
-                              backgroundColor: selected
-                                ? mixHex(colors.card, accent, appearance === "night" ? 0.34 : 0.16)
-                                : colors.card,
-                            },
-                          ]}
-                        >
-                          <Text style={styles.choiceText}>{interest.label}</Text>
-                        </Pressable>
-                      </View>
-                    );
-                  })}
-                </View>
+                <Text style={styles.subtitle}>These are the interests in your deck. Save to update the companies you see.</Text>
+                <InterestPillPicker groups={pillCatalog} selected={interestDraft} onChange={updateDraft} colors={colors} />
                 <Action label="Save interests" primary onPress={saveInterests} disabled={busy} />
                 <Text style={styles.profileLabel}>Appearance</Text>
                 <ThemeSwitcher mode={themeMode} onChange={chooseTheme} />

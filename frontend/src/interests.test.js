@@ -43,21 +43,30 @@ test("web and iPhone themes list all 10 canonical interests in locked order", ()
   assert.deepEqual(catalogPairs(phone), LOCKED);
 });
 
-test("web and iPhone onboarding render that locked list as a two-column picker", () => {
+test("web and iPhone onboarding share the interest pill picker", () => {
   const web = read("./App.jsx");
   const phone = read("../../mobile/App.js");
-  const css = read("./styles.css");
+  const pickerWeb = read("./InterestPillPicker.jsx");
+  const pickerPhone = read("../../mobile/InterestPillPicker.js");
   for (const source of [web, phone]) {
+    assert.match(source, /<InterestPillPicker\b/);
     assert.match(source, /CANONICAL_INTERESTS\.map\(\(interest\)/);
+    assert.match(source, /getInterestPills\(/);
+    assert.match(source, /getUserInterests\(/);
+    assert.match(source, /updateUserInterests\(/);
     assert.equal(source.includes("const INTERESTS = ["), false);
     assert.equal(source.includes("[x]"), false);
     assert.equal(source.includes("[ ]"), false);
   }
-  assert.match(web, /className="interest-grid"/);
-  assert.match(css, /\.interest-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
-  assert.match(phone, /interestGrid:\s*\{[^}]*flexWrap:\s*"wrap"/s);
-  assert.match(phone, /interestCell:\s*\{[^}]*width:\s*"50%"/s);
+  for (const source of [pickerWeb, pickerPhone]) {
+    assert.match(source, /Search \$\{total\} interests\.\.\./);
+    assert.match(source, /selected/);
+    assert.match(source, /Select all/);
+    assert.match(source, /Clear search/);
+  }
   assert.match(phone, /<ScrollView\b/);
+  assert.match(phone, /PanResponder/);
+  assert.match(web, /window\.scrollTo/);
 });
 
 test("living collections keep every canonical label and drop unknown ones", () => {

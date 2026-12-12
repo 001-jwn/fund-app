@@ -160,6 +160,23 @@ export function onboard(interests) {
   });
 }
 
+export function getInterestPills() {
+  return request("/interests/pills");
+}
+
+export function getUserInterests(userId) {
+  const id = encodeURIComponent(userId == null ? "" : String(userId));
+  return request(`/users/${id}/interests`);
+}
+
+export function updateUserInterests(userId, interests) {
+  const id = encodeURIComponent(userId == null ? "" : String(userId));
+  return request(`/users/${id}/interests`, {
+    method: "PUT",
+    body: JSON.stringify({ interests: Array.isArray(interests) ? interests : [] }),
+  });
+}
+
 export function getCards(userId, limit = 10) {
   const params = new URLSearchParams({ user_id: userId, limit: String(limit) });
   return request(`/cards?${params.toString()}`);
@@ -214,10 +231,23 @@ export function getUpdates(userId) {
   return request(`/updates?${params.toString()}`);
 }
 
-export function getCollections(userId, interest) {
-  const params = new URLSearchParams({ user_id: userId });
-  if (typeof interest === "string" && interest) params.set("interest", interest);
-  return request(`/collections?${params.toString()}`);
+function collectionsParams(userId, interest, pill) {
+  let id = userId;
+  let interestValue = interest;
+  let pillValue = pill;
+  if (userId && typeof userId === "object") {
+    id = userId.userId != null ? userId.userId : userId.user_id;
+    interestValue = userId.interest;
+    pillValue = userId.pill;
+  }
+  const params = new URLSearchParams({ user_id: id == null ? "" : String(id) });
+  if (typeof interestValue === "string" && interestValue) params.set("interest", interestValue);
+  if (typeof pillValue === "string" && pillValue) params.set("pill", pillValue);
+  return params;
+}
+
+export function getCollections(userId, interest, pill) {
+  return request(`/collections?${collectionsParams(userId, interest, pill).toString()}`);
 }
 
 export function markAlertsSeen(userId) {
