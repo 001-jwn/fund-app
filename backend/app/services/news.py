@@ -7,8 +7,11 @@ Roundups, multi-company lists, passing-mention clickbait, advice headlines,
 trailing mentions, and articles with no usable summary are rejected. A
 headline that names another company is rejected too, unless that name is a
 whole word inside this ticker's own aliases or company name. Finnhub's
-`related` field is not trusted. The most recent surviving article wins.
-There is no ranking score beyond recency.
+`related` field is not trusted. The most recent surviving article wins,
+except that a headline with a foreign-exchange ticker prefix (BIT, EPA,
+LON, TYO, ETR, SWX, TSX) loses to an otherwise valid headline without one.
+Source headline text is never rewritten. If every valid headline has one
+of those prefixes, the most recent one is still returned.
 """
 
 from __future__ import annotations
@@ -33,6 +36,11 @@ _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
 _DEFAULT_MIN_SUMMARY_CHARS = 20
 # A cut-off feed ending: two or more dots, or the single ellipsis character.
 _TRAILING_CUTOFF = re.compile(r"(?:\s*(?:\.{2,}|…))+\s*$")
+# US listings such as NYSE: and NASDAQ: are not in this list.
+_FOREIGN_EXCHANGE_PREFIX = re.compile(
+    r"(?<![A-Za-z])(?:BIT|EPA|LON|TYO|ETR|SWX|TSX):",
+    re.IGNORECASE,
+)
 
 _rules_cache: dict | None = None
 _boilerplate_cache: list[re.Pattern[str]] | None = None
@@ -93,6 +101,19 @@ def _trim_trailing_ellipsis(text: str) -> str:
     return _TRAILING_CUTOFF.sub("", text.rstrip()).rstrip()
 
 
+def _foreign_exchange_rank(article: dict) -> int:
+    """1 when the headline names a foreign exchange, else 0.
+
+    The headline text itself is left unchanged.
+    """
+    headline = article.get("headline")
+    if not isinstance(headline, str):
+        return 0
+    if _FOREIGN_EXCHANGE_PREFIX.search(headline):
+        return 1
+    return 0
+
+
 def clean_summary(summary: str | None, headline: str | None = None) -> str | None:
     """Strip boilerplate, then hide empty, tiny, or headline-copy summaries."""
     if not isinstance(summary, str):
@@ -120,8 +141,8 @@ def select_company_news(articles: list, ticker: str) -> SelectedNews | None:
     if not ticker:
         return None
     load_rules()
-    candidates: list[tuple[float, dict]] = []
-    for article in articles:
+    candidates: list[tuple[float, int, dict]] = []
+    for index, article in enumerate(articles):
         if not isinstance(article, dict):
             continue
         if _reject_reason(article, ticker) is not None:
@@ -129,11 +150,13 @@ def select_company_news(articles: list, ticker: str) -> SelectedNews | None:
         stamp = _usable_unix(article.get("datetime"))
         if stamp is None or _iso_from_unix(stamp) is None:
             continue
-        candidates.append((stamp, article))
+        candidates.append((stamp, index, article))
     if not candidates:
         return None
-    candidates.sort(key=lambda item: item[0], reverse=True)
-    _stamp, newest = candidates[0]
+    # Foreign-exchange prefixes lose to any valid headline without one.
+    # Recency, then original order, breaks the remaining ties.
+    candidates.sort(key=lambda item: (_foreign_exchange_rank(item[2]), -item[0], item[1]))
+    _stamp, _index, newest = candidates[0]
     headline = _trim_trailing_ellipsis(str(newest.get("headline")).strip())
     raw_summary = newest.get("summary") if isinstance(newest.get("summary"), str) else None
     summary = clean_summary(raw_summary, headline)

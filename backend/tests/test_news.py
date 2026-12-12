@@ -553,6 +553,74 @@ def test_unusable_news_timestamps_are_not_turned_into_jan_1():
     assert "1970" not in picked.news_date
 
 
+def test_foreign_exchange_headlines_lose_to_a_us_headline_and_stay_verbatim():
+    summary = "The carmaker told investors deliveries were ahead of last year."
+    domestic = "Ferrari lifts its delivery outlook for the year"
+    foreign = "Ferrari (BIT:RACE) lifts its delivery outlook"
+    picked = select_company_news(
+        [
+            {"headline": foreign, "summary": summary, "datetime": 500},
+            {"headline": domestic, "summary": summary, "datetime": 100},
+        ],
+        "RACE",
+    )
+    assert picked is not None
+    assert picked.headline == domestic
+    assert "BIT:RACE" not in picked.headline
+
+    same_time = select_company_news(
+        [
+            {"headline": foreign, "summary": summary, "datetime": 200},
+            {"headline": domestic, "summary": summary, "datetime": 200},
+        ],
+        "RACE",
+    )
+    assert same_time is not None
+    assert same_time.headline == domestic
+
+    for prefix in ("BIT", "EPA", "LON", "TYO", "ETR", "SWX", "TSX"):
+        prefixed = f"Ferrari ({prefix}:RACE) lifts its delivery outlook"
+        chosen = select_company_news(
+            [
+                {"headline": prefixed, "summary": summary, "datetime": 900},
+                {"headline": domestic, "summary": summary, "datetime": 50},
+            ],
+            "RACE",
+        )
+        assert chosen is not None
+        assert chosen.headline == domestic
+
+    only = select_company_news(
+        [{"headline": foreign, "summary": summary, "datetime": 500}],
+        "RACE",
+    )
+    assert only is not None
+    assert only.headline == foreign
+
+    newer_foreign = "Ferrari (BIT:RACE) lifts its delivery outlook"
+    older_foreign = "Ferrari (LON:RACE) opens a new design studio"
+    both = select_company_news(
+        [
+            {"headline": older_foreign, "summary": summary, "datetime": 100},
+            {"headline": newer_foreign, "summary": summary, "datetime": 400},
+        ],
+        "RACE",
+    )
+    assert both is not None
+    assert both.headline == newer_foreign
+
+    nyse = "Ferrari (NYSE:RACE) lifts its delivery outlook"
+    us_listing = select_company_news(
+        [
+            {"headline": domestic, "summary": summary, "datetime": 100},
+            {"headline": nyse, "summary": summary, "datetime": 300},
+        ],
+        "RACE",
+    )
+    assert us_listing is not None
+    assert us_listing.headline == nyse
+
+
 def test_date_labels_use_the_card_copy():
     assert format_news_date_label("2026-11-02") == "News from Nov 2"
     assert format_quarter_label("2026-09-30") == "Last quarter (ended Sep 30, 2026)"
