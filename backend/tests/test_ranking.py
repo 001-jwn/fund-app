@@ -190,14 +190,23 @@ def _session_quote(now=None):
     return local.astimezone(timezone.utc).replace(tzinfo=None)
 
 
-def _assert_no_third_while_another_remains(cards):
-    """A run of 3 is allowed only once every later card is that same interest."""
-    for index in range(2, len(cards)):
-        interest = cards[index]["interest"]
-        if cards[index - 1]["interest"] != interest or cards[index - 2]["interest"] != interest:
+def _assert_no_consecutive_while_another_remains(cards):
+    """A repeated interest is allowed only once every later card is that interest."""
+    interests = [card["interest"] for card in cards]
+    for index in range(1, len(interests)):
+        if interests[index] != interests[index - 1]:
             continue
-        rest = {card["interest"] for card in cards[index:]}
-        assert rest == {interest}
+        assert set(interests[index - 1 :]) == {interests[index]}
+
+
+def _assert_tiers(tickers, tiers):
+    """Each tier is one rank_score. Higher tiers come first. Order inside a tier is free."""
+    index = 0
+    for tier in tiers:
+        size = len(tier)
+        assert set(tickers[index : index + size]) == set(tier)
+        index += size
+    assert index == len(tickers)
 
 
 def _company(**fields):
@@ -217,26 +226,49 @@ def _earnings(ticker, report_date, fetched_at):
 # --- Cold start -----------------------------------------------------------------
 
 
-def test_one_interest_cold_start_is_alphabetical(client):
+def test_one_interest_cold_start_is_stable_per_user(client):
     gaming = _onboard(client, ["gaming"])
     travel = _onboard(client, ["travel"])
     music = _onboard(client, ["music"])
     auto = _onboard(client, ["automobile"])
-    assert _tickers(client, gaming) == ["AMD", "MSFT", "NTES", "NVDA", "RBLX", "SONY", "TTWO", "U"]
-    assert _tickers(client, travel) == sorted(TRAVEL)
-    assert _tickers(client, music) == ["AAPL", "AMZN", "LYV", "SIRI", "SPHR", "SPOT", "WMG"]
-    assert _tickers(client, auto) == ["APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM", "TSLA"]
-    for user_id in (gaming, travel, music, auto):
+    other_gaming = _onboard(client, ["gaming"])
+    expected = {
+        gaming: GAMING,
+        travel: TRAVEL,
+        music: MUSIC,
+        auto: AUTO,
+    }
+    for user_id, tickers in expected.items():
         cards = _cards(client, user_id)
+        seen = [card["ticker"] for card in cards]
+        assert set(seen) == tickers
+        assert len(seen) == len(set(seen))
+        assert seen != sorted(tickers)
         assert cards == _cards(client, user_id)
         for card in cards:
             assert card["because_liked"] is None
+    assert _tickers(client, gaming) != _tickers(client, other_gaming)
 
 
-def test_two_interest_cold_start_interleaves_deterministically(client):
+def test_two_interest_cold_start_mixes_and_stays_stable(client):
     user_id = _onboard(client, ["gaming", "travel"])
+    other = _onboard(client, ["gaming", "travel"])
     first = _cards(client, user_id)
-    assert _tickers(client, user_id) == [
+    tickers = [card["ticker"] for card in first]
+    interests = [card["interest"] for card in first]
+    assert set(tickers) == GAMING | TRAVEL
+    assert len(tickers) == len(set(tickers))
+    assert set(interests) == {"gaming", "travel"}
+    assert all(interests[index] != interests[index - 1] for index in range(1, len(interests)))
+    assert first == _cards(client, user_id)
+    for card in first:
+        assert card["because_liked"] is None
+        assert card["interest"] in {"gaming", "travel"}
+    _assert_no_consecutive_while_another_remains(first)
+    # limit is applied after mixing, so a short page is a prefix of the full deck.
+    assert _tickers(client, user_id, limit=5) == tickers[:5]
+    assert tickers != _tickers(client, other)
+    assert tickers != [
         "ABNB",
         "AMD",
         "BKNG",
@@ -254,15 +286,6 @@ def test_two_interest_cold_start_interleaves_deterministically(client):
         "TTWO",
         "U",
     ]
-    assert first == _cards(client, user_id)
-    assert {card["ticker"] for card in first} == GAMING | TRAVEL
-    assert {card["interest"] for card in first} == {"gaming", "travel"}
-    for card in first:
-        assert card["because_liked"] is None
-    _assert_no_third_while_another_remains(first)
-    # limit is applied after the diversity pass, so the fifth card is MSFT
-    # (pulled forward) rather than the fifth alphabetical ticker EXPE.
-    assert _tickers(client, user_id, limit=5) == ["ABNB", "AMD", "BKNG", "DAL", "MSFT"]
 
 
 # --- Passes reduce rank ----------------------------------------------------------
@@ -283,31 +306,34 @@ def test_passes_rank_travel_above_gaming_and_clear_because_liked(client):
     for card in cards:
         if card["interest"] == "gaming":
             assert card["because_liked"] is None
-    # Full decks still run the diversity pass, so a lower Gaming card can be
-    # inserted to break a Travel run. The first card is still the best Travel name.
-    assert cards[0]["ticker"] == "ABNB"
+    # Travel outranks the remaining Gaming names. Mixing still inserts a Gaming
+    # card before a second Travel card, then finishes the Travel run.
+    interests = [card["interest"] for card in cards]
+    assert interests == ["travel", "gaming"] * 4 + ["travel"] * 4
     assert cards[0]["interest"] == "travel"
-    assert tickers == [
-        "ABNB",
-        "BKNG",
+    assert {card["ticker"] for card in cards if card["interest"] == "travel"} == TRAVEL
+    assert {card["ticker"] for card in cards if card["interest"] == "gaming"} == {
         "NTES",
-        "DAL",
-        "EXPE",
         "SONY",
-        "HLT",
-        "LUV",
         "TTWO",
-        "MAR",
-        "UBER",
         "U",
-    ]
+    }
+    _assert_no_consecutive_while_another_remains(cards)
 
-    # Two Travel names cannot form a run of three, so the feed order is the
-    # score order: every Travel card, then every remaining Gaming card.
+    # Two Travel names still cannot sit next to each other while Gaming remains.
     _deactivate(TRAVEL - {"ABNB", "BKNG"})
-    assert _tickers(client, user_id) == ["ABNB", "BKNG", "NTES", "SONY", "TTWO", "U"]
     trimmed = _cards(client, user_id)
-    assert [card["interest"] for card in trimmed] == ["travel", "travel", "gaming", "gaming", "gaming", "gaming"]
+    trimmed_tickers = [card["ticker"] for card in trimmed]
+    assert [card["interest"] for card in trimmed] == [
+        "travel",
+        "gaming",
+        "travel",
+        "gaming",
+        "gaming",
+        "gaming",
+    ]
+    assert {trimmed_tickers[0], trimmed_tickers[2]} == {"ABNB", "BKNG"}
+    assert set(trimmed_tickers) == {"ABNB", "BKNG", "NTES", "SONY", "TTWO", "U"}
     for card in trimmed:
         if card["interest"] == "gaming":
             assert card["because_liked"] is None
@@ -332,7 +358,7 @@ def test_last_swipe_nudge_and_like_wins_a_timestamp_tie(client):
     later = datetime(2026, 6, 1, 0, 0, 0)
     _stamp(Like, user_id, "ZLIK", early)
     _stamp(Like, user_id, "TLIK", later)
-    # Latest swipe is a Travel like: +1 there, so ATRA beats ZGAM despite A-Z.
+    # Latest swipe is a Travel like: +1 there, so ATRA ranks ahead of ZGAM.
     assert _tickers(client, user_id) == ["ATRA", "ZGAM"]
 
     _stamp(Like, user_id, "ZLIK", later)
@@ -340,9 +366,12 @@ def test_last_swipe_nudge_and_like_wins_a_timestamp_tie(client):
     assert _tickers(client, user_id) == ["ZGAM", "ATRA"]
 
     # Same timestamp, two interests: the tie is not one interest, so the nudge is 0.
+    # Both cards then share a score. The user id breaks that tie, and the order stays put.
     _stamp(Like, user_id, "ZLIK", early)
     _stamp(Like, user_id, "TLIK", early)
-    assert _tickers(client, user_id) == ["ATRA", "ZGAM"]
+    tied = _tickers(client, user_id)
+    assert set(tied) == {"ATRA", "ZGAM"}
+    assert tied == _tickers(client, user_id)
 
     # A like and a dislike at the same time, and no Travel like to split the tie.
     _deactivate({"TLIK"})
@@ -354,9 +383,11 @@ def test_last_swipe_nudge_and_like_wins_a_timestamp_tie(client):
     _stamp(Dislike, tie, "GDIS", early)
     # The like wins, so ZGAM is +1 and ranks ahead of ATRA.
     assert _tickers(client, tie) == ["ZGAM", "ATRA"]
-    # The pass is now the latest swipe: -1, and the two cards tie at 0. A-Z puts ATRA first.
+    # The pass is now the latest swipe: -1, and the two cards tie at 0.
     _stamp(Dislike, tie, "GDIS", later)
-    assert _tickers(client, tie) == ["ATRA", "ZGAM"]
+    passed = _tickers(client, tie)
+    assert set(passed) == {"ATRA", "ZGAM"}
+    assert passed == _tickers(client, tie)
 
 
 def test_last_swipe_helpers_break_ties_without_the_feed():
@@ -590,27 +621,38 @@ def test_cached_live_rows_change_order_and_never_call_the_network(client, monkey
 
     gaming = _onboard(client, ["gaming"])
     auto = _onboard(client, ["automobile"])
-    # Key unset: cached rows do not move the alphabetical order.
-    assert _tickers(client, gaming) == ["AAAA", "STAL", "ZZZE", "ZZZF", "ZZZM", "ZZZN", "ZZZS"]
-    assert _tickers(client, auto) == ["DOWN", "EDGE", "FLAT", "FUTR", "NONE", "OLDQ", "TINY", "UPUP"]
+    # Key unset: cached rows do not move the tied order.
+    gaming_off = _tickers(client, gaming)
+    auto_off = _tickers(client, auto)
+    assert set(gaming_off) == {"AAAA", "STAL", "ZZZE", "ZZZF", "ZZZM", "ZZZN", "ZZZS"}
+    assert set(auto_off) == {"DOWN", "EDGE", "FLAT", "FUTR", "NONE", "OLDQ", "TINY", "UPUP"}
+    assert gaming_off == _tickers(client, gaming)
+    assert auto_off == _tickers(client, auto)
 
     monkeypatch.setenv("FINNHUB_API_KEY", "dummy-key")
     monkeypatch.setenv("FUN_D_FINNHUB_LIVE", "1")
     # Earnings +3, fresh news +2, older real news +1, sentinel / message / stale calendar 0.
-    assert _tickers(client, gaming) == ["ZZZE", "ZZZF", "ZZZN", "AAAA", "STAL", "ZZZM", "ZZZS"]
+    _assert_tiers(
+        _tickers(client, gaming),
+        [["ZZZE"], ["ZZZF"], ["ZZZN"], {"AAAA", "STAL", "ZZZM", "ZZZS"}],
+    )
     # +3% and -3% and exactly 2.0 tie. 1.99, a flat move, and an older session do not.
     # A future quote is not displayable, so it ties the empty card at 0.
-    assert _tickers(client, auto) == ["DOWN", "EDGE", "UPUP", "FLAT", "OLDQ", "TINY", "FUTR", "NONE"]
+    _assert_tiers(
+        _tickers(client, auto),
+        [{"DOWN", "EDGE", "UPUP"}, {"FLAT", "OLDQ", "TINY"}, {"FUTR", "NONE"}],
+    )
 
     monkeypatch.setenv("FUN_D_FINNHUB_LIVE", "0")
-    assert _tickers(client, auto) == ["DOWN", "EDGE", "FLAT", "FUTR", "NONE", "OLDQ", "TINY", "UPUP"]
+    assert _tickers(client, auto) == auto_off
+    assert _tickers(client, gaming) == gaming_off
     assert calls == []
 
 
 # --- Diversity -------------------------------------------------------------------
 
 
-def test_diversity_pass_keeps_at_most_two_gaming_cards_in_a_row(client):
+def test_diversity_pass_never_repeats_an_interest_while_another_remains(client):
     from app.services.ranking import apply_diversity
 
     sample = [
@@ -623,37 +665,39 @@ def test_diversity_pass_keeps_at_most_two_gaming_cards_in_a_row(client):
     ]
     assert [card["ticker"] for card in apply_diversity(sample, {"gaming", "travel"})] == [
         "G1",
-        "G2",
         "T1",
+        "G2",
         "G3",
         "G4",
         "G5",
     ]
     assert apply_diversity(sample, {"gaming"}) == sample
+    # A higher card of the other interest jumps the second card of a run.
+    queued = [
+        {"ticker": "G1", "interest": "gaming"},
+        {"ticker": "T1", "interest": "travel"},
+        {"ticker": "T2", "interest": "travel"},
+        {"ticker": "G2", "interest": "gaming"},
+    ]
+    assert [card["ticker"] for card in apply_diversity(queued, {"gaming", "travel"})] == [
+        "G1",
+        "T1",
+        "G2",
+        "T2",
+    ]
 
     user_id = _onboard(client, ["gaming", "travel"])
     for ticker in ("NVDA", "RBLX", "MSFT"):
         assert client.post("/like", json={"user_id": user_id, "ticker": ticker}).status_code == 200
     cards = _cards(client, user_id)
-    assert [card["ticker"] for card in cards] == [
-        "AMD",
-        "NTES",
-        "ABNB",
-        "SONY",
-        "TTWO",
-        "BKNG",
-        "U",
-        "DAL",
-        "EXPE",
-        "HLT",
-        "LUV",
-        "MAR",
-        "UBER",
-    ]
+    interests = [card["interest"] for card in cards]
+    assert interests == ["gaming", "travel"] * 5 + ["travel"] * 3
+    assert {card["ticker"] for card in cards if card["interest"] == "gaming"} == GAMING - {"NVDA", "RBLX", "MSFT"}
+    assert {card["ticker"] for card in cards if card["interest"] == "travel"} == TRAVEL
     assert cards == _cards(client, user_id)
-    _assert_no_third_while_another_remains(cards)
-    # The third slot is Travel only because diversity ran before limit.
-    assert _tickers(client, user_id, limit=3) == ["AMD", "NTES", "ABNB"]
+    _assert_no_consecutive_while_another_remains(cards)
+    # limit is applied after mixing, so the short page is the deck prefix.
+    assert _tickers(client, user_id, limit=3) == [card["ticker"] for card in cards][:3]
 
 
 # --- sub_theme -------------------------------------------------------------------
@@ -691,10 +735,14 @@ def test_every_seed_company_has_its_locked_sub_theme(client):
 
 def test_same_sub_theme_like_promotes_rivn_and_a_pass_demotes_bwa(client):
     user_id = _onboard(client, ["automobile"])
-    assert _tickers(client, user_id) == ["APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM", "TSLA"]
+    cold = _tickers(client, user_id)
+    assert set(cold) == AUTO
+    assert cold == _tickers(client, user_id)
     assert client.post("/like", json={"user_id": user_id, "ticker": "TSLA"}).status_code == 200
     cards = _cards(client, user_id)
-    assert [card["ticker"] for card in cards] == ["RIVN", "APTV", "BWA", "F", "GM", "RACE", "TM"]
+    tickers = [card["ticker"] for card in cards]
+    assert tickers[0] == "RIVN"
+    assert set(tickers[1:]) == {"APTV", "BWA", "F", "GM", "RACE", "TM"}
     rivn = cards[0]
     assert rivn["because_liked"] == "Tesla"
     assert rivn["interest"] == "automobile"
@@ -718,8 +766,8 @@ def test_same_sub_theme_like_promotes_rivn_and_a_pass_demotes_bwa(client):
     passed = _onboard(client, ["automobile"])
     assert client.post("/dislike", json={"user_id": passed, "ticker": "APTV"}).status_code == 200
     order = _tickers(client, passed)
-    assert order == ["F", "GM", "RACE", "RIVN", "TM", "TSLA", "BWA"]
-    assert order.index("BWA") == len(order) - 1
+    assert order[-1] == "BWA"
+    assert set(order[:-1]) == {"F", "GM", "RACE", "RIVN", "TM", "TSLA"}
 
 
 def test_blank_sub_theme_does_not_borrow_a_name_or_a_boost(client):
@@ -737,7 +785,7 @@ def test_blank_sub_theme_does_not_borrow_a_name_or_a_boost(client):
     cards = _cards(client, user_id)
     rivn_card = next(card for card in cards if card["ticker"] == "RIVN")
     assert rivn_card["because_liked"] is None
-    assert [card["ticker"] for card in cards] == ["APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM"]
+    assert {card["ticker"] for card in cards} == {"APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM"}
 
 
 def test_legacy_company_without_sub_theme_uses_the_e1_name_rules(client):
@@ -753,9 +801,8 @@ def test_legacy_company_without_sub_theme_uses_the_e1_name_rules(client):
     assert nosub["because_liked"] == "Liked"
     only = next(card for card in cards if card["ticker"] == "ONLY")
     assert only["because_liked"] is None
-    # The extra tag does not change the score. Alphabetical order still holds among equal scores
-    # once the same-sub_theme seed names are accounted for: NOSUB has no sub_theme boost.
-    assert cards.index(nosub) > cards.index(next(card for card in cards if card["ticker"] == "AMD"))
+    # The extra Music tag names the like. It does not give NOSUB its own score tier.
+    assert {card["ticker"] for card in cards} == (GAMING - {"LIKE"}) | {"NOSUB", "ONLY"}
 
     both = _onboard(client, ["gaming", "travel"])
     assert client.post("/like", json={"user_id": both, "ticker": "LIKE"}).status_code == 200
@@ -857,7 +904,8 @@ def test_cards_stay_inside_interests_and_the_response_shape(client, monkeypatch)
     assert client.post("/like", json={"user_id": user_id, "ticker": "NVDA"}).status_code == 200
     assert client.post("/dislike", json={"user_id": user_id, "ticker": "AMD"}).status_code == 200
     # Another user's like must not move this user's cold automobile deck.
-    assert _tickers(client, other) == ["APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM", "TSLA"]
+    assert set(_tickers(client, other)) == AUTO
+    assert _tickers(client, other) == _tickers(client, other)
 
     from app.db import SessionLocal
     from app.models import CompanyInterest
@@ -892,7 +940,291 @@ def test_diversity_helper_preserves_a_single_leftover_interest():
     ]
     assert [card["ticker"] for card in apply_diversity(cards, {"gaming", "travel"})] == [
         "T1",
-        "T2",
         "G1",
+        "T2",
         "T3",
     ]
+    three = [
+        {"ticker": "G1", "interest": "gaming"},
+        {"ticker": "G2", "interest": "gaming"},
+        {"ticker": "T1", "interest": "travel"},
+        {"ticker": "M1", "interest": "music"},
+    ]
+    assert [card["ticker"] for card in apply_diversity(three, {"gaming", "travel", "music"})] == [
+        "G1",
+        "T1",
+        "G2",
+        "M1",
+    ]
+    _assert_no_consecutive_while_another_remains(
+        apply_diversity(three, {"gaming", "travel", "music"})
+    )
+
+
+def _build(specs, *, user_id=None, shuffle_seed=None, rng=None, liked=None, disliked=None, live_on=False, interests=None, now=None, db=None):
+    from app.models import Company, CompanyInterest
+    from app.services.ranking import build_ranked_cards
+
+    companies = []
+    links = {}
+    tags = {}
+    for spec in specs:
+        ticker = spec["ticker"]
+        interest = spec["interest"]
+        companies.append(
+            Company(
+                ticker=ticker,
+                company_name=spec.get("name", ticker),
+                short_name=spec.get("name", ticker),
+                sub_theme=spec.get("sub_theme"),
+                short_description="Used only in tests.",
+                quarterly_summary="A quiet quarter.",
+                last_quarter_date="2026-03-31",
+                status="active",
+                current_price=spec.get("current_price"),
+                price_change_percent=spec.get("price_change_percent"),
+                latest_quote_at=spec.get("latest_quote_at"),
+                latest_news_headline=spec.get("latest_news_headline"),
+                latest_news_unix=spec.get("latest_news_unix"),
+                sparkline_json=None,
+            )
+        )
+        row_interests = [interest, *spec.get("also", ())]
+        links[ticker] = [
+            CompanyInterest(ticker=ticker, interest=name, why_line=f"WHY-{ticker}-{name}")
+            for name in row_interests
+        ]
+        tags[ticker] = set(row_interests)
+    picked = interests if interests is not None else {spec["interest"] for spec in specs}
+    return build_ranked_cards(
+        companies,
+        links,
+        tags,
+        picked,
+        liked or [],
+        disliked or [],
+        now=now or FIXED_NOW,
+        live_on=live_on,
+        db=db,
+        user_id=user_id,
+        rng=rng,
+        shuffle_seed=shuffle_seed,
+    )
+
+
+def _names(cards):
+    return [card["ticker"] for card in cards]
+
+
+def test_tie_break_is_stable_per_user_and_fresh_across_users():
+    import random
+
+    specs = [{"ticker": ticker, "interest": "gaming"} for ticker in sorted(GAMING)]
+    pinned = _names(_build(specs, shuffle_seed="pin"))
+    assert pinned == _names(_build(list(reversed(specs)), shuffle_seed="pin"))
+    assert pinned == _names(_build(specs, user_id="ignored", shuffle_seed="pin"))
+    assert pinned != _names(_build(specs, shuffle_seed="other"))
+    assert pinned != sorted(GAMING)
+    assert set(pinned) == GAMING
+
+    default_order = _names(_build(specs))
+    assert default_order == _names(_build(specs, user_id=None))
+    assert default_order != sorted(GAMING)
+
+    same = _names(_build(specs, user_id="user-a"))
+    assert same == _names(_build(specs, user_id="user-a"))
+    assert same != _names(_build(specs, user_id="user-b"))
+
+    generator = random.Random(7)
+    state = generator.getstate()
+    via_rng = _names(_build(specs, user_id="user-a", rng=generator))
+    assert generator.getstate() == state
+    assert via_rng == _names(_build(specs, rng=random.Random(7)))
+    assert via_rng != same
+
+    without = _names(_build([spec for spec in specs if spec["ticker"] != "NTES"], shuffle_seed="pin"))
+    assert without == [ticker for ticker in pinned if ticker != "NTES"]
+
+
+def test_mixing_keeps_rank_signals_and_breaks_category_runs():
+    from app.services.cards import DislikedCompany, LikedCompany
+
+    quote = FIXED_NOW.replace(tzinfo=None)
+    live_cards = _build(
+        [
+            {
+                "ticker": "A1",
+                "interest": "gaming",
+                "current_price": 10,
+                "price_change_percent": 3.0,
+                "latest_quote_at": quote,
+            },
+            {
+                "ticker": "A2",
+                "interest": "gaming",
+                "current_price": 10,
+                "price_change_percent": 0.5,
+                "latest_quote_at": quote,
+            },
+            {"ticker": "B1", "interest": "travel"},
+        ],
+        live_on=True,
+        shuffle_seed="live",
+    )
+    assert _names(live_cards) == ["A1", "B1", "A2"]
+
+    liked = [
+        LikedCompany("GLIKE", "Liked Co", datetime(2026, 6, 1), frozenset({"gaming"}), "chips")
+    ]
+    boosted = _build(
+        [
+            {"ticker": "MATCH", "interest": "gaming", "sub_theme": "chips"},
+            {"ticker": "OTHER", "interest": "gaming", "sub_theme": "other"},
+            {"ticker": "TRIP", "interest": "travel"},
+        ],
+        liked=liked,
+        interests={"gaming", "travel"},
+        shuffle_seed="sub",
+    )
+    assert _names(boosted) == ["MATCH", "TRIP", "OTHER"]
+    assert boosted[0]["because_liked"] == "Liked Co"
+    assert boosted[2]["because_liked"] == "Liked Co"
+    assert boosted[1]["because_liked"] is None
+
+    # Net affinity is 0, so the name stays empty. The sub_theme boost still ranks.
+    guarded = _build(
+        [
+            {"ticker": "MATCH", "interest": "gaming", "sub_theme": "chips"},
+            {"ticker": "OTHER", "interest": "gaming", "sub_theme": "other"},
+            {"ticker": "TRIP", "interest": "travel"},
+        ],
+        liked=liked,
+        disliked=[
+            DislikedCompany("D1", datetime(2026, 7, 1), frozenset({"gaming"}), "studios"),
+            DislikedCompany("D2", datetime(2026, 8, 1), frozenset({"gaming"}), "studios"),
+        ],
+        interests={"gaming", "travel"},
+        shuffle_seed="guard",
+    )
+    assert _names(guarded) == ["MATCH", "TRIP", "OTHER"]
+    assert all(card["because_liked"] is None for card in guarded)
+
+    leads = set()
+    firsts = set()
+    specs = [
+        {"ticker": ticker, "interest": interest}
+        for interest, names in (
+            ("gaming", ("G1", "G2", "G3", "G4")),
+            ("travel", ("T1", "T2", "T3", "T4")),
+            ("music", ("M1", "M2", "M3", "M4")),
+        )
+        for ticker in names
+    ]
+    for index in range(24):
+        cards = _build(specs, shuffle_seed=f"user-{index}", interests={"gaming", "travel", "music"})
+        tickers = _names(cards)
+        assert len(tickers) == len(set(tickers)) == 12
+        assert {card["interest"] for card in cards} == {"gaming", "travel", "music"}
+        _assert_no_consecutive_while_another_remains(cards)
+        leads.add(cards[0]["interest"])
+        firsts.add(cards[0]["ticker"])
+        by_interest = {}
+        for card in cards:
+            by_interest.setdefault(card["interest"], []).append(card["ticker"])
+        for interest, names in by_interest.items():
+            alone = _names(
+                _build(
+                    [spec for spec in specs if spec["interest"] == interest],
+                    shuffle_seed=f"user-{index}",
+                    interests={interest},
+                )
+            )
+            assert names == alone
+    assert len(leads) >= 2
+    assert len(firsts) >= 2
+
+
+def test_collab_boost_is_mixed_with_the_other_interest(monkeypatch):
+    from app.services.cards import LikedCompany
+
+    def fake_scores(_db, **_kwargs):
+        return {"BOOST": 2}
+
+    monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
+    monkeypatch.setattr("app.services.ranking.collab_scores", fake_scores)
+    liked = [LikedCompany("LIKED", "Liked", datetime(2026, 1, 1), frozenset({"gaming"}), None)]
+    specs = [
+        {"ticker": "BOOST", "interest": "gaming"},
+        {"ticker": "G2", "interest": "gaming"},
+        {"ticker": "T1", "interest": "travel"},
+        {"ticker": "T2", "interest": "travel"},
+    ]
+    cards = _build(specs, user_id="user-1", liked=liked, db=object(), shuffle_seed="collab")
+    assert _names(cards)[0] == "BOOST"
+    assert [card["interest"] for card in cards] == ["gaming", "travel", "gaming", "travel"]
+    assert cards[2]["ticker"] == "G2"
+    assert {card["ticker"] for card in cards} == {"BOOST", "G2", "T1", "T2"}
+    assert all(card["because_liked"] == "Liked" for card in cards if card["interest"] == "gaming")
+    assert all(card["because_liked"] is None for card in cards if card["interest"] == "travel")
+
+    monkeypatch.delenv("FUND_COLLAB_SIGNALS", raising=False)
+    off = _build(specs, user_id="user-1", liked=liked, db=object(), shuffle_seed="collab")
+    assert off[0]["interest"] == "gaming"
+    assert [card["interest"] for card in off] == ["gaming", "travel", "gaming", "travel"]
+    assert "collab_score" not in cards[0]
+
+
+def test_multi_category_feed_mixes_per_user_and_keeps_m4_signals(client, monkeypatch):
+    def boom(*_args, **_kwargs):
+        raise AssertionError("network call during /cards")
+
+    monkeypatch.setattr("urllib.request.urlopen", boom)
+
+    gaming_travel = _onboard(client, ["gaming", "travel"])
+    again = _onboard(client, ["gaming", "travel"])
+    music_too = _onboard(client, ["gaming", "travel", "music"])
+    first = _cards(client, gaming_travel)
+    second = _cards(client, again)
+    third = _cards(client, music_too)
+    for cards, allowed, picked in (
+        (first, GAMING | TRAVEL, {"gaming", "travel"}),
+        (second, GAMING | TRAVEL, {"gaming", "travel"}),
+        (third, GAMING | TRAVEL | MUSIC, {"gaming", "travel", "music"}),
+    ):
+        tickers = [card["ticker"] for card in cards]
+        assert set(tickers) == allowed
+        assert len(tickers) == len(set(tickers))
+        assert {card["interest"] for card in cards} <= picked
+        for card in cards:
+            assert card["interest"] in picked
+            assert "rank_score" not in card
+        _assert_no_consecutive_while_another_remains(cards)
+    assert first == _cards(client, gaming_travel)
+    assert [card["ticker"] for card in first] != [card["ticker"] for card in second]
+    assert [card["ticker"] for card in third] == [
+        card["ticker"] for card in _cards(client, music_too)
+    ]
+
+    user_id = _onboard(client, ["gaming", "travel"])
+    other = _onboard(client, ["gaming", "travel"])
+    assert client.post("/like", json={"user_id": user_id, "ticker": "NVDA"}).status_code == 200
+    assert client.post("/like", json={"user_id": other, "ticker": "NVDA"}).status_code == 200
+    liked = _cards(client, user_id)
+    other_liked = _cards(client, other)
+    assert liked[0]["ticker"] == "AMD"
+    assert liked[0]["because_liked"] == "NVIDIA"
+    assert liked[0]["interest"] == "gaming"
+    assert [card["interest"] for card in liked] == ["gaming", "travel"] * 7 + ["travel"]
+    gaming_names = [card["ticker"] for card in liked if card["interest"] == "gaming"]
+    assert gaming_names[0] == "AMD"
+    assert set(gaming_names) == GAMING - {"NVDA"}
+    for card in liked:
+        if card["interest"] == "gaming":
+            assert card["because_liked"] == "NVIDIA"
+        else:
+            assert card["because_liked"] is None
+            assert card["ticker"] in TRAVEL
+    assert [card["ticker"] for card in liked] != [card["ticker"] for card in other_liked]
+    assert other_liked[0]["ticker"] == "AMD"
+    assert liked == _cards(client, user_id)
+    _assert_no_consecutive_while_another_remains(liked)

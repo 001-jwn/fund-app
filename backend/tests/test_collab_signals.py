@@ -46,34 +46,17 @@ CARD_KEYS = {
     "sparkline_points",
 }
 
-# R1 after a Tesla like, Rivian still on auto_ev: Rivian, then the rest A–Z.
-R1_AFTER_TSLA = ["RIVN", "APTV", "BWA", "F", "GM", "RACE", "TM"]
-# Rivian's sub_theme cleared, so every remaining auto name ties and stays A–Z.
-BLANK_ALPHA = ["APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM"]
+# R1 after a Tesla like, Rivian still on auto_ev: Rivian alone on top, then a tie.
+R1_AFTER_TSLA = {"RIVN", "APTV", "BWA", "F", "GM", "RACE", "TM"}
+# Rivian's sub_theme cleared, so every remaining auto name ties.
+BLANK_TIED = {"APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM"}
 # Ford has a flat cached quote (+1 live) and Rivian's sub_theme is blank.
-WEDGE_ZERO = ["F", "APTV", "BWA", "GM", "RACE", "RIVN", "TM"]
-WEDGE_PLUS_ONE = ["F", "RIVN", "APTV", "BWA", "GM", "RACE", "TM"]
-WEDGE_PLUS_TWO = ["RIVN", "F", "APTV", "BWA", "GM", "RACE", "TM"]
-# Two interests, Rivian blanked and given +2. Diversity still breaks a third auto.
-DIVERSITY_PLUS_TWO = [
-    "RIVN",
-    "APTV",
-    "AMD",
-    "BWA",
-    "F",
-    "MSFT",
-    "GM",
-    "RACE",
-    "NTES",
-    "TM",
-    "NVDA",
-    "RBLX",
-    "SONY",
-    "TTWO",
-    "U",
-]
-
-WEDGE_ORDER = {"zero": WEDGE_ZERO, "plus_one": WEDGE_PLUS_ONE, "plus_two": WEDGE_PLUS_TWO}
+# Higher tiers come first. Order inside a tier is the per-user tie-break.
+WEDGE_TIERS = {
+    "zero": [{"F"}, {"APTV", "BWA", "GM", "RACE", "RIVN", "TM"}],
+    "plus_one": [{"F", "RIVN"}, {"APTV", "BWA", "GM", "RACE", "TM"}],
+    "plus_two": [{"RIVN"}, {"F"}, {"APTV", "BWA", "GM", "RACE", "TM"}],
+}
 WEDGE_POINTS = {"zero": 0, "plus_one": 1, "plus_two": 2}
 
 
@@ -237,13 +220,32 @@ def _payloads(cards):
     return {card["ticker"]: card for card in cards}
 
 
-def _assert_no_third_while_another_remains(cards):
-    for index in range(2, len(cards)):
-        interest = cards[index]["interest"]
-        if cards[index - 1]["interest"] != interest or cards[index - 2]["interest"] != interest:
+def _assert_tiers(tickers, tiers):
+    index = 0
+    for tier in tiers:
+        size = len(tier)
+        assert set(tickers[index : index + size]) == set(tier)
+        index += size
+    assert index == len(tickers)
+
+
+def _assert_no_consecutive_while_another_remains(cards):
+    interests = [card["interest"] for card in cards]
+    for index in range(1, len(interests)):
+        if interests[index] != interests[index - 1]:
             continue
-        rest = {card["interest"] for card in cards[index:]}
-        assert rest == {interest}
+        assert set(interests[index - 1 :]) == {interests[index]}
+
+
+def _assert_tied_with_flag_off(client, user_id, monkeypatch, expected):
+    """A zero collab score leaves the per-user tie-break where the flag-off deck put it."""
+    _set_flag(monkeypatch, None)
+    off = _tickers(client, user_id)
+    monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
+    on = _tickers(client, user_id)
+    assert on == off
+    assert set(on) == set(expected)
+    assert on == _tickers(client, user_id)
 
 
 class _PeerWatch:
@@ -332,7 +334,9 @@ def test_flag_off_matches_r1_bytes_and_skips_the_peer_query(client, monkeypatch)
     watch = _watch_peer_query(monkeypatch)
     try:
         baseline = _body(client, user_id)
-        assert _tickers(client, user_id) == R1_AFTER_TSLA
+        rivn_first = _tickers(client, user_id)
+        assert rivn_first[0] == "RIVN"
+        assert set(rivn_first) == R1_AFTER_TSLA
         _add_peers(_repeat(20, ("TSLA", "RIVN")))
         # Fixture inserts mention peer ids. The checks below cover /cards only.
         watch.blobs.clear()
@@ -372,7 +376,7 @@ def test_nine_qualifying_peers_score_zero(client, monkeypatch):
     user_id = _onboard(client, ["automobile"])
     _like(client, user_id, "TSLA")
     _add_peers(_repeat(9, ("TSLA", "RIVN")))
-    assert _tickers(client, user_id) == BLANK_ALPHA
+    _assert_tied_with_flag_off(client, user_id, monkeypatch, BLANK_TIED)
     scores = _score_map(user_id, ["automobile"], ["TSLA"], AUTO - {"TSLA"})
     assert scores == {}
 
@@ -384,7 +388,7 @@ def test_single_like_users_do_not_fill_the_pool(client, monkeypatch):
     _like(client, user_id, "TSLA")
     # Nine real co-likers would be +2 if the fifteen single-like users counted.
     _add_peers(_repeat(9, ("TSLA", "RIVN")) + _repeat(15, ("NVDA",)))
-    assert _tickers(client, user_id) == BLANK_ALPHA
+    _assert_tied_with_flag_off(client, user_id, monkeypatch, BLANK_TIED)
     scores = _score_map(user_id, ["automobile"], ["TSLA"], AUTO - {"TSLA"})
     assert scores == {}
 
@@ -396,7 +400,7 @@ def test_two_co_likes_at_a_perfect_rate_still_score_zero(client, monkeypatch):
     _like(client, user_id, "TSLA")
     # Eight peers qualify without liking Tesla, so total_L is 2 and the rate is 1.
     _add_peers(_repeat(2, ("TSLA", "RIVN")) + _repeat(8, ("NVDA", "AMD")))
-    assert _tickers(client, user_id) == BLANK_ALPHA
+    _assert_tied_with_flag_off(client, user_id, monkeypatch, BLANK_TIED)
     assert _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN"]) == {}
 
 
@@ -412,7 +416,7 @@ def test_co_likes_must_be_greater_than_co_dislikes(client, monkeypatch, co_disli
         + _repeat(co_dislikes, ("TSLA", "NVDA"), ("RIVN",))
         + _repeat(neutrals, ("TSLA", "NVDA"))
     )
-    assert _tickers(client, user_id) == BLANK_ALPHA
+    _assert_tied_with_flag_off(client, user_id, monkeypatch, BLANK_TIED)
     assert _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN", "F"]) == {}
 
 
@@ -445,20 +449,24 @@ def test_rate_rules_lift_rivn_by_a_fixed_step(client, monkeypatch, co_likes, tot
 
     _set_flag(monkeypatch, None)
     off = _cards(client, user_id)
-    assert [card["ticker"] for card in off] == WEDGE_ZERO
+    _assert_tiers([card["ticker"] for card in off], WEDGE_TIERS["zero"])
 
     monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
     on = _cards(client, user_id)
     again = _cards(client, user_id)
-    assert [card["ticker"] for card in on] == WEDGE_ORDER[kind]
+    _assert_tiers([card["ticker"] for card in on], WEDGE_TIERS[kind])
     assert on == again
+    if kind == "zero":
+        assert [card["ticker"] for card in on] == [card["ticker"] for card in off]
+    elif kind == "plus_two":
+        assert [card["ticker"] for card in on] != [card["ticker"] for card in off]
     _assert_cards_unchanged(off, on)
     scores = _score_map(user_id, ["automobile"], ["TSLA"], AUTO - {"TSLA"})
     assert scores.get("RIVN", 0) == WEDGE_POINTS[kind]
     assert all(ticker == "RIVN" or value == 0 for ticker, value in scores.items())
 
 
-def test_equal_lifts_keep_ticker_order_and_plus_two_beats_plus_one(client, monkeypatch):
+def test_plus_two_beats_a_tied_plus_one_pair(client, monkeypatch):
     _blank_sub_theme("RIVN")
     _flat_quote("F")
     _enable_live(monkeypatch)
@@ -475,7 +483,11 @@ def test_equal_lifts_keep_ticker_order_and_plus_two_beats_plus_one(client, monke
         rows.append((tuple(likes), ()))
     _add_peers(rows)
     monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
-    assert _tickers(client, user_id) == ["RIVN", "F", "TM", "APTV", "BWA", "GM", "RACE"]
+    # Rivian is +2. Ford's live +1 ties Toyota's +1. The rest stay behind that pair.
+    _assert_tiers(
+        _tickers(client, user_id),
+        [{"RIVN"}, {"F", "TM"}, {"APTV", "BWA", "GM", "RACE"}],
+    )
     scores = _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN", "TM", "F", "APTV"])
     assert scores.get("RIVN", 0) == 2
     assert scores.get("TM", 0) == 1
@@ -483,7 +495,7 @@ def test_equal_lifts_keep_ticker_order_and_plus_two_beats_plus_one(client, monke
     assert scores.get("APTV", 0) == 0
 
 
-def test_tied_plus_one_candidates_stay_in_ticker_order(client, monkeypatch):
+def test_tied_plus_one_candidates_share_one_tier(client, monkeypatch):
     _blank_sub_theme("RIVN")
     _flat_quote("F")
     _enable_live(monkeypatch)
@@ -497,8 +509,11 @@ def test_tied_plus_one_candidates_stay_in_ticker_order(client, monkeypatch):
         rows.append((tuple(likes), ()))
     _add_peers(rows)
     monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
-    # Ford, Rivian, and Toyota tie at 4. A–Z, not Z–A.
-    assert _tickers(client, user_id) == ["F", "RIVN", "TM", "APTV", "BWA", "GM", "RACE"]
+    # Ford, Rivian, and Toyota tie at 4. Their order is the per-user tie-break.
+    _assert_tiers(
+        _tickers(client, user_id),
+        [{"F", "RIVN", "TM"}, {"APTV", "BWA", "GM", "RACE"}],
+    )
     scores = _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN", "TM", "F"])
     assert scores.get("RIVN", 0) == 1
     assert scores.get("TM", 0) == 1
@@ -574,16 +589,19 @@ def test_diversity_pass_still_runs_after_the_lift(client, monkeypatch):
 
     _set_flag(monkeypatch, None)
     off = _cards(client, user_id)
-    assert off[0]["ticker"] == "APTV"
+    assert off[0]["interest"] == "automobile"
+    assert off[1]["interest"] == "gaming"
+    _assert_no_consecutive_while_another_remains(off)
 
     monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
     on = _cards(client, user_id)
-    assert [card["ticker"] for card in on] == DIVERSITY_PLUS_TWO
-    assert [card["ticker"] for card in on] != [card["ticker"] for card in off]
+    assert on[0]["ticker"] == "RIVN"
+    assert on[1]["interest"] == "gaming"
+    assert on[2]["interest"] == "automobile"
     _assert_cards_unchanged(off, on)
-    _assert_no_third_while_another_remains(on)
-    # limit is applied after diversity, so the third card is the Gaming name pulled forward.
-    assert _tickers(client, user_id, limit=3) == ["RIVN", "APTV", "AMD"]
+    _assert_no_consecutive_while_another_remains(on)
+    # limit is applied after mixing, so the short page is the deck prefix.
+    assert _tickers(client, user_id, limit=3) == [card["ticker"] for card in on][:3]
     assert _score_map(user_id, ["automobile", "gaming"], ["TSLA"], {"RIVN", "NVDA"}).get("NVDA", 0) == 0
     assert _score_map(user_id, ["automobile", "gaming"], ["TSLA"], {"RIVN"}).get("RIVN", 0) == 2
 
@@ -601,17 +619,19 @@ def test_cross_interest_pairs_do_not_boost_or_surface_outsiders(client, monkeypa
     after = _cards(client, user_id)
     assert after == before
     tickers = [card["ticker"] for card in after]
-    assert tickers[2] == "AMD"
+    assert tickers[0] == "RIVN"
     assert "NVDA" in tickers
-    assert tickers.index("AMD") < tickers.index("NVDA")
     assert "ZZTOP" not in tickers
     assert set(tickers) == (GAMING | AUTO) - {"TSLA"}
+    _assert_no_consecutive_while_another_remains(after)
     assert _score_map(user_id, ["gaming", "automobile"], ["TSLA"], {"NVDA", "RIVN", "ZZTOP"}) == {}
 
     auto_only = _onboard(client, ["automobile"])
     _like(client, auto_only, "TSLA")
     auto_cards = _cards(client, auto_only)
-    assert [card["ticker"] for card in auto_cards] == R1_AFTER_TSLA
+    auto_tickers = [card["ticker"] for card in auto_cards]
+    assert auto_tickers[0] == "RIVN"
+    assert set(auto_tickers) == R1_AFTER_TSLA
     assert "NVDA" not in {card["ticker"] for card in auto_cards}
     assert "ZZTOP" not in {card["ticker"] for card in auto_cards}
 
@@ -623,15 +643,17 @@ def test_non_seed_tickers_are_not_anchors_or_candidates(client, monkeypatch):
 
     seeded = _onboard(client, ["automobile"])
     _like(client, seeded, "TSLA")
-    # Fake Motors shares Automobile, but it is not one of the seed tickers, so it stays A–Z.
-    assert _tickers(client, seeded) == ["RIVN", "APTV", "BWA", "F", "FAKE", "GM", "RACE", "TM"]
+    # Fake Motors shares Automobile, but it is not one of the seed tickers, so it is not lifted.
+    seeded_tickers = _tickers(client, seeded)
+    assert seeded_tickers[0] == "RIVN"
+    assert set(seeded_tickers) == {"RIVN", "APTV", "BWA", "F", "FAKE", "GM", "RACE", "TM"}
     assert _score_map(seeded, ["automobile"], ["TSLA"], {"FAKE", "RIVN"}).get("FAKE", 0) == 0
     assert _score_map(seeded, ["automobile"], ["TSLA"], {"RIVN"}).get("RIVN", 0) == 2
 
     outsider = _onboard(client, ["automobile"])
     _like(client, outsider, "FAKE")
     # A like of a non-seed does not anchor Rivian, even when every peer liked both.
-    assert _tickers(client, outsider) == ["APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM", "TSLA"]
+    assert set(_tickers(client, outsider)) == {"APTV", "BWA", "F", "GM", "RACE", "RIVN", "TM", "TSLA"}
     assert _score_map(outsider, ["automobile"], ["FAKE"], {"RIVN", "TSLA"}) == {}
 
 
@@ -646,7 +668,10 @@ def test_requesting_user_does_not_fill_the_pool(client, monkeypatch):
     monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
     on = _cards(client, user_id)
     # Nine others plus this user (Tesla and GM) is still under 10. Rivian stays tied with Ford.
-    assert [card["ticker"] for card in on] == ["F", "RACE", "RIVN", "TM", "APTV", "BWA"]
+    _assert_tiers(
+        [card["ticker"] for card in on],
+        [{"F", "RACE", "RIVN", "TM"}, {"APTV", "BWA"}],
+    )
     assert on == off
     assert _score_map(user_id, ["automobile"], ["TSLA", "GM"], ["RIVN"]) == {}
 
@@ -675,8 +700,13 @@ def test_disliked_ticker_stays_hidden_when_peers_would_boost_it(client, monkeypa
     )
     # The pair itself is +1 if this user's dislike is ignored. The card still never appears.
     assert _score_map(user_id, ["automobile"], ["TSLA"], ["RIVN", "F"]).get("RIVN", 0) == 1
-    assert _tickers(client, user_id) == ["APTV", "BWA", "F", "GM", "RACE", "TM"]
-    assert "RIVN" not in _tickers(client, user_id)
+    _set_flag(monkeypatch, None)
+    hidden_off = _tickers(client, user_id)
+    monkeypatch.setenv("FUND_COLLAB_SIGNALS", "1")
+    hidden_on = _tickers(client, user_id)
+    assert hidden_on == hidden_off
+    assert set(hidden_on) == {"APTV", "BWA", "F", "GM", "RACE", "TM"}
+    assert "RIVN" not in hidden_on
 
 
 def test_no_new_fields_on_cards_health_or_matches(client, monkeypatch, caplog):

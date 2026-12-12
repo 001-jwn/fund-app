@@ -8,7 +8,9 @@ Finnhub mode is on.
 
 from __future__ import annotations
 
+import hashlib
 import math
+import random
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy.orm import Session
@@ -34,6 +36,8 @@ _NEWS_FRESH = timedelta(hours=48)
 _EARNINGS_FETCH = timedelta(days=2)
 _EARNINGS_AHEAD = timedelta(days=7)
 _OPEN = (9, 30, 0, 0)
+# Used only when a caller has no user_id, rng, or shuffle_seed. Not A–Z.
+_DEFAULT_TIE_SEED = "fund-default"
 
 
 def clean_sub_theme(value: str | None) -> str | None:
@@ -101,8 +105,15 @@ def build_ranked_cards(
     live_on: bool | None = None,
     db: Session | None = None,
     user_id: str | None = None,
+    rng: random.Random | None = None,
+    shuffle_seed: str | int | None = None,
 ) -> list[dict]:
-    """Matching cards, highest rank_score first, then the diversity pass.
+    """Matching cards, highest rank_score first, then the mixing pass.
+
+    Equal rank_score values break on a hash of the user id and the ticker.
+    The same user keeps that order across calls. A different user id changes
+    it, and the order is not A–Z. rng or shuffle_seed overrides the hash for
+    tests. With neither and no user_id, the hash uses a fixed default.
 
     collab_score is folded into the sort key only. It is not stored on the card,
     so why_line and because_liked stay on the R1 path.
@@ -142,7 +153,13 @@ def build_ranked_cards(
         )
         rank = swipe + live_points + collab_by_ticker.get(company.ticker, 0)
         scored.append((rank, company.ticker, card))
-    scored.sort(key=lambda item: (-item[0], item[1]))
+    tokens = _tie_tokens(
+        [ticker for _rank, ticker, _card in scored],
+        user_id=user_id,
+        rng=rng,
+        shuffle_seed=shuffle_seed,
+    )
+    scored.sort(key=lambda item: (-item[0], tokens[item[1]], item[1]))
     ordered = [item[2] for item in scored]
     return apply_diversity(ordered, user_interests)
 
@@ -239,12 +256,13 @@ def live_score(
 
 
 def apply_diversity(cards: list[dict], user_interests: set[str]) -> list[dict]:
-    """Avoid a third card in a row from one interest while another remains.
+    """Do not place the same interest twice in a row while another remains.
 
     Only when the user picked two or more interests and the remaining cards
-    still span two or more of those interests. The next card from another
-    interest is the highest ranked one still left. A single leftover interest
-    keeps its sorted order, even if that is a run longer than two.
+    still span two or more interests. The list is already ranked, so the next
+    card of a different interest is the highest one still left, including the
+    per-user tie-break among equal scores. A single leftover interest keeps
+    its sorted order, even when that is a run.
     """
     if len(user_interests) < 2:
         return list(cards)
@@ -253,14 +271,15 @@ def apply_diversity(cards: list[dict], user_interests: set[str]) -> list[dict]:
     remaining = list(cards)
     ordered: list[dict] = []
     while remaining:
-        left = {card["interest"] for card in remaining}
-        if len(left) < 2:
+        if len({card["interest"] for card in remaining}) < 2:
             ordered.extend(remaining)
             break
         head = remaining[0]
-        if _would_be_third(ordered, head["interest"]):
+        if ordered and head["interest"] == ordered[-1]["interest"]:
             index = next(
-                i for i, card in enumerate(remaining) if card["interest"] != head["interest"]
+                i
+                for i, card in enumerate(remaining)
+                if card["interest"] != ordered[-1]["interest"]
             )
             ordered.append(remaining.pop(index))
         else:
@@ -414,12 +433,44 @@ def _count_sub(swipes, sub_theme: str, interest: str) -> int:
     return total
 
 
-def _would_be_third(ordered: list[dict], interest: str) -> bool:
-    return (
-        len(ordered) >= 2
-        and ordered[-1]["interest"] == interest
-        and ordered[-2]["interest"] == interest
-    )
+def _tie_tokens(
+    tickers: list[str],
+    *,
+    user_id: str | None,
+    rng: random.Random | None,
+    shuffle_seed: str | int | None,
+) -> dict[str, bytes]:
+    """One order key per ticker. Same inputs, same keys. Not alphabetical.
+
+    rng wins, then shuffle_seed, then user_id, then a fixed default. The key
+    depends on the ticker, not on which other tickers are in the deck, so
+    dropping a card does not reshuffle the rest of an equal-score tier.
+    """
+    unique = list(dict.fromkeys(tickers))
+    if rng is not None:
+        chooser = random.Random()
+        chooser.setstate(rng.getstate())
+        drawn: dict[str, bytes] = {}
+        for ticker in sorted(unique):
+            drawn[ticker] = _rng_bytes(chooser)
+        return drawn
+    material = _tie_material(user_id, shuffle_seed)
+    return {
+        ticker: hashlib.sha256(f"{material}\0{ticker}".encode("utf-8")).digest()
+        for ticker in unique
+    }
+
+
+def _tie_material(user_id: str | None, shuffle_seed: str | int | None) -> str:
+    if shuffle_seed is not None:
+        return f"seed:{shuffle_seed}"
+    if user_id:
+        return f"user:{user_id}"
+    return f"user:{_DEFAULT_TIE_SEED}"
+
+
+def _rng_bytes(chooser: random.Random) -> bytes:
+    return chooser.randbytes(16)
 
 
 def _clamp(value: int) -> int:
