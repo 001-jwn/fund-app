@@ -174,3 +174,38 @@ export function nextQueueAfterLike(queue, likedTicker, freshCards) {
   }
   return [upcoming, ...fresh];
 }
+
+// A company logo only when the value is an http or https URL.
+// javascript:, data:, blank, and other schemes fall back to the monogram.
+export function safeLogoUrl(value) {
+  if (typeof value !== "string") return "";
+  const raw = value.trim();
+  if (!raw || /[\s\u0000-\u001f]/.test(raw)) return "";
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (_err) {
+    return "";
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+  if (!parsed.hostname) return "";
+  return raw;
+}
+
+// The badge src, or "" when the URL is unsafe or this card's URL already failed.
+// A new ticker, or a new URL on the same ticker, is tried again.
+export function companyLogoSrc(card, failed) {
+  if (!card || typeof card !== "object") return "";
+  const safe = safeLogoUrl(card.logo_url);
+  if (!safe) return "";
+  const ticker = typeof card.ticker === "string" ? card.ticker : "";
+  if (
+    failed
+    && typeof failed === "object"
+    && failed.url === safe
+    && failed.ticker === ticker
+  ) {
+    return "";
+  }
+  return safe;
+}

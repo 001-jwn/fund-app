@@ -4,9 +4,11 @@ import test from "node:test";
 import {
   LIVE_DATA_BANNER,
   PRICE_UNAVAILABLE,
+  companyLogoSrc,
   liveDataMissing,
   priceLine,
   roundHalfUpOneDecimal,
+  safeLogoUrl,
   showLiveDataBanner,
 } from "./cardText.js";
 
@@ -142,4 +144,61 @@ test("the data banner is only for a price or news gap that is actually on screen
   assert.equal(showLiveDataBanner({ screen: "updates", card: missingPrice, matches: [missingPrice] }), false);
   assert.equal(LIVE_DATA_BANNER, "Live prices and news aren't available right now.");
   assert.equal(LIVE_DATA_BANNER.toLowerCase().includes("key"), false);
+});
+
+test("a company logo url is only http or https", () => {
+  assert.equal(safeLogoUrl("https://cdn.example/nvda.png"), "https://cdn.example/nvda.png");
+  assert.equal(safeLogoUrl("http://cdn.example/amd.png"), "http://cdn.example/amd.png");
+  assert.equal(safeLogoUrl("  https://cdn.example/sne.png  "), "https://cdn.example/sne.png");
+  assert.equal(safeLogoUrl("HTTPS://cdn.example/lyv.png"), "HTTPS://cdn.example/lyv.png");
+  for (const bad of [
+    "",
+    "   ",
+    null,
+    undefined,
+    "javascript:alert(1)",
+    "JavaScript:alert(1)",
+    " javascript:alert(1)",
+    "javascript:https://cdn.example/a.png",
+    "data:image/png;base64,aaaa",
+    "DATA:text/html,hi",
+    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>",
+    "ftp://cdn.example/a.png",
+    "file:///tmp/logo.png",
+    "blob:https://example.com/uuid",
+    "//cdn.example/a.png",
+    "/logo.png",
+    "https://",
+    "http://",
+    1,
+    0,
+    true,
+    false,
+    {},
+    [],
+    { url: "https://cdn.example/a.png" },
+  ]) {
+    assert.equal(safeLogoUrl(bad), "", String(bad));
+  }
+});
+
+test("a failed logo url falls back until the ticker or url changes", () => {
+  const nvda = { ticker: "NVDA", logo_url: "https://cdn.example/nvda.png" };
+  const broken = { ticker: "NVDA", url: "https://cdn.example/nvda.png" };
+  assert.equal(companyLogoSrc(nvda, null), "https://cdn.example/nvda.png");
+  assert.equal(companyLogoSrc(nvda, broken), "");
+  assert.equal(
+    companyLogoSrc({ ticker: "AMD", logo_url: "https://cdn.example/nvda.png" }, broken),
+    "https://cdn.example/nvda.png"
+  );
+  assert.equal(
+    companyLogoSrc({ ticker: "NVDA", logo_url: "https://cdn.example/nvda-2.png" }, broken),
+    "https://cdn.example/nvda-2.png"
+  );
+  assert.equal(companyLogoSrc({ ticker: "NVDA", logo_url: "" }, null), "");
+  assert.equal(companyLogoSrc({ ticker: "NVDA", logo_url: null }, broken), "");
+  assert.equal(companyLogoSrc({ ticker: "NVDA", logo_url: "javascript:alert(1)" }, null), "");
+  assert.equal(companyLogoSrc({ ticker: "NVDA", logo_url: "data:image/png;base64,aa" }, null), "");
+  assert.equal(companyLogoSrc(null, null), "");
+  assert.equal(companyLogoSrc(undefined, broken), "");
 });

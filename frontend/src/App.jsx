@@ -26,6 +26,7 @@ import {
 import {
   LIVE_DATA_BANNER,
   becauseLikedText,
+  companyLogoSrc,
   nextQueueAfterLike,
   priceLine,
   showLiveDataBanner,
@@ -157,6 +158,43 @@ function MiniSparkline({ card, appearance }) {
   );
 }
 
+const LOGO_BADGE = {
+  backgroundColor: "#FFFFFF",
+  borderRadius: 11,
+  width: 36,
+  height: 36,
+  padding: 4,
+  overflow: "hidden",
+  alignItems: "center",
+  justifyContent: "center",
+  display: "flex",
+  flexShrink: 0,
+};
+
+function logoAlt(card) {
+  const name = companyLabel(card);
+  return name ? `${name} logo` : "";
+}
+
+function CompanyMark({ card }) {
+  const [failed, setFailed] = useState(null);
+  const src = companyLogoSrc(card, failed);
+  if (!src) {
+    return <div className="monogram" aria-hidden="true">{monogramLetter(card)}</div>;
+  }
+  const ticker = card && typeof card.ticker === "string" ? card.ticker : "";
+  return (
+    <div className="logo-badge" style={LOGO_BADGE}>
+      <img
+        src={src}
+        alt={logoAlt(card)}
+        onError={() => setFailed({ ticker, url: src })}
+        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+      />
+    </div>
+  );
+}
+
 function SinceLiked({ card, appearance }) {
   const model = sinceLikedModel(card);
   if (!model) return null;
@@ -181,7 +219,7 @@ export function CompanyCard({ card, showNews, children, appearance = "day", user
         style={{ background: `linear-gradient(145deg, ${gradient.from} 0%, ${gradient.to} 100%)` }}
       >
         <div className="hero-top">
-          <div className="monogram" aria-hidden="true">{monogramLetter(card)}</div>
+          <CompanyMark card={card} />
           <div className="kicker">{categoryKicker(card, userInterests)}</div>
           {price ? (
             <div className="price-pill" style={{ color: priceChangeColor(appearance, card.price_change_percent) }}>
@@ -618,6 +656,9 @@ export default function App() {
         } else {
           setQueue(rest);
         }
+      }
+      if (typeof window !== "undefined") {
+        window.scrollTo?.({ top: 0, behavior: "smooth" });
       }
       return true;
     } catch (err) {
