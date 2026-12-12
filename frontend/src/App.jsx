@@ -10,6 +10,8 @@ import {
 } from "./alertView";
 import { ALERTS_ENTRY_LABEL } from "./alertsView";
 import CalmAlerts from "./CalmAlerts";
+import { BrokerOpenLink, BrokerPicker } from "./BrokerControls";
+import { BROKER_STORAGE_KEY, normalizeBrokerId } from "./brokers";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
 import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
@@ -296,6 +298,7 @@ export default function App() {
   const [themeMode, setThemeMode] = useState(() => storedThemeMode(readStored(THEME_STORAGE_KEY)));
   const [systemScheme, setSystemScheme] = useState(currentSystemScheme);
   const [userInterests, setUserInterests] = useState(() => parseStoredInterests(readStored(INTERESTS_STORAGE_KEY)));
+  const [brokerId, setBrokerId] = useState(() => normalizeBrokerId(readStored(BROKER_STORAGE_KEY)));
   const [picked, setPicked] = useState([]);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -329,6 +332,12 @@ export default function App() {
     const next = storedThemeMode(mode);
     setThemeMode(next);
     writeStored(THEME_STORAGE_KEY, next);
+  }
+
+  function chooseBroker(id) {
+    const next = normalizeBrokerId(id);
+    setBrokerId(next);
+    writeStored(BROKER_STORAGE_KEY, next);
   }
 
   function retryLoad() {
@@ -862,6 +871,7 @@ export default function App() {
           <DiscoverScreen
             userId={userId}
             appearance={appearance}
+            brokerId={brokerId}
             likedTickers={matches.map((match) => match.ticker)}
             onLiked={onDiscoverLiked}
             renderCard={(card) => (
@@ -879,6 +889,7 @@ export default function App() {
       {screen === "matches" ? (
         <section className="matches">
           <h2>Matches</h2>
+          <BrokerPicker brokerId={brokerId} onChange={chooseBroker} />
           {loading ? <p>Loading matches...</p> : null}
           {!loading && screenLoadError ? (
             <div className="state">
@@ -900,6 +911,7 @@ export default function App() {
               appearance={appearance}
               userInterests={userInterests}
             >
+              <BrokerOpenLink brokerId={brokerId} ticker={match.ticker} />
               <button
                 type="button"
                 onClick={() => unlikeMatch(match.ticker)}

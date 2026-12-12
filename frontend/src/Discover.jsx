@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BrokerOpenLink } from "./BrokerControls";
 import { discoverBarcode, discoverSearch, likeCompany } from "./api";
+import { DEFAULT_BROKER_ID, isPublicDiscoverMatch } from "./brokers";
 import { PRICE_UNAVAILABLE, priceLine, safeLogoUrl } from "./cardText";
 import {
   DISCOVER_COPY,
@@ -157,6 +159,7 @@ export function DiscoverResults({
   model,
   results,
   appearance = "day",
+  brokerId = DEFAULT_BROKER_ID,
   renderCard,
   onLike,
   onSearchAnother,
@@ -242,6 +245,9 @@ export function DiscoverResults({
                 {item.likeLabel}
               </button>
             ) : null}
+            {isPublicDiscoverMatch(item) ? (
+              <BrokerOpenLink brokerId={brokerId} ticker={item.ticker} />
+            ) : null}
             {item.actionLabel ? (
               <button type="button" onClick={onSearchAnother}>{item.actionLabel}</button>
             ) : null}
@@ -252,7 +258,14 @@ export function DiscoverResults({
   );
 }
 
-export default function DiscoverScreen({ userId, likedTickers = [], onLiked, renderCard, appearance = "day" }) {
+export default function DiscoverScreen({
+  userId,
+  likedTickers = [],
+  onLiked,
+  renderCard,
+  appearance = "day",
+  brokerId = DEFAULT_BROKER_ID,
+}) {
   const [query, setQuery] = useState("");
   const [barcodeInput, setBarcodeInput] = useState("");
   const [barcodeOpen, setBarcodeOpen] = useState(false);
@@ -509,6 +522,7 @@ export default function DiscoverScreen({ userId, likedTickers = [], onLiked, ren
         model={status === "ready" ? model : null}
         results={status === "ready" ? payloadResults(payload, origin) : []}
         appearance={appearance === "night" ? "night" : "day"}
+        brokerId={brokerId}
         renderCard={renderCard}
         onLike={like}
         onSearchAnother={searchAnother}

@@ -27,6 +27,8 @@ import {
 } from "./alertView";
 import { ALERTS_ENTRY_LABEL } from "./alertsView";
 import CalmAlerts from "./CalmAlerts";
+import { BrokerOpenButton, BrokerPicker } from "./BrokerControls";
+import { BROKER_STORAGE_KEY, normalizeBrokerId } from "./brokers";
 import CollectionsSection from "./Collections";
 import DiscoverScreen from "./Discover";
 import { collectionsAfterFailure, safeNewsUrl } from "./collectionsView";
@@ -716,6 +718,7 @@ export default function App() {
   const [userId, setUserId] = useState("");
   const [themeMode, setThemeMode] = useState("auto");
   const [userInterests, setUserInterests] = useState([]);
+  const [brokerId, setBrokerId] = useState(normalizeBrokerId(null));
   const [picked, setPicked] = useState([]);
   const [queue, setQueue] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -759,6 +762,12 @@ export default function App() {
     AsyncStorage.setItem(THEME_STORAGE_KEY, next).catch(() => {});
   }
 
+  function chooseBroker(id) {
+    const next = normalizeBrokerId(id);
+    setBrokerId(next);
+    AsyncStorage.setItem(BROKER_STORAGE_KEY, next).catch(() => {});
+  }
+
   function retryLoad() {
     setLoadError("");
     setLoadErrorScreen("");
@@ -794,11 +803,13 @@ export default function App() {
       AsyncStorage.getItem(USER_KEY),
       AsyncStorage.getItem(THEME_STORAGE_KEY),
       AsyncStorage.getItem(INTERESTS_STORAGE_KEY),
+      AsyncStorage.getItem(BROKER_STORAGE_KEY),
     ])
-      .then(([stored, theme, interests]) => {
+      .then(([stored, theme, interests, broker]) => {
         if (cancelled) return;
         setThemeMode(storedThemeMode(theme));
         setUserInterests(parseStoredInterests(interests));
+        setBrokerId(normalizeBrokerId(broker));
         if (!stored) return;
         setUserId(stored);
         setScreen("swipe");
@@ -1300,6 +1311,8 @@ export default function App() {
                 <DiscoverScreen
                   userId={userId}
                   appearance={appearance}
+                  brokerId={brokerId}
+                  onLinkError={setError}
                   active={screen === "discover"}
                   likedTickers={matches.map((match) => match.ticker)}
                   onLiked={onDiscoverLiked}
@@ -1313,6 +1326,7 @@ export default function App() {
             {ready && screen === "matches" ? (
               <View>
                 <Text style={styles.heading}>Matches</Text>
+                <BrokerPicker brokerId={brokerId} appearance={appearance} onChange={chooseBroker} />
                 {loading ? <Text style={styles.body}>Loading matches...</Text> : null}
                 {!loading && screenLoadError ? (
                   <View style={styles.state}>
@@ -1329,6 +1343,12 @@ export default function App() {
                 {!screenLoadError ? matches.map((match) => (
                   <View key={match.ticker} style={{ marginTop: 16 }}>
                     <CompanyCard card={match} showNews={false} onLinkError={setError}>
+                      <BrokerOpenButton
+                        brokerId={brokerId}
+                        ticker={match.ticker}
+                        appearance={appearance}
+                        onError={setError}
+                      />
                       <Action
                         label="Remove"
                         onPress={() => unlikeMatch(match.ticker)}

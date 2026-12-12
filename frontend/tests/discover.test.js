@@ -407,6 +407,7 @@ test("shared pure modules stay byte-identical and the quote vendor token stays o
     ["frontend/src/discoverView.js", "mobile/discoverView.js"],
     ["frontend/src/alertView.js", "mobile/alertView.js"],
     ["frontend/src/alertsView.js", "mobile/alertsView.js"],
+    ["frontend/src/brokers.js", "mobile/brokers.js"],
   ];
   for (const [web, phone] of pairs) {
     assert.equal(read(web), read(phone), web);
