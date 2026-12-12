@@ -33,6 +33,9 @@ CARD_KEYS = {
     "news_available",
     "news_status",
     "news_message",
+    "latest_news_source",
+    "latest_news_url",
+    "latest_news_published_at",
     "quarterly_summary",
     "last_quarter_date",
     "quarter_label",
@@ -44,6 +47,7 @@ CARD_KEYS = {
     "bull_case",
     "bear_case",
     "sparkline_points",
+    "is_curated",
 }
 
 # R1 after a Tesla like, Rivian still on auto_ev: Rivian alone on top, then a tie.

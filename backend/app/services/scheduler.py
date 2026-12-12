@@ -61,7 +61,7 @@ def stale_tickers(now: datetime | None = None) -> tuple[list[str], list[str], li
     try:
         rows = (
             session.query(Company)
-            .filter(Company.status == "active")
+            .filter(Company.status == "active", Company.is_curated.is_(True))
             .order_by(Company.ticker)
             .all()
         )

@@ -255,21 +255,35 @@ def test_f1_newest_passing_headline_wins():
 
 def test_trailing_ellipsis_is_trimmed_from_headline_and_summary():
     assert clean_summary(
-        "The auto supplier pointed to steady demand this quarter…  ",
+        "The auto supplier pointed to steady demand this quarter. More is on the way…  ",
         "Aptiv raises its outlook",
-    ) == "The auto supplier pointed to steady demand this quarter"
+    ) == "The auto supplier pointed to steady demand this quarter."
 
     picked = select_company_news(
         [{
             "headline": "Aptiv raises its outlook...",
-            "summary": "The auto supplier pointed to steady demand this quarter... ",
+            "summary": "The auto supplier pointed to steady demand this quarter. More is on the way... ",
             "datetime": 20,
         }],
         "APTV",
     )
     assert picked is not None
     assert picked.headline == "Aptiv raises its outlook"
-    assert picked.summary == "The auto supplier pointed to steady demand this quarter"
+    assert picked.summary == "The auto supplier pointed to steady demand this quarter."
+
+    # A cut-off with no complete sentence is omitted, and that article is not selected.
+    assert clean_summary(
+        "The auto supplier pointed to steady demand this quarter…  ",
+        "Aptiv raises its outlook",
+    ) is None
+    assert select_company_news(
+        [{
+            "headline": "Aptiv raises its outlook...",
+            "summary": "The auto supplier pointed to steady demand this quarter... ",
+            "datetime": 20,
+        }],
+        "APTV",
+    ) is None
 
     # A real sentence period is not a cut-off and stays on the card.
     assert clean_summary(

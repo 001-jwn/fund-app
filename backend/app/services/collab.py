@@ -15,7 +15,7 @@ from sqlalchemy import distinct, func
 from sqlalchemy.orm import Session
 
 from app.interests import ALLOWED_INTERESTS
-from app.models import Dislike, Like
+from app.models import Company, Dislike, Like
 from app.seed.load_seed import SEED_PATH
 
 MIN_QUALIFYING_PEERS = 10
@@ -144,12 +144,22 @@ def query_peer_signals(db: Session, user_id: str) -> PeerSignals | None:
     peer_list = list(peer_ids)
     like_rows = (
         db.query(Like.user_id, Like.ticker)
-        .filter(Like.user_id.in_(peer_list), Like.ticker.in_(seeds))
+        .join(Company, Company.ticker == Like.ticker)
+        .filter(
+            Like.user_id.in_(peer_list),
+            Like.ticker.in_(seeds),
+            Company.is_curated.is_(True),
+        )
         .all()
     )
     dislike_rows = (
         db.query(Dislike.user_id, Dislike.ticker)
-        .filter(Dislike.user_id.in_(peer_list), Dislike.ticker.in_(seeds))
+        .join(Company, Company.ticker == Dislike.ticker)
+        .filter(
+            Dislike.user_id.in_(peer_list),
+            Dislike.ticker.in_(seeds),
+            Company.is_curated.is_(True),
+        )
         .all()
     )
     return PeerSignals(

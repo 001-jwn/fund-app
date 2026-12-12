@@ -149,6 +149,8 @@ _MISSING_COMPANY_COLUMNS = (
     ("bear_case", "TEXT"),
     ("sparkline_json", "TEXT"),
     ("sparkline_updated_at", "DATETIME"),
+    # Existing rows are curated. Discover-liked stocks set this false themselves.
+    ("is_curated", "BOOLEAN"),
 )
 
 
@@ -226,6 +228,23 @@ def _ddl_type(column_type: str, dialect_name: str) -> str:
     return column_type
 
 
+def _column_ddl(name: str, column_type: str, dialect_name: str) -> str:
+    """DDL fragment for one added column.
+
+    `is_curated` is NOT NULL with a default so an existing companies table
+    fills every current row as curated. SQLite stores 1. PostgreSQL stores TRUE.
+    """
+    if name == "is_curated":
+        if column_type != "BOOLEAN":
+            raise RuntimeError("invalid column type")
+        literal = "TRUE" if dialect_name == "postgresql" else "1"
+        return f"BOOLEAN NOT NULL DEFAULT {literal}"
+    ddl = _ddl_type(column_type, dialect_name)
+    if ddl not in _DDL_TYPES:
+        raise RuntimeError("invalid column type")
+    return ddl
+
+
 def _add_missing_columns(table_name: str, columns: tuple[tuple[str, str], ...]) -> None:
     """Add columns that inspect() does not already see.
 
@@ -247,10 +266,7 @@ def _add_missing_columns(table_name: str, columns: tuple[tuple[str, str], ...]) 
             continue
         if _IDENT.fullmatch(name) is None:
             raise RuntimeError("invalid column name")
-        ddl = _ddl_type(column_type, dialect_name)
-        if ddl not in _DDL_TYPES:
-            raise RuntimeError("invalid column type")
-        pending.append((name, ddl))
+        pending.append((name, _column_ddl(name, column_type, dialect_name)))
     if not pending:
         return
     # One transaction per column. A duplicate-column error on PostgreSQL

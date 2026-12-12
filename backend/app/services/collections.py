@@ -166,6 +166,7 @@ def _active_companies(session: Session, stored_interest: str, disliked: set[str]
         .filter(
             CompanyInterest.interest == stored_interest,
             Company.status == "active",
+            Company.is_curated.is_(True),
         )
         .all()
     )

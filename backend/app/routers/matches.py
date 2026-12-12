@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from types import SimpleNamespace
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -11,7 +12,13 @@ from app.db import get_db
 from app.errors import USER_NOT_FOUND
 from app.models import Company, CompanyInterest, Like, Match, User, UserInterest
 from app.schemas import API_ERROR_RESPONSES, MatchOut, MatchesOut
-from app.services.cards import choose_interest_link, public_card
+from app.services.cards import (
+    DISCOVER_INTEREST,
+    DISCOVER_WHY_LINE,
+    choose_interest_link,
+    company_is_curated,
+    public_card,
+)
 
 router = APIRouter()
 
@@ -85,9 +92,16 @@ def get_matches(user_id: str = Query(...), db: Session = Depends(get_db)) -> Mat
         link = choose_interest_link(links, user_interests)
         if link is None and links:
             link = links[0]
-        if link is None:
+        curated = company_is_curated(company)
+        if link is None and curated:
             continue
+        if link is None:
+            link = SimpleNamespace(interest=DISCOVER_INTEREST, why_line=DISCOVER_WHY_LINE)
         payload = public_card(company, link)
+        if not curated:
+            payload["why_line"] = DISCOVER_WHY_LINE
+            if not links:
+                payload["interest"] = DISCOVER_INTEREST
         payload["matched_at"] = match.created_at.isoformat() if match.created_at else ""
         # The card price is already hidden when it cannot be shown. Do not
         # read company.current_price again, or a stale cache would become a percent.
