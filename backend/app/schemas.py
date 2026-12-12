@@ -53,6 +53,35 @@ class OnboardingIn(BaseModel):
 
 class OnboardingOut(BaseModel):
     user_id: str
+    interests: list[str] = Field(default_factory=list)
+
+
+class UserInterestsOut(BaseModel):
+    user_id: str
+    interests: list[str] = Field(default_factory=list)
+    resolved_pills: list[str] = Field(default_factory=list)
+
+
+class InterestPillOut(BaseModel):
+    slug: str
+    label: str
+    emoji: str
+    group: str
+    stock_count: int
+
+
+class InterestGroupOut(BaseModel):
+    slug: str
+    label: str
+    legacy_label: str
+    emoji: str
+    pills: list[InterestPillOut]
+
+
+class InterestPillsOut(BaseModel):
+    total_pills: int
+    total_curated_stocks: int
+    groups: list[InterestGroupOut]
 
 
 class SwipeIn(BaseModel):
@@ -111,6 +140,10 @@ class CardOut(BaseModel):
     sparkline_points: list[float] = Field(default_factory=list)
     # Seeded catalog companies are curated. Discover-saved other_public stocks are not.
     is_curated: bool = True
+    # Company pill tags, and the subset that matched this user. Empty for a
+    # Discover-saved other_public stock.
+    interest_pills: list[str] = Field(default_factory=list)
+    matched_pills: list[str] = Field(default_factory=list)
 
 
 class CardsOut(BaseModel):

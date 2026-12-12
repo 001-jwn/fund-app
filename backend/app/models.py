@@ -78,6 +78,15 @@ class CompanyInterest(Base):
     why_line: Mapped[str] = mapped_column(Text)
 
 
+class CompanyInterestPill(Base):
+    """Multi-tag pills for one curated company. Slugs fit String(32)."""
+
+    __tablename__ = "company_interest_pills"
+
+    ticker: Mapped[str] = mapped_column(ForeignKey("companies.ticker"), primary_key=True)
+    pill: Mapped[str] = mapped_column(String(32), primary_key=True)
+
+
 class User(Base):
     __tablename__ = "users"
 

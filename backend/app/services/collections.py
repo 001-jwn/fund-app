@@ -13,8 +13,9 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 from sqlalchemy.orm import Session
 
-from app.interests import INTERESTS, label_for_interest, slug_for_label
-from app.models import Company, CompanyInterest, Dislike, EarningsCalendar, UserInterest
+from app.interest_pills import PILL_BY_SLUG, legacy_labels_for_saved
+from app.interests import label_for_interest, slug_for_label
+from app.models import Company, CompanyInterest, CompanyInterestPill, Dislike, EarningsCalendar, UserInterest
 from app.services.cards import liked_display_name
 from app.services.catalysts import NEW_YORK, SKEW
 from app.services.news import NO_RECENT_NEWS_MESSAGE, NO_RECENT_NEWS_SENTINEL
@@ -70,23 +71,36 @@ def build_collections(
     user_id: str,
     interest: str | None,
     now: datetime | None = None,
+    *,
+    pill: str | None = None,
 ) -> list[dict]:
-    """One section per interest that has at least one visible collection."""
+    """One section per interest that has at least one visible collection.
+
+    `pill` limits every living collection to companies tagged with that pill
+    and titles the section with the pill's display label. With no interest
+    and no pill, saved pill slugs map back to their parent groups.
+    """
     moment = current_time() if now is None else _as_utc(now)
-    if interest is None:
-        picked = {
-            row[0]
-            for row in session.query(UserInterest.interest)
-            .filter(UserInterest.user_id == user_id)
-            .all()
-        }
-        names = [label for slug, label in INTERESTS if slug in picked]
-    else:
-        names = [interest]
     disliked = {
         row[0]
         for row in session.query(Dislike.ticker).filter(Dislike.user_id == user_id).all()
     }
+    if pill:
+        companies = _active_companies_for_pill(session, pill, disliked)
+        collections = _collections_for_companies(session, companies, moment)
+        if not collections:
+            return []
+        return [{"interest": PILL_BY_SLUG[pill].label, "collections": collections}]
+    if interest is None:
+        picked = [
+            row[0]
+            for row in session.query(UserInterest.interest)
+            .filter(UserInterest.user_id == user_id)
+            .all()
+        ]
+        names = legacy_labels_for_saved(picked)
+    else:
+        names = [interest]
     sections = []
     for name in names:
         collections = _collections_for_interest(session, name, disliked, moment)
@@ -121,6 +135,14 @@ def _collections_for_interest(
     moment: datetime,
 ) -> list[dict]:
     companies = _active_companies(session, slug_for_label(interest), disliked)
+    return _collections_for_companies(session, companies, moment)
+
+
+def _collections_for_companies(
+    session: Session,
+    companies: list[Company],
+    moment: datetime,
+) -> list[dict]:
     if not companies:
         return []
     calendars = _calendars(session, [company.ticker for company in companies])
@@ -157,6 +179,27 @@ def _collections_for_interest(
     if news is not None:
         collections.append(news)
     return collections
+
+
+def _active_companies_for_pill(session: Session, pill: str, disliked: set[str]) -> list[Company]:
+    rows = (
+        session.query(Company)
+        .join(CompanyInterestPill, CompanyInterestPill.ticker == Company.ticker)
+        .filter(
+            CompanyInterestPill.pill == pill,
+            Company.status == "active",
+            Company.is_curated.is_(True),
+        )
+        .all()
+    )
+    chosen: list[Company] = []
+    seen: set[str] = set()
+    for company in rows:
+        if company.ticker in seen or company.ticker in disliked:
+            continue
+        seen.add(company.ticker)
+        chosen.append(company)
+    return chosen
 
 
 def _active_companies(session: Session, stored_interest: str, disliked: set[str]) -> list[Company]:

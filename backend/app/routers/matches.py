@@ -10,7 +10,8 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.errors import USER_NOT_FOUND
-from app.models import Company, CompanyInterest, Like, Match, User, UserInterest
+from app.interest_pills import canonical_pills, match_details
+from app.models import Company, CompanyInterest, CompanyInterestPill, Like, Match, User, UserInterest
 from app.schemas import API_ERROR_RESPONSES, MatchOut, MatchesOut
 from app.services.cards import (
     DISCOVER_INTEREST,
@@ -83,23 +84,52 @@ def get_matches(user_id: str = Query(...), db: Session = Depends(get_db)) -> Mat
         for row in db.query(Like).filter(Like.user_id == user_id).all()
     }
 
+    pills_by_ticker: dict[str, list[str]] = {}
+    if rows:
+        tickers = [row.ticker for row in rows]
+        for pill_row in db.query(CompanyInterestPill).filter(CompanyInterestPill.ticker.in_(tickers)).all():
+            pills_by_ticker.setdefault(pill_row.ticker, []).append(pill_row.pill)
+
     matches: list[MatchOut] = []
     for match in rows:
         company = db.get(Company, match.ticker)
         if company is None:
             continue
         links = db.query(CompanyInterest).filter(CompanyInterest.ticker == company.ticker).all()
-        link = choose_interest_link(links, user_interests)
-        if link is None and links:
-            link = links[0]
+        pills = canonical_pills(pills_by_ticker.get(company.ticker, []))
         curated = company_is_curated(company)
-        if link is None and curated:
-            continue
-        if link is None:
-            link = SimpleNamespace(interest=DISCOVER_INTEREST, why_line=DISCOVER_WHY_LINE)
-        payload = public_card(company, link)
+        presented = match_details(
+            user_interests,
+            [link.interest for link in links],
+            pills,
+            {link.interest: link.why_line for link in links},
+        )
+        if presented is not None and curated:
+            payload = public_card(
+                company,
+                SimpleNamespace(
+                    interest=presented["score_interest"],
+                    why_line=presented["why_line"],
+                ),
+            )
+            payload["interest"] = presented["card_interest"]
+            payload["interest_pills"] = list(presented["interest_pills"])
+            payload["matched_pills"] = list(presented["matched_pills"])
+        else:
+            link = choose_interest_link(links, user_interests)
+            if link is None and links:
+                link = links[0]
+            if link is None and curated:
+                continue
+            if link is None:
+                link = SimpleNamespace(interest=DISCOVER_INTEREST, why_line=DISCOVER_WHY_LINE)
+            payload = public_card(company, link)
+            payload["interest_pills"] = list(pills) if curated else []
+            payload["matched_pills"] = []
         if not curated:
             payload["why_line"] = DISCOVER_WHY_LINE
+            payload["interest_pills"] = []
+            payload["matched_pills"] = []
             if not links:
                 payload["interest"] = DISCOVER_INTEREST
         payload["matched_at"] = match.created_at.isoformat() if match.created_at else ""

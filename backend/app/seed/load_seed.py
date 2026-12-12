@@ -1,8 +1,10 @@
 """Load seed_companies.json into the database.
 
 Interests and why lines come only from each company's `interests` list.
-`interest_tags` is ignored. `sub_theme` and the three card-insight sentences
-are stored on the company row. This loader never writes prices, news, logos,
+`interest_tags` is ignored. `interest_pills` is synced into
+`company_interest_pills`: stale pills for a re-seeded ticker are removed,
+then the current valid slugs are inserted. `sub_theme` and the three card-insight
+sentences are stored on the company row. This loader never writes prices, news, logos,
 or sparkline series, and it never writes the file back. Running it twice
 updates curated text, including `sub_theme` and the insight sentences, and
 leaves cached live fields alone.
@@ -18,11 +20,13 @@ import json
 from pathlib import Path
 
 from app import db as dbmod
+from app.interest_pills import ALLOWED_PILLS
 from app.interests import ALLOWED_INTERESTS
-from app.models import Company, CompanyInterest
+from app.models import Company, CompanyInterest, CompanyInterestPill
 
 SEED_PATH = Path(__file__).resolve().parent / "seed_companies.json"
 ALLOWED = set(ALLOWED_INTERESTS)
+ALLOWED_PILL_SLUGS = set(ALLOWED_PILLS)
 
 
 def load_seed(path: Path | None = None) -> int:
@@ -108,6 +112,17 @@ def _upsert_company(session, raw: dict) -> None:
             continue
         session.add(CompanyInterest(ticker=ticker, interest=interest, why_line=why_line))
         seen.add(interest)
+
+    session.query(CompanyInterestPill).filter(CompanyInterestPill.ticker == ticker).delete(
+        synchronize_session=False
+    )
+    seen_pills: set[str] = set()
+    for raw_pill in raw.get("interest_pills") or []:
+        pill = str(raw_pill).strip().lower()
+        if pill not in ALLOWED_PILL_SLUGS or pill in seen_pills:
+            continue
+        session.add(CompanyInterestPill(ticker=ticker, pill=pill))
+        seen_pills.add(pill)
 
 
 def _text(value) -> str | None:

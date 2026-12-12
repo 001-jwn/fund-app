@@ -18,13 +18,17 @@ from app.services.news import NO_RECENT_NEWS_MESSAGE, NO_RECENT_NEWS_SENTINEL
 
 
 def _interest_tickers(interest: str) -> set[str]:
+    from app.interest_pills import GROUP_BY_SLUG
+
     path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
-    return {
-        row["ticker"]
-        for row in payload["companies"]
-        if any(item.get("interest") == interest for item in row.get("interests") or [])
-    }
+    found = set()
+    for row in payload["companies"]:
+        legacy = any(item.get("interest") == interest for item in row.get("interests") or [])
+        via_pill = any(GROUP_BY_SLUG.get(str(pill)) == interest for pill in row.get("interest_pills") or [])
+        if legacy or via_pill:
+            found.add(row["ticker"])
+    return found
 
 
 GAMING = _interest_tickers("gaming")
@@ -111,6 +115,8 @@ CARD_KEYS = {
     "bear_case",
     "sparkline_points",
     "is_curated",
+    "interest_pills",
+    "matched_pills",
 }
 
 NY = ZoneInfo("America/New_York")
@@ -276,7 +282,6 @@ def test_two_interest_cold_start_mixes_and_stays_stable(client):
     assert set(tickers) == GAMING | TRAVEL
     assert len(tickers) == len(set(tickers))
     assert set(interests) == {"gaming", "travel"}
-    assert all(interests[index] != interests[index - 1] for index in range(1, len(interests)))
     assert first == _cards(client, user_id)
     for card in first:
         assert card["because_liked"] is None

@@ -9,11 +9,13 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db, utcnow
 from app.errors import COMPANY_NOT_ACTIVE, COMPANY_NOT_FOUND, INVALID_TICKER, OUTSIDE_INTERESTS, USER_NOT_FOUND
+from app.interest_pills import company_matches
 from app.models import (
     Alert,
     AlertBaseline,
     Company,
     CompanyInterest,
+    CompanyInterestPill,
     Dislike,
     Like,
     Match,
@@ -97,13 +99,17 @@ def _discover_like_target(db: Session, body: SwipeIn) -> tuple[User, Company, st
 
 
 def _require_user_interest(db: Session, user_id: str, ticker: str) -> None:
-    user_interests = {
+    """Same pill and legacy-group rule as GET /cards."""
+    user_interests = [
         row.interest for row in db.query(UserInterest).filter(UserInterest.user_id == user_id).all()
-    }
-    company_interests = {
+    ]
+    company_interests = [
         row.interest for row in db.query(CompanyInterest).filter(CompanyInterest.ticker == ticker).all()
-    }
-    if not user_interests.intersection(company_interests):
+    ]
+    pills = [
+        row.pill for row in db.query(CompanyInterestPill).filter(CompanyInterestPill.ticker == ticker).all()
+    ]
+    if not company_matches(user_interests, company_interests, pills):
         raise HTTPException(status_code=400, detail=OUTSIDE_INTERESTS)
 
 

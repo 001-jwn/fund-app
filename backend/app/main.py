@@ -27,6 +27,7 @@ from app.routers import (
     cards,
     collections,
     discover,
+    interests,
     matches,
     notifications,
     onboarding,
@@ -89,6 +90,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(onboarding.router)
+    app.include_router(interests.router)
     app.include_router(cards.router)
     app.include_router(swipes.router)
     app.include_router(matches.router)

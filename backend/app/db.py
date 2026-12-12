@@ -128,6 +128,9 @@ def init_db() -> None:
     `direct_messages`, are added the same way. An older users table gains
     nullable handle, display name, and password hash columns, and
     share_activity defaulting to false. Existing rows are not rewritten.
+    `company_interest_pills` is a new table, so `create_all` adds it on
+    SQLite and PostgreSQL without altering companies. A second startup
+    finds the table and leaves its rows alone.
     """
     # Import models so they register on Base before create_all.
     from app import models  # noqa: F401
