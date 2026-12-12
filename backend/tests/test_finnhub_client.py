@@ -52,9 +52,9 @@ def test_news_is_sorted_and_a_failed_call_does_not_wipe_other_fields(tmp_path):
             return {"logo": "https://example.com/logo.png"}
         if endpoint == "company-news":
             return [
-                {"headline": "Older Spotify note", "summary": "Old summary about Spotify", "datetime": 100},
+                {"headline": "Older Spotify note", "summary": "Old summary about Spotify.", "datetime": 100},
                 {"headline": "Election night recap", "summary": "Markets moved.", "datetime": 900},
-                {"headline": "Newer Spotify report", "summary": "New summary about Spotify", "datetime": 500},
+                {"headline": "Newer Spotify report", "summary": "New summary about Spotify.", "datetime": 500},
             ]
         raise AssertionError(endpoint)
 
@@ -68,7 +68,7 @@ def test_news_is_sorted_and_a_failed_call_does_not_wipe_other_fields(tmp_path):
     assert fields["current_price"] is None
     assert fields["logo_url"] == "https://example.com/logo.png"
     assert fields["latest_news_headline"] == "Newer Spotify report"
-    assert fields["latest_news_summary"] == "New summary about Spotify"
+    assert fields["latest_news_summary"] == "New summary about Spotify."
     assert fields["latest_news_date"] == "1970-01-01"
     assert fields["holder_count"] is None
     assert fields["error"]

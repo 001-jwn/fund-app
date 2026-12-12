@@ -13,9 +13,17 @@ from app.models import Company, CompanyInterest, UserInterest
 from app.services.news import (
     NO_RECENT_NEWS_MESSAGE,
     NO_RECENT_NEWS_SENTINEL,
+    clean_summary,
     format_news_date_label,
     format_quarter_label,
+    news_http_url,
+    news_published_at,
+    news_source_text,
+    trim_summary_to_complete_sentence,
 )
+
+DISCOVER_INTEREST = "Discover"
+DISCOVER_WHY_LINE = "Saved from Discover"
 from app.services.sparklines import points_for_card
 
 
@@ -38,6 +46,14 @@ def choose_interest_link(
 
 def user_interest_set(rows: list[UserInterest]) -> set[str]:
     return {row.interest for row in rows}
+
+
+def company_is_curated(company: Company) -> bool:
+    """True for seeded companies. NULL on a row from before the column still counts."""
+    flag = getattr(company, "is_curated", True)
+    if flag is None:
+        return True
+    return bool(flag)
 
 
 def liked_display_name(company: Company) -> str:
@@ -65,7 +81,11 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         news_status = "ready"
         news_message = None
         headline = company.latest_news_headline
-        summary = (company.latest_news_summary or "").strip() or None
+        # clean_summary trims to a sentence. Trim again so a cached fragment
+        # cannot reach the card even if it skipped that path.
+        summary = trim_summary_to_complete_sentence(
+            clean_summary(company.latest_news_summary, headline)
+        )
         news_date = company.latest_news_date
         news_ok = True
     else:
@@ -75,6 +95,15 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         summary = None
         news_date = None
         news_ok = False
+    if news_ok:
+        source = news_source_text(company.latest_news_source)
+        url = news_http_url(company.latest_news_url)
+        published_at = news_published_at(company.latest_news_unix)
+    else:
+        summary = None
+        source = None
+        url = None
+        published_at = None
     return {
         "ticker": company.ticker,
         "company_name": company.company_name,
@@ -90,6 +119,9 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         "news_available": news_ok,
         "news_status": news_status,
         "news_message": news_message,
+        "latest_news_source": source,
+        "latest_news_url": url,
+        "latest_news_published_at": published_at,
         "quarterly_summary": company.quarterly_summary,
         "last_quarter_date": company.last_quarter_date,
         "quarter_label": format_quarter_label(company.last_quarter_date),
@@ -100,6 +132,7 @@ def public_card(company: Company, link: CompanyInterest) -> dict:
         "bull_case": _copy_text(company.bull_case),
         "bear_case": _copy_text(company.bear_case),
         "sparkline_points": points_for_card(company.sparkline_json),
+        "is_curated": company_is_curated(company),
     }
 
 

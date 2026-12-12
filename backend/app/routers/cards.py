@@ -104,7 +104,7 @@ def get_cards(
     ]
     earnings = {row.ticker: row for row in db.query(EarningsCalendar).all()}
 
-    query = db.query(Company).filter(Company.status == "active")
+    query = db.query(Company).filter(Company.status == "active", Company.is_curated.is_(True))
     if excluded:
         query = query.filter(~Company.ticker.in_(excluded))
     companies = query.all()

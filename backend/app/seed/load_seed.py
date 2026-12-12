@@ -70,6 +70,7 @@ def _upsert_company(session, raw: dict) -> None:
             logo_url=None,
             status=status,
             data_updated_at=None,
+            is_curated=True,
         )
         session.add(company)
         session.flush()
@@ -86,6 +87,7 @@ def _upsert_company(session, raw: dict) -> None:
         company.bull_case = _text(raw.get("bull_case"))
         company.bear_case = _text(raw.get("bear_case"))
         company.status = status
+        company.is_curated = True
 
     session.query(CompanyInterest).filter(CompanyInterest.ticker == ticker).delete(
         synchronize_session=False

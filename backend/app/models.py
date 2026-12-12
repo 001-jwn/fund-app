@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base, utcnow
@@ -48,6 +48,15 @@ class Company(Base):
     # JSON array of daily closes, oldest first. The refresher fills it.
     sparkline_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     sparkline_updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # Seeded companies are curated. A Discover like of an other_public stock
+    # stores False so it can be matched without entering the swipe deck.
+    # Older databases gain the column at startup, defaulting existing rows to curated.
+    is_curated: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=True,
+        server_default=text("TRUE"),
+    )
 
 
 class CompanyInterest(Base):

@@ -61,6 +61,12 @@ class SwipeIn(BaseModel):
     # "discover" may like an active company outside onboarding interests.
     # Omitted requests stay on the swipe rules.
     source: Literal["swipe", "discover"] = "swipe"
+    # Optional hints when Discover likes a stock that is not in the catalog yet.
+    company_name: str | None = None
+    logo_url: str | None = None
+    current_price: float | None = None
+    price_change_percent: float | None = None
+    short_description: str | None = None
 
 
 class SwipeOut(BaseModel):
@@ -85,6 +91,11 @@ class CardOut(BaseModel):
     news_available: bool
     news_status: str
     news_message: str | None = None
+    # Separated from the headline. None when news_available is false, and
+    # when the stored source, URL, or publish time is missing or unusable.
+    latest_news_source: str | None = None
+    latest_news_url: str | None = None
+    latest_news_published_at: str | None = None
     quarterly_summary: str | None = None
     last_quarter_date: str | None = None
     quarter_label: str | None = None
@@ -98,6 +109,8 @@ class CardOut(BaseModel):
     bull_case: str | None = None
     bear_case: str | None = None
     sparkline_points: list[float] = Field(default_factory=list)
+    # Seeded catalog companies are curated. Discover-saved other_public stocks are not.
+    is_curated: bool = True
 
 
 class CardsOut(BaseModel):
