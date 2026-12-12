@@ -93,6 +93,19 @@ def create_app() -> FastAPI:
     return app
 
 
+def _companies_seeded(session) -> int:
+    """Curated companies when that column exists, otherwise active companies.
+
+    Discover can save a stock that is not in the curated catalog. Counting
+    `is_curated` keeps this number on the seeded catalog once the column
+    exists. Without the column, active companies are the seeded catalog.
+    """
+    query = session.query(Company)
+    if hasattr(Company, "is_curated"):
+        return query.filter(Company.is_curated.is_(True)).count()
+    return query.filter(Company.status == "active").count()
+
+
 def _health() -> HealthOut:
     """Lightweight connectivity check. The body never includes a URL or a key."""
     if dbmod.ENGINE is None or dbmod.SessionLocal is None:
@@ -102,7 +115,7 @@ def _health() -> HealthOut:
             connection.exec_driver_sql("SELECT 1")
         session = dbmod.SessionLocal()
         try:
-            seeded = session.query(Company).count()
+            seeded = _companies_seeded(session)
         finally:
             session.close()
     except HTTPException:

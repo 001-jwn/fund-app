@@ -9,9 +9,10 @@
     "Live price/news/logo/last_quarter fields stay null until finnhub_client fills them with a real FINNHUB_API_KEY.",
     "EA and EB are DELISTED as of Nov 2026 verification — kept in seed; Product Lead said no replacements.",
     "why_line now lives per (ticker, interest) in 'interests' to match company_interests; status uses 'active'|'delisted' to match companies.status.",
-    "M5 (2026-12-11): 80 active US-listed stocks across 10 interests. how_they_make_money, bull_case, and bear_case are curated card sentences. Sparkline series are not stored in this file."
+    "M5 (2026-12-11): 80 active US-listed stocks across 10 interests. how_they_make_money, bull_case, and bear_case are curated card sentences. Sparkline series are not stored in this file.",
+    "M7.5 (2026-12-12): 80 additional active stocks appended, eight in each of the 10 interests. Copy, dates, sources, exchanges, and logo_url are taken from the curated sources. Sparkline series are not stored in this file."
   ],
-  "unique_ticker_count": 80,
+  "unique_ticker_count": 160,
   "delisted_tickers": [],
   "companies": [
     {
@@ -2984,6 +2985,2966 @@
       ],
       "content_sources": [
         "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "LOGI",
+      "sub_theme": "gaming_hardware",
+      "company_name": "Logitech International S.A.",
+      "short_name": "Logitech",
+      "short_description": "Logitech designs computer accessories including gaming mice, mechanical keyboards, headsets, and webcams. Its Logitech G lineup is a staple for PC and console gamers around the world.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.22 billion, up 2.8% from a year ago, and net income was $180 million.",
+      "how_they_make_money": "Sells gaming gear, keyboards, mice, webcams, and video-conferencing hardware through retailers and online stores.",
+      "bull_case": "Strong brand recognition in PC gaming gear and hybrid-work accessories helped Logitech stay solidly profitable.",
+      "bear_case": "Hardware sales can slow when gamers and offices wait longer between upgrading their desks and gear.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/LOGN.SW.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "SWISS EXCHANGE",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — Logitech makes mice, keyboards, headsets, and racing wheels used by gamers and streamers."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000063/logi-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "CRSR",
+      "sub_theme": "gaming_hardware",
+      "company_name": "Corsair Gaming, Inc.",
+      "short_name": "Corsair",
+      "short_description": "Corsair builds high-performance PC gaming gear, from keyboards and headsets to power supplies, cooling systems, and memory. It also owns Elgato, a popular brand for streaming lights and capture cards.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $367 million, up 6.1% from a year ago, with a net loss of $2.6 million.",
+      "how_they_make_money": "Sells PC gaming components, peripherals, and streaming equipment through electronics retailers and direct online orders.",
+      "bull_case": "Growing demand for custom gaming PCs and creator gear lifted quarterly revenue 6.1% from a year ago.",
+      "bear_case": "Component prices and heavy competition from larger peripheral makers can keep profit margins thin.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CRSR.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — Corsair builds PC gaming parts, peripherals, and Elgato streaming gear."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1743759/000119312526449777/crsr-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "HAS",
+      "sub_theme": "gaming_publishers",
+      "company_name": "Hasbro, Inc.",
+      "short_name": "Hasbro",
+      "short_description": "Hasbro is a global play and gaming company behind Magic: The Gathering, Dungeons & Dragons, Monopoly, and Nerf. Its Wizards of the Coast division drives much of its growth through tabletop and digital games.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.60 billion, up 15.0% from a year ago, and net income was $394 million.",
+      "how_they_make_money": "Sells trading card games, board games, toys, and licenses its characters for video games, movies, and shows.",
+      "bull_case": "Wizards of the Coast and Magic: The Gathering helped push quarterly revenue up 15.0% with strong profits.",
+      "bear_case": "Traditional toy sales are seasonal and can slip when families cut back on discretionary spending.",
+      "last_quarter_date": "2026-09-27",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/HAS.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — Hasbro owns Magic: The Gathering, Dungeons & Dragons, and classic tabletop games."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/46080/000004608026000065/has-20260927.htm"
+      ]
+    },
+    {
+      "ticker": "MAT",
+      "sub_theme": "gaming_publishers",
+      "company_name": "Mattel, Inc.",
+      "short_name": "Mattel",
+      "short_description": "Mattel owns iconic play and game brands including Barbie, Hot Wheels, Fisher-Price, and UNO. It is also expanding its franchises into mobile games, movies, and licensed merchandise.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.81 billion, up 4.1% from a year ago, and net income was $354 million.",
+      "how_they_make_money": "Sells toys, card games, and action figures through major retailers, plus collects licensing fees for media and games.",
+      "bull_case": "Well-known global brands like Hot Wheels, Barbie, and UNO keep steady demand and healthy profits.",
+      "bear_case": "Toy and game demand is heavily concentrated around the holidays and depends on keeping hits fresh.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/MAT.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — Mattel owns UNO and turns its classic toy brands into games and entertainment."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/63276/000162828026071218/mat-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "SE",
+      "sub_theme": "gaming_publishers",
+      "company_name": "Sea Limited",
+      "short_name": "Sea",
+      "short_description": "Sea Limited is a Southeast Asian consumer internet company whose Garena arm publishes the hit mobile battle-royale game Free Fire. It also runs the Shopee shopping platform and Monee digital financial services.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $8.6 billion, up 43.4% from a year ago, and net income rose 34.0% to $502.5 million.",
+      "how_they_make_money": "Earns money from in-game purchases in Garena titles, online marketplace fees on Shopee, and digital financial services.",
+      "bull_case": "Rapid growth across gaming, e-commerce, and digital finance lifted quarterly revenue 43.4% from a year ago.",
+      "bear_case": "Sea faces fierce competition across Southeast Asia and must keep Free Fire engaging while funding new games.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/SE.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — Sea owns Garena, the mobile game publisher behind global hit Free Fire."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1703399/000119312526455420/d17880dex991.htm"
+      ]
+    },
+    {
+      "ticker": "DKNG",
+      "sub_theme": "gaming_platforms",
+      "company_name": "DraftKings Inc.",
+      "short_name": "DraftKings",
+      "short_description": "DraftKings runs an online sportsbook, daily fantasy sports platform, and digital casino in regulated US states and Canada. Sports fans use its app to place bets and join fantasy contests during live games.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.33 billion, up 16.2% from a year ago, with a net loss of $469 million.",
+      "how_they_make_money": "Keeps a share of wagers placed on its sportsbook, online casino, and daily fantasy sports contests.",
+      "bull_case": "Expanding state legalization and rising user engagement pushed quarterly revenue up 16.2% from a year ago.",
+      "bear_case": "Heavy marketing costs, sports-outcome swings, and state gaming taxes can cause quarterly net losses.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950813883726.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — DraftKings is one of the largest online sports betting and fantasy gaming apps in North America."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1883685/000188368526000041/dkng-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "GME",
+      "sub_theme": "gaming_platforms",
+      "company_name": "GameStop Corp.",
+      "short_name": "GameStop",
+      "short_description": "GameStop is a specialty retailer selling video game consoles, physical games, gaming accessories, and pop-culture collectibles. It operates retail stores alongside its online shop.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $746 million, down 9.1% from a year ago, and net income was $33.3 million.",
+      "how_they_make_money": "Sells new and pre-owned video games, consoles, accessories, and collectibles in stores and online.",
+      "bull_case": "Cost cuts and collectibles sales helped GameStop stay profitable even as store count shrank.",
+      "bear_case": "Gamers increasingly buy digital downloads directly from console stores, which weighed on quarterly revenue.",
+      "last_quarter_date": "2026-10-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GME.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — GameStop is the well-known video game, console, and collectibles retailer."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm"
+      ]
+    },
+    {
+      "ticker": "APP",
+      "sub_theme": "gaming_platforms",
+      "company_name": "AppLovin Corporation",
+      "short_name": "AppLovin",
+      "short_description": "AppLovin builds advertising and marketing software that helps mobile game studios find new players and earn ad revenue. Its AI-powered ad engine connects mobile game developers with advertisers worldwide.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $2.18 billion, up 55.5% from a year ago, and net income was $1.44 billion.",
+      "how_they_make_money": "Charges mobile app and game developers fees for running targeted ads and monetizing in-app ad space.",
+      "bull_case": "Fast adoption of its ad software drove a 55.5% jump in quarterly revenue and $1.44 billion in profit.",
+      "bear_case": "Changes to mobile privacy rules by Apple or Google could affect how effectively mobile ads target players.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/APP.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "gaming"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "gaming",
+          "why_line": "You picked Gaming — AppLovin powers the ad and user-growth software behind thousands of mobile games."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "AAL",
+      "sub_theme": "travel_airlines",
+      "company_name": "American Airlines Group Inc.",
+      "short_name": "American Airlines",
+      "short_description": "American Airlines is one of the world's largest passenger airlines, flying thousands of daily domestic and international routes. It also earns steady income from its AAdvantage loyalty program and co-branded credit cards.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $16.34 billion, up 19.3% from a year ago, with a net loss of $269 million.",
+      "how_they_make_money": "Sells airline tickets, seat upgrades, baggage fees, cargo space, and loyalty miles to credit card partners.",
+      "bull_case": "Strong travel demand lifted quarterly revenue 19.3% from a year ago to $16.34 billion.",
+      "bear_case": "High debt, fuel swings, and labor costs can quickly turn busy flight schedules into quarterly losses.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AAL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — American Airlines flies one of the largest route networks in the US and abroad."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/6201/000000620126000065/aal-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "UAL",
+      "sub_theme": "travel_airlines",
+      "company_name": "United Airlines Holdings, Inc.",
+      "short_name": "United Airlines",
+      "short_description": "United Airlines operates a major US and international airline network with hubs in Chicago, Newark, Houston, Denver, and San Francisco. It is a leading carrier for long-haul overseas and business travel.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $17.88 billion, up 17.4% from a year ago, and net income was $1.03 billion.",
+      "how_they_make_money": "Sells passenger tickets, premium cabin seats, cargo transport, and MileagePlus loyalty points to card partners.",
+      "bull_case": "Robust international and premium cabin demand drove a 17.4% revenue jump and over $1 billion in quarterly profit.",
+      "bear_case": "Airlines face unpredictable fuel prices, weather disruptions, and high fixed aircraft and crew costs.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/UAL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — United Airlines connects major US hubs to destinations across the globe."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "CCL",
+      "sub_theme": "travel_cruises",
+      "company_name": "Carnival Corporation & plc",
+      "short_name": "Carnival",
+      "short_description": "Carnival is the world's largest cruise company, operating brands including Carnival Cruise Line, Princess Cruises, Holland America, and Cunard. Millions of vacationers sail on its ships across the Caribbean, Europe, and Alaska.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $8.44 billion, up 3.5% from a year ago, and net income was $1.92 billion.",
+      "how_they_make_money": "Sells cruise tickets plus onboard dining, drinks, shore excursions, casinos, and Wi-Fi packages.",
+      "bull_case": "Full ships and strong onboard spending helped Carnival post $1.92 billion in quarterly net income.",
+      "bear_case": "Cruise lines carry large ship-building debt and are sensitive to fuel costs and travel slowdowns.",
+      "last_quarter_date": "2026-08-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CCL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — Carnival is the world's largest cruise operator across nine vacation brands."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/815097/000081509726000107/ccl-20260831.htm"
+      ]
+    },
+    {
+      "ticker": "RCL",
+      "sub_theme": "travel_cruises",
+      "company_name": "Royal Caribbean Cruises Ltd.",
+      "short_name": "Royal Caribbean",
+      "short_description": "Royal Caribbean operates mega-ships and private-island destinations under Royal Caribbean International, Celebrity Cruises, and Silversea. Its newest ships act like floating resorts with waterparks, shows, and dozens of restaurants.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $5.59 billion, up 8.8% from a year ago, and net income was $1.73 billion.",
+      "how_they_make_money": "Earns money from cruise fares and onboard spending on dining, drinks, entertainment, and excursions.",
+      "bull_case": "Higher ticket prices and strong demand pushed quarterly revenue up 8.8% with $1.73 billion in net income.",
+      "bear_case": "Building mega-ships requires heavy upfront borrowing, making profits sensitive if vacation demand cools.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/RCL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — Royal Caribbean runs some of the world's biggest cruise ships and private island resorts."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/884887/000088488726000044/rcl-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "NCLH",
+      "sub_theme": "travel_cruises",
+      "company_name": "Norwegian Cruise Line Holdings Ltd.",
+      "short_name": "Norwegian Cruise Line",
+      "short_description": "Norwegian Cruise Line Holdings operates three cruise brands: Norwegian Cruise Line, Oceania Cruises, and Regent Seven Seas. Its ships span family-friendly ocean voyages to luxury all-inclusive trips.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $2.95 billion, up 0.3% from a year ago, and net income was $491 million.",
+      "how_they_make_money": "Sells cruise vacations along with onboard dining, beverage packages, excursions, and specialty experiences.",
+      "bull_case": "Steady cruise bookings and higher onboard spending generated $491.5 million in quarterly net income.",
+      "bear_case": "Flat quarterly revenue growth and heavy debt leave less room for error if travel demand softens.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NCLH.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — Norwegian Cruise Line runs ocean and luxury cruises around the world."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1513761/000110465926120217/nclh-20260930x10q.htm"
+      ]
+    },
+    {
+      "ticker": "H",
+      "sub_theme": "travel_lodging",
+      "company_name": "Hyatt Hotels Corporation",
+      "short_name": "Hyatt",
+      "short_description": "Hyatt operates and franchises upscale hotels and all-inclusive resorts worldwide, including Park Hyatt, Grand Hyatt, Andaz, and Hyatt Place. It focuses on higher-spending leisure and business travelers.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.74 billion, down 2.4% from a year ago, and net income was $58.0 million.",
+      "how_they_make_money": "Collects management and franchise fees from hotel owners, plus room and resort revenue from owned properties.",
+      "bull_case": "Shifting toward asset-light franchise and management fees helps Hyatt grow its global room count efficiently.",
+      "bear_case": "Quarterly revenue dipped 2.4% from a year ago, showing hotels still feel slowdowns in business or leisure trips.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/H.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — Hyatt runs upscale hotels and resorts in major cities and vacation spots worldwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1468174/000146817426000034/h-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "LYFT",
+      "sub_theme": "travel_booking_rides",
+      "company_name": "Lyft, Inc.",
+      "short_name": "Lyft",
+      "short_description": "Lyft operates a ride-hailing app across the US and Canada that connects passengers with drivers for everyday trips and airport rides. It also runs shared bike and scooter networks in several major cities.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.82 billion, up 8.1% from a year ago, with a net loss of $9.7 million.",
+      "how_they_make_money": "Takes a service fee from every ride booked through its app, plus sells rider memberships and in-app ads.",
+      "bull_case": "More active riders and trips helped lift quarterly revenue 8.1% from a year ago to $1.82 billion.",
+      "bear_case": "Competing head-to-head with much larger rival Uber makes it harder to keep both drivers and profits growing.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/LYFT.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — Lyft is one of North America's most used apps for airport rides and getting around town."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1759509/000162828026071225/lyft-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "TRIP",
+      "sub_theme": "travel_booking_rides",
+      "company_name": "Tripadvisor, Inc.",
+      "short_name": "Tripadvisor",
+      "short_description": "Tripadvisor runs the travel review site where travelers check hotel and restaurant ratings, plus Viator for booking tours and experiences. It also owns TheFork, a restaurant reservation platform in Europe.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $436 million, down 11.1% from a year ago, with a net loss of $313 million.",
+      "how_they_make_money": "Earns commissions when travelers book tours on Viator or click hotel and flight links on Tripadvisor.",
+      "bull_case": "Viator gives Tripadvisor a strong foothold in fast-growing online tour and activity bookings.",
+      "bear_case": "Quarterly revenue fell 11.1% as search-engine changes and big booking rivals pressured its legacy site.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TRIP.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "travel"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "travel",
+          "why_line": "You picked Travel — Tripadvisor helps travelers read reviews and book tours and activities through Viator."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1526520/000119312526448566/trip-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "SONO",
+      "sub_theme": "music_audio_hardware",
+      "company_name": "Sonos, Inc.",
+      "short_name": "Sonos",
+      "short_description": "Sonos designs wireless home speakers, soundbars, and headphones built to play music smoothly across multiple rooms. Listeners control their audio setup through the Sonos app and streaming integrations.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $375 million, up 8.8% from a year ago, and net income was $29.9 million.",
+      "how_they_make_money": "Sells home speakers, soundbars, subwoofers, and headphones online and through electronics retailers.",
+      "bull_case": "Loyal multi-speaker households and new product launches lifted quarterly revenue 8.8% with positive profit.",
+      "bear_case": "Home audio is a discretionary purchase, and software hiccups or cheaper rivals can slow speaker upgrades.",
+      "last_quarter_date": "2026-06-27",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/SONO.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — Sonos builds wireless home speakers, soundbars, and headphones for music lovers."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1314727/000131472726000086/sono-20260627.htm"
+      ]
+    },
+    {
+      "ticker": "DLB",
+      "sub_theme": "music_audio_hardware",
+      "company_name": "Dolby Laboratories, Inc.",
+      "short_name": "Dolby",
+      "short_description": "Dolby creates the audio and visual technologies behind Dolby Atmos spatial music and Dolby Vision video. Its tech is built into phones, headphones, cars, streaming apps, and movie theaters worldwide.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $305 million, down 3.3% from a year ago, and net income was $28.6 million.",
+      "how_they_make_money": "Collects licensing royalties from device makers and studios that include Dolby audio and video tech in their products.",
+      "bull_case": "High-margin licensing fees across billions of devices keep Dolby consistently profitable.",
+      "bear_case": "Quarterly revenue slipped 3.3% when global smartphone, TV, and PC shipments cooled.",
+      "last_quarter_date": "2026-06-26",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/DLB.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — Dolby Atmos powers spatial audio on streaming apps, headphones, speakers, and car stereos."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1308547/000130854726000013/dlb-20260626.htm"
+      ]
+    },
+    {
+      "ticker": "CRUS",
+      "sub_theme": "music_audio_hardware",
+      "company_name": "Cirrus Logic, Inc.",
+      "short_name": "Cirrus Logic",
+      "short_description": "Cirrus Logic designs tiny audio and signal-processing chips that power speakers, microphones, and haptic feedback inside smartphones and laptops. Its chips help music and voice calls sound clear on mobile devices.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $559 million, down 0.3% from a year ago, and net income was $115 million.",
+      "how_they_make_money": "Sells specialized audio and mixed-signal chips to major consumer electronics manufacturers.",
+      "bull_case": "Deep engineering ties with top device makers helped Cirrus Logic earn $114.7 million in quarterly profit.",
+      "bear_case": "Relying heavily on a single top customer (Apple) creates risk if chip orders or phone sales slow.",
+      "last_quarter_date": "2026-09-26",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CRUS.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — Cirrus Logic makes the audio chips inside millions of smartphones and laptops."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/772406/000077240626000054/crus-20260926.htm"
+      ]
+    },
+    {
+      "ticker": "KOSS",
+      "sub_theme": "music_audio_hardware",
+      "company_name": "Koss Corporation",
+      "short_name": "Koss",
+      "short_description": "Koss is a longtime American audio company known for lightweight retro headphones like the Porta Pro and studio headsets. It sells wired and wireless headphones for everyday listening and home studios.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $3.1 million, down 24.0% from a year ago, with a net loss of $234,168.",
+      "how_they_make_money": "Sells headphones, earbuds, and audio accessories through online stores, distributors, and retail partners.",
+      "bull_case": "A debt-free balance sheet and cult-favorite classics like Porta Pro keep the brand recognizable.",
+      "bear_case": "Quarterly revenue fell 24.0% to $3.1 million as much larger audio giants dominate wireless headphones.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/942959069376.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — Koss has been designing iconic everyday and studio headphones since 1958."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/56701/000005670126000048/koss-20260930x10q.htm"
+      ]
+    },
+    {
+      "ticker": "TME",
+      "sub_theme": "music_streaming_rights",
+      "company_name": "Tencent Music Entertainment Group",
+      "short_name": "Tencent Music",
+      "short_description": "Tencent Music runs China's largest online music streaming apps, including QQ Music, Kugou Music, and Kuwo Music. Hundreds of millions of listeners use its platforms for music, podcasts, and fan communities.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.33 billion (RMB 8.94 billion), up 5.6% from a year ago, and net profit attributable to equity holders was $321 million.",
+      "how_they_make_money": "Earns monthly subscription fees from paying listeners, plus sells digital albums, ads, and concert merchandise.",
+      "bull_case": "Growing paid music memberships lifted quarterly revenue 5.6% with $321 million in quarterly profit.",
+      "bear_case": "Slowing economic growth in China or tougher streaming rules could limit how fast paid subscribers expand.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TME.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — Tencent Music operates China's biggest music streaming and audio apps."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1744676/000095010326017589/dp256931_ex9901.htm"
+      ]
+    },
+    {
+      "ticker": "RSVR",
+      "sub_theme": "music_streaming_rights",
+      "company_name": "Reservoir Media, Inc.",
+      "short_name": "Reservoir Media",
+      "short_description": "Reservoir Media is an independent music publisher and record label owning rights to over 100,000 songs and recordings. Its catalog spans classic hits and modern artists across pop, hip-hop, rock, and film scores.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $49.9 million, up 9.8% from a year ago, and net income was $4.7 million.",
+      "how_they_make_money": "Collects royalties whenever songs in its catalog are streamed, played on radio, or licensed for movies and ads.",
+      "bull_case": "Recurring streaming and licensing royalties drove 9.8% quarterly revenue growth and steady profits.",
+      "bear_case": "Buying new song catalogs is expensive and competitive, requiring careful debt management.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950791789426.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — Reservoir Media owns and manages music copyrights and song catalogs played worldwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1824403/000110465926122663/rsvr-20260930x10q.htm"
+      ]
+    },
+    {
+      "ticker": "MSGE",
+      "sub_theme": "music_live_events",
+      "company_name": "Madison Square Garden Entertainment Corp.",
+      "short_name": "MSG Entertainment",
+      "short_description": "MSG Entertainment owns and operates famous live-music venues including Madison Square Garden, Radio City Music Hall, and the Beacon Theatre. It hosts sold-out concerts, comedy shows, and the Christmas Spectacular.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $217 million, up 37.2% from a year ago, and net income was $8.9 million.",
+      "how_they_make_money": "Earns money from concert venue rentals, ticket fees, food and drink sales, suites, and venue sponsorships.",
+      "bull_case": "Packed concert calendars and strong live-event demand drove a 37.2% jump in quarterly revenue.",
+      "bear_case": "Venue revenue is seasonal and depends on booking top touring artists and keeping major venues full.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950838287926.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — MSG Entertainment runs iconic concert venues including Madison Square Garden and Radio City."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1952073/000162828026070156/msge-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "STUB",
+      "sub_theme": "music_live_events",
+      "company_name": "StubHub Holdings, Inc.",
+      "short_name": "StubHub",
+      "short_description": "StubHub runs one of the largest online ticket marketplaces where fans buy and sell tickets to concerts, music festivals, sports, and live theater. It connects buyers and sellers across North America and internationally.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $502 million, up 7.2% from a year ago, and net income was $33.6 million.",
+      "how_they_make_money": "Charges service fees to buyers and sellers whenever live-event tickets are traded on its platform.",
+      "bull_case": "Strong live-concert demand helped push quarterly revenue up 7.2% with $33.6 million in net income.",
+      "bear_case": "Ticket resale platforms face fierce competition from Ticketmaster and tighter rules on ticket fees.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/942972733686.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "music"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "music",
+          "why_line": "You picked Music — StubHub is a go-to marketplace for buying and selling concert and live-event tickets."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1337634/000162828026072878/stub-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "HMC",
+      "sub_theme": "auto_legacy_makers",
+      "company_name": "Honda Motor Co., Ltd.",
+      "short_name": "Honda",
+      "short_description": "Honda is a Japanese automaker known worldwide for reliable everyday cars like the Civic, Accord, and CR-V, plus Acura luxury vehicles. It is also the world's largest motorcycle maker.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "First-half sales revenue was ¥12.04 trillion, up 13.2% from a year ago, and net profit attributable to owners rose 65.7% to ¥516.8 billion.",
+      "how_they_make_money": "Sells cars, SUVs, hybrids, motorcycles, power equipment, and auto financing globally.",
+      "bull_case": "Strong hybrid car demand and motorcycle sales lifted first-half revenue 13.2% and profit 65.7%.",
+      "bear_case": "Transitioning to electric vehicles requires heavy factory spending while tariffs and currency shifts add uncertainty.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/7267.T.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "TOKYO STOCK EXCHANGE-TOKYO PRO MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — Honda builds everyday staples like the Civic, Accord, CR-V, and motorcycles."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/715153/000119312526454310/d164844d6k.htm"
+      ]
+    },
+    {
+      "ticker": "STLA",
+      "sub_theme": "auto_legacy_makers",
+      "company_name": "Stellantis N.V.",
+      "short_name": "Stellantis",
+      "short_description": "Stellantis is the global automaker behind Jeep, Ram, Dodge, Chrysler, Fiat, Peugeot, and Maserati. It builds trucks, SUVs, and passenger cars across North America, Europe, and South America.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Net revenue was €37.61 billion, up 1.1% from a year ago, with a net loss of €453 million (narrowed from a €4.53 billion loss a year earlier).",
+      "how_they_make_money": "Manufactures and sells trucks, SUVs, vans, passenger cars, and replacement parts through dealerships worldwide.",
+      "bull_case": "High-margin Jeep SUVs and Ram pickup trucks give Stellantis huge brand reach in North America.",
+      "bear_case": "Stellantis posted a €453 million quarterly net loss as it works through inventory, pricing, and EV shifts.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/STLA.MI.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "AIM ITALIA - MERCATO ALTERNATIVO DEL CAPITALE",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — Stellantis owns major car and truck brands including Jeep, Ram, Dodge, and Fiat."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1605484/000160548426000092/stellantisnvq32026interimr.htm"
+      ]
+    },
+    {
+      "ticker": "HOG",
+      "sub_theme": "auto_legacy_makers",
+      "company_name": "Harley-Davidson, Inc.",
+      "short_name": "Harley-Davidson",
+      "short_description": "Harley-Davidson builds iconic heavyweight motorcycles, riding gear, and parts sold through dealers around the world. It also offers motorcycle financing and owns the LiveWire electric bike brand.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $972 million, down 10.0% from a year ago, and net income was $42.8 million.",
+      "how_they_make_money": "Sells motorcycles, replacement parts, riding apparel, and earns interest from financing rider loans.",
+      "bull_case": "Passionate rider loyalty and high-margin parts and financing helped Harley stay profitable.",
+      "bear_case": "Quarterly revenue dropped 10.0% as higher loan rates and an aging rider base weighed on bike sales.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/HOG.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — Harley-Davidson is America's most recognizable motorcycle maker."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/793952/000079395226000070/hog-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "AZO",
+      "sub_theme": "auto_parts_retail",
+      "company_name": "AutoZone, Inc.",
+      "short_name": "AutoZone",
+      "short_description": "AutoZone is a leading US auto parts retailer with thousands of stores serving both do-it-yourself drivers and professional repair shops. Drivers turn to it for batteries, brakes, oil, and replacement parts.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $4.84 billion, up 8.4% from a year ago, and net income was $641 million.",
+      "how_they_make_money": "Sells car batteries, brakes, motor oil, tools, and replacement parts to everyday drivers and mechanics.",
+      "bull_case": "Aging cars on US roads keep repair demand steady, lifting quarterly revenue 8.4% with $641.5 million in profit.",
+      "bear_case": "Longer-term shifts toward electric vehicles, which have fewer moving parts, could change maintenance needs.",
+      "last_quarter_date": "2026-05-09",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AZO.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — AutoZone runs thousands of auto-parts stores keeping everyday cars on the road."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/866787/000110465926073525/azo-20260509x10q.htm"
+      ]
+    },
+    {
+      "ticker": "ORLY",
+      "sub_theme": "auto_parts_retail",
+      "company_name": "O'Reilly Automotive, Inc.",
+      "short_name": "O'Reilly Auto Parts",
+      "short_description": "O'Reilly Auto Parts operates thousands of auto-parts stores across the US, Mexico, and Canada, supplying both DIY car owners and local repair garages. Its fast distribution network delivers hard-to-find parts the same day.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $5.12 billion, up 8.8% from a year ago, and net income was $786 million.",
+      "how_they_make_money": "Sells automotive replacement parts, tools, fluids, and accessories to both consumers and professional repair shops.",
+      "bull_case": "Fast parts delivery to repair garages helped drive 8.8% quarterly revenue growth and $785.6 million in profit.",
+      "bear_case": "Higher store wages and supply costs can pressure margins if fewer drivers spend on car upkeep.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ORLY.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — O'Reilly Auto Parts supplies replacement parts to drivers and local mechanics nationwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/898173/000089817326000053/orly-20260930x10q.htm"
+      ]
+    },
+    {
+      "ticker": "GT",
+      "sub_theme": "auto_parts_retail",
+      "company_name": "The Goodyear Tire & Rubber Company",
+      "short_name": "Goodyear",
+      "short_description": "Goodyear is one of the world's largest tire makers, producing tires for everyday cars, SUVs, commercial trucks, and airplanes. It sells under the Goodyear, Cooper, Dunlop, and Kelly brands.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $4.54 billion, down 2.3% from a year ago, with a net loss of $238 million.",
+      "how_they_make_money": "Sells replacement tires through tire shops and retailers, plus supplies factory tires directly to automakers.",
+      "bull_case": "Every gas or electric car still needs replacement tires, giving Goodyear recurring demand worldwide.",
+      "bear_case": "Quarterly revenue slipped 2.3% with a $238 million net loss amid competition from lower-cost tire imports.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GT.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — Goodyear makes tires for millions of cars, trucks, and SUVs worldwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "CVNA",
+      "sub_theme": "auto_dealers_platforms",
+      "company_name": "Carvana Co.",
+      "short_name": "Carvana",
+      "short_description": "Carvana is an online used-car retailer known for letting shoppers buy, finance, and trade in cars from their phone, with home delivery or pickup from glass car vending machines.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $8.04 billion, up 42.4% from a year ago, and net income was $289 million.",
+      "how_they_make_money": "Earns profit on used-car sales, auto loan financing, and optional vehicle protection plans.",
+      "bull_case": "Strong retail used-car volume drove a 42.4% jump in quarterly revenue and $289 million in net income.",
+      "bear_case": "Carvana carries significant debt and remains sensitive to used-car price swings and auto loan rates.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CVNA.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — Carvana lets shoppers buy and sell used cars online with home delivery."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1690820/000169082026000067/cvna-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "KMX",
+      "sub_theme": "auto_dealers_platforms",
+      "company_name": "CarMax, Inc.",
+      "short_name": "CarMax",
+      "short_description": "CarMax is the largest used-car retailer in the US, offering no-haggle pricing across hundreds of physical lots and online tools. It also runs wholesale car auctions and an in-house auto financing arm.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $7.88 billion, up 19.5% from a year ago, and net income was $165 million.",
+      "how_they_make_money": "Buys, reconditions, and sells used vehicles at retail lots and wholesale auctions, plus finances customer loans.",
+      "bull_case": "Stronger used-car sales lifted quarterly revenue 19.5% from a year ago with $165.3 million in net income.",
+      "bear_case": "Higher auto loan interest rates and rising loan delinquencies can squeeze both car sales and financing profits.",
+      "last_quarter_date": "2026-08-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/KMX.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "automobile"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "automobile",
+          "why_line": "You picked Automobile — CarMax is America's largest no-haggle used-car retailer."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000104/kmx-20260831.htm"
+      ]
+    },
+    {
+      "ticker": "CELH",
+      "sub_theme": "food_beverages",
+      "company_name": "Celsius Holdings, Inc.",
+      "short_name": "Celsius",
+      "short_description": "Celsius makes sugar-free, fitness-focused energy drinks sold in grocery stores, convenience stores, and gyms across North America and abroad. Its sparkling flavors have made it one of the fastest-growing beverage brands.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $847 million, up 16.8% from a year ago, and net income was $127 million.",
+      "how_they_make_money": "Sells canned energy drinks and powdered drink mixes through major beverage distributors and retailers.",
+      "bull_case": "Strong store distribution and consumer demand pushed quarterly revenue up 16.8% with $127 million in profit.",
+      "bear_case": "Energy drinks are crowded with fierce rivals like Monster and Red Bull competing for the same cooler space.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/942972006286.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — Celsius makes popular sugar-free energy drinks sold in stores and gyms nationwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1341766/000134176626000062/celh-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "KDP",
+      "sub_theme": "food_beverages",
+      "company_name": "Keurig Dr Pepper Inc.",
+      "short_name": "Keurig Dr Pepper",
+      "short_description": "Keurig Dr Pepper owns both Keurig single-serve coffee brewers and a massive soda and drink lineup including Dr Pepper, 7UP, Canada Dry, Snapple, and Mott's. Its drinks appear in grocery aisles and kitchens across North America.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $7.34 billion, up 70.6% from a year ago, and net income was $882 million.",
+      "how_they_make_money": "Sells sodas, juices, coffee pods, and brewers to grocery stores, restaurants, and online shoppers.",
+      "bull_case": "Expanding beverage brands and coffee-pod scale drove a 70.6% jump in quarterly revenue and $882 million in profit.",
+      "bear_case": "Higher coffee-bean costs and shoppers trading down to store-brand drinks can pinch margins.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/KDP.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — Keurig Dr Pepper owns Dr Pepper, Snapple, Canada Dry, and Keurig coffee."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000066/kdp-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "DPZ",
+      "sub_theme": "food_fast_casual",
+      "company_name": "Domino's Pizza, Inc.",
+      "short_name": "Domino's",
+      "short_description": "Domino's is the world's largest pizza company by global retail sales, with over 20,000 delivery and carryout stores. Most stores are run by independent franchisees supported by Domino's dough supply chain and ordering app.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.19 billion, up 3.4% from a year ago, and net income was $152 million.",
+      "how_they_make_money": "Collects royalty fees from franchisees and sells pizza dough, cheese, and supplies to its store network.",
+      "bull_case": "Reliable value deals, digital ordering, and franchise royalties keep Domino's steadily growing and profitable.",
+      "bear_case": "Higher cheese, labor, and delivery costs can squeeze store operators when diners look for bargains.",
+      "last_quarter_date": "2026-09-06",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/DPZ.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — Domino's is the world's largest pizza delivery and carryout chain."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1286681/000128668126000040/dpz-20260906.htm"
+      ]
+    },
+    {
+      "ticker": "YUM",
+      "sub_theme": "food_fast_casual",
+      "company_name": "Yum! Brands, Inc.",
+      "short_name": "Yum! Brands",
+      "short_description": "Yum! Brands is the parent company behind KFC, Taco Bell, Pizza Hut, and Habit Burger & Grill, with tens of thousands of locations worldwide. Nearly all of its restaurants are run by independent franchise partners.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $2.05 billion, up 3.8% from a year ago, and net income was $1.62 billion.",
+      "how_they_make_money": "Collects ongoing royalty and franchise fees from restaurant operators across more than 150 countries.",
+      "bull_case": "Its franchise-heavy model keeps operating costs low while global brands like Taco Bell drive strong profits.",
+      "bear_case": "Fast-food competition and shifting local economies abroad can slow traffic at individual chains like Pizza Hut.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/YUM.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — Yum! Brands owns Taco Bell, KFC, and Pizza Hut worldwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "CAVA",
+      "sub_theme": "food_fast_casual",
+      "company_name": "CAVA Group, Inc.",
+      "short_name": "CAVA",
+      "short_description": "CAVA is a fast-growing Mediterranean fast-casual restaurant chain serving customizable grain bowls, pitas, and dips like Crazy Feta and harissa. It also sells its signature dips and dressings in grocery stores.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $356 million, up 22.0% from a year ago, and net income was $13.2 million.",
+      "how_they_make_money": "Sells customizable bowls, pitas, and drinks at company-owned restaurants, plus packaged dips in grocery stores.",
+      "bull_case": "Rapid new restaurant openings and strong diner demand lifted quarterly revenue 22.0% from a year ago.",
+      "bear_case": "Opening dozens of new restaurants each year takes careful execution, and food or wage inflation can tighten margins.",
+      "last_quarter_date": "2026-10-04",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950458795246.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — CAVA is a fast-growing Mediterranean bowl and pita restaurant chain."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1639438/000162828026070344/cava-20261004.htm"
+      ]
+    },
+    {
+      "ticker": "SHAK",
+      "sub_theme": "food_fast_casual",
+      "company_name": "Shake Shack Inc.",
+      "short_name": "Shake Shack",
+      "short_description": "Shake Shack is a modern roadside burger stand serving Angus beef burgers, crinkle-cut fries, chicken sandwiches, and hand-spun shakes. It operates company-owned shacks in the US and licensed locations worldwide.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $423 million, up 15.2% from a year ago, and net income was $16.5 million.",
+      "how_they_make_money": "Sells burgers, fries, and shakes at company-run restaurants and collects licensing fees from international partners.",
+      "bull_case": "New store openings and kiosk ordering helped grow quarterly revenue 15.2% with positive net income.",
+      "bear_case": "Premium burger prices can face pushback when diners feel stretched, and beef and labor costs stay high.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/SHAK.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — Shake Shack is known for its smash burgers, crinkle-cut fries, and milkshakes."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1620533/000162053326000041/shak-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "WING",
+      "sub_theme": "food_fast_casual",
+      "company_name": "Wingstop Inc.",
+      "short_name": "Wingstop",
+      "short_description": "Wingstop is a fast-casual restaurant chain centered on cooked-to-order chicken wings, tenders, and sandwiches tossed in signature flavors like Lemon Pepper and Mango Habanero. Nearly all of its restaurants are franchised.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $185 million, up 5.3% from a year ago, and net income was $29.1 million.",
+      "how_they_make_money": "Collects royalty and franchise fees from store owners, with most orders placed digitally for takeout or delivery.",
+      "bull_case": "A lean franchised model and heavy digital ordering keep Wingstop highly profitable as it opens new stores.",
+      "bear_case": "Swings in bone-in chicken wing prices and slower consumer spending can affect store traffic.",
+      "last_quarter_date": "2026-09-26",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/WING.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — Wingstop is the fast-growing chicken wing chain built around digital takeout and delivery."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1636222/000162828026067883/wing-20260926.htm"
+      ]
+    },
+    {
+      "ticker": "DASH",
+      "sub_theme": "food_delivery",
+      "company_name": "DoorDash, Inc.",
+      "short_name": "DoorDash",
+      "short_description": "DoorDash operates the largest restaurant and local-delivery app in the US, connecting diners with restaurants, grocery stores, and convenience shops. It also runs Wolt across Europe and offers DashPass memberships.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $4.62 billion, up 34.0% from a year ago, and net income was $466 million.",
+      "how_they_make_money": "Earns delivery fees, restaurant commissions, DashPass monthly subscriptions, and sponsored-listing ads.",
+      "bull_case": "Expanding beyond restaurants into groceries and retail drove a 34.0% revenue jump and $466 million in profit.",
+      "bear_case": "Delivery apps face tough competition from Uber Eats and Instacart plus ongoing rules around driver pay.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/DASH.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "food_drink"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "food_drink",
+          "why_line": "You picked Food & Drink — DoorDash is America's most used app for restaurant and grocery delivery."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000070/dash-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "QCOM",
+      "sub_theme": "tech_chips_infra",
+      "company_name": "QUALCOMM Incorporated",
+      "short_name": "Qualcomm",
+      "short_description": "Qualcomm designs the Snapdragon processors and 5G wireless modems inside many Android phones, connected cars, and AI-ready laptops. It also owns key wireless patents licensed by smartphone makers worldwide.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $9.95 billion, down 4.0% from a year ago, and net income was $2.00 billion.",
+      "how_they_make_money": "Sells mobile, automotive, and PC chips, plus collects patent licensing fees on wireless devices.",
+      "bull_case": "Strong automotive chip growth and high-margin patent royalties helped Qualcomm earn $2.00 billion in quarterly profit.",
+      "bear_case": "Quarterly revenue dipped 4.0%, and major phone makers building their own modems could reduce chip orders.",
+      "last_quarter_date": "2026-06-28",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/QCOM.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — Qualcomm builds Snapdragon chips and 5G tech powering phones, PCs, and smart cars."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/804328/000080432826000086/qcom-20260628.htm"
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "sub_theme": "tech_chips_infra",
+      "company_name": "Intel Corporation",
+      "short_name": "Intel",
+      "short_description": "Intel is one of America's foundational chipmakers, designing processors for personal computers and data-center servers while also operating its own chip factories. It is working to build chips for outside tech customers too.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $16.51 billion, up 20.9% from a year ago, and net income was $3.32 billion.",
+      "how_they_make_money": "Sells computer and server processors and offers contract chip-manufacturing services through Intel Foundry.",
+      "bull_case": "A rebound in PC and server demand lifted quarterly revenue 20.9% with $3.32 billion in net income.",
+      "bear_case": "Building leading-edge chip factories is enormously expensive while Nvidia and AMD compete fiercely in AI chips.",
+      "last_quarter_date": "2026-09-26",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/INTC.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — Intel designs PC and server processors and runs major chip factories in the US."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+      ]
+    },
+    {
+      "ticker": "DELL",
+      "sub_theme": "tech_chips_infra",
+      "company_name": "Dell Technologies Inc.",
+      "short_name": "Dell",
+      "short_description": "Dell builds laptops, desktop PCs, monitors, data-storage gear, and high-powered AI servers used by businesses and cloud providers. Demand for AI data-center servers has made Dell a major infrastructure supplier.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $54.94 billion, up 103.4% from a year ago, and net income was $5.67 billion.",
+      "how_they_make_money": "Sells enterprise servers, storage systems, and personal computers to businesses, governments, and consumers.",
+      "bull_case": "Surging AI server shipments helped double quarterly revenue (+103.4%) to $54.94 billion.",
+      "bear_case": "Server hardware carries thinner profit margins than software and can swing sharply if AI spending pauses.",
+      "last_quarter_date": "2026-10-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/DELL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — Dell builds AI data-center servers alongside everyday PCs and monitors."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm"
+      ]
+    },
+    {
+      "ticker": "SHOP",
+      "sub_theme": "tech_cloud_software",
+      "company_name": "Shopify Inc.",
+      "short_name": "Shopify",
+      "short_description": "Shopify gives millions of online and in-person merchants the software to run their own websites, checkout, payments, and shipping. Many everyday direct-to-consumer brands run their stores on Shopify behind the scenes.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $3.74 billion, up 31.6% from a year ago, and net income was $462 million.",
+      "how_they_make_money": "Charges merchants monthly software subscriptions plus a small percentage fee on payments processed through Shopify.",
+      "bull_case": "Growing merchant sales and payment volume lifted quarterly revenue 31.6% with $462 million in net income.",
+      "bear_case": "Shopify's growth tracks overall online retail spending and faces competition from Amazon and rival store tools.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/SHOP.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — Shopify powers the online storefronts and checkout behind millions of brands."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "INTU",
+      "sub_theme": "tech_cloud_software",
+      "company_name": "Intuit Inc.",
+      "short_name": "Intuit",
+      "short_description": "Intuit builds financial software that individuals and small businesses rely on every year, including TurboTax, QuickBooks, Credit Karma, and Mailchimp. It is adding AI assistants across its tax and bookkeeping tools.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $4.35 billion, up 12.1% from a year ago, and net income was $695 million.",
+      "how_they_make_money": "Sells tax-filing services, monthly small-business accounting subscriptions, and credit-matching referrals.",
+      "bull_case": "Sticky small-business QuickBooks subscriptions helped lift quarterly revenue 12.1% with $695 million in profit.",
+      "bear_case": "Tax-season demand is heavily concentrated in spring, and free government filing options remain a long-term watch item.",
+      "last_quarter_date": "2026-10-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/INTU.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — Intuit makes everyday financial software including TurboTax, QuickBooks, and Credit Karma."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/intu-20261031.htm"
+      ]
+    },
+    {
+      "ticker": "CRWD",
+      "sub_theme": "tech_cloud_software",
+      "company_name": "CrowdStrike Holdings, Inc.",
+      "short_name": "CrowdStrike",
+      "short_description": "CrowdStrike builds cloud-based cybersecurity software that protects company laptops, servers, and cloud accounts from hackers and ransomware. Its Falcon platform uses AI to spot and block threats in real time.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.58 billion, up 28.3% from a year ago, and net income was $24.9 million.",
+      "how_they_make_money": "Sells annual cloud cybersecurity subscriptions based on the number of protected devices and security modules.",
+      "bull_case": "Rising cyber threats and businesses adding more security modules drove 28.3% quarterly revenue growth.",
+      "bear_case": "Cybersecurity is fiercely competitive, and any software outage can hurt customer trust and slow renewals.",
+      "last_quarter_date": "2026-10-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CRWD.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — CrowdStrike builds AI-powered cybersecurity software protecting businesses worldwide."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm"
+      ]
+    },
+    {
+      "ticker": "PYPL",
+      "sub_theme": "tech_fintech_platforms",
+      "company_name": "PayPal Holdings, Inc.",
+      "short_name": "PayPal",
+      "short_description": "PayPal runs digital payment services used by hundreds of millions of shoppers and merchants worldwide, including PayPal checkout, Venmo, and Braintree. People use it to pay online and split bills with friends.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $8.58 billion, up 2.0% from a year ago, and net income was $1.07 billion.",
+      "how_they_make_money": "Earns a small transaction fee whenever shoppers check out with PayPal or Braintree, plus Venmo merchant fees.",
+      "bull_case": "Huge global user scale generated $8.58 billion in quarterly revenue and $1.07 billion in net income.",
+      "bear_case": "Revenue grew just 2.0% as Apple Pay and Shop Pay compete heavily for one-tap online checkouts.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/PYPL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — PayPal owns PayPal checkout and Venmo for online shopping and peer-to-peer payments."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "XYZ",
+      "sub_theme": "tech_fintech_platforms",
+      "company_name": "Block, Inc.",
+      "short_name": "Block",
+      "short_description": "Block (formerly Square) builds payment terminals and business software for local shops through Square, and consumer banking and money-transfer tools through Cash App. It also owns Afterpay buy-now-pay-later.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $6.72 billion, up 9.9% from a year ago, and net income was $566 million.",
+      "how_they_make_money": "Takes a small fee on card payments through Square and Cash App, plus earns subscription and instant-transfer fees.",
+      "bull_case": "Growing Cash App and Square ecosystems lifted quarterly revenue 9.9% with $565.6 million in net income.",
+      "bear_case": "Both small-business payments and consumer money apps face intense competition from banks and fintech rivals.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/SQ.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "tech_ai"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "tech_ai",
+          "why_line": "You picked Tech & AI — Block owns Cash App and the Square payment readers used at local cafes and shops."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "LOW",
+      "sub_theme": "retail_home_specialty",
+      "company_name": "Lowe's Companies, Inc.",
+      "short_name": "Lowe's",
+      "short_description": "Lowe's is America's second-largest home improvement retailer, operating over 1,700 stores selling lumber, tools, paint, appliances, and garden gear. It serves both weekend DIY homeowners and professional contractors.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $22.76 billion, up 9.3% from a year ago, and net income was $1.67 billion.",
+      "how_they_make_money": "Sells tools, appliances, building materials, and home-repair products in stores and online.",
+      "bull_case": "Steady home-maintenance spending and Pro-contractor growth lifted quarterly revenue 9.3% with $1.67 billion in profit.",
+      "bear_case": "Big home-remodeling projects can slow down when mortgage rates stay high and fewer people move.",
+      "last_quarter_date": "2026-10-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/LOW.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Lowe's is one of America's biggest home improvement and appliance stores."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/60667/000006066726000130/low-20261030.htm"
+      ]
+    },
+    {
+      "ticker": "KR",
+      "sub_theme": "retail_big_box",
+      "company_name": "The Kroger Co.",
+      "short_name": "Kroger",
+      "short_description": "Kroger is America's largest traditional supermarket operator, running grocery chains including Kroger, Ralphs, Fred Meyer, King Soopers, and Harris Teeter. It also sells popular private-label lines like Simple Truth.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $34.87 billion, up 3.0% from a year ago, and net income was $662 million.",
+      "how_they_make_money": "Sells everyday groceries, pharmacy prescriptions, fuel, and high-margin store-brand foods across thousands of stores.",
+      "bull_case": "Everyday grocery demand and store-brand foods helped Kroger generate $34.87 billion in quarterly revenue.",
+      "bear_case": "Grocery stores operate on thin profit margins and face relentless price competition from Walmart and Costco.",
+      "last_quarter_date": "2026-11-07",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/KR.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Kroger operates one of America's largest supermarket networks."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/56873/000110465926136547/kr-20261107x10q.htm"
+      ]
+    },
+    {
+      "ticker": "BBY",
+      "sub_theme": "retail_home_specialty",
+      "company_name": "Best Buy Co., Inc.",
+      "short_name": "Best Buy",
+      "short_description": "Best Buy is North America's largest specialty electronics retailer, selling TVs, laptops, phones, video games, and home appliances. Its Geek Squad team also installs and repairs tech at home and in stores.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $10.24 billion, up 5.8% from a year ago, and net income was $353 million.",
+      "how_they_make_money": "Sells consumer electronics and appliances in stores and online, plus earns fees from Geek Squad memberships and services.",
+      "bull_case": "New laptops, gaming gear, and services helped lift quarterly revenue 5.8% with $353 million in net income.",
+      "bear_case": "Shoppers often delay big-ticket electronics upgrades when budgets are tight, and online rivals keep prices sharp.",
+      "last_quarter_date": "2026-10-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/BBY.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Best Buy is the go-to big-box store for TVs, laptops, phones, and appliances."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/764478/000076447826000049/bby-20261031.htm"
+      ]
+    },
+    {
+      "ticker": "ROST",
+      "sub_theme": "retail_big_box",
+      "company_name": "Ross Stores, Inc.",
+      "short_name": "Ross",
+      "short_description": "Ross Stores operates over 2,000 off-price Ross Dress for Less and dd's DISCOUNTS stores across the US. Shoppers visit for a treasure-hunt mix of brand-name clothes, shoes, and home goods at discounted prices.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $6.26 billion, up 13.3% from a year ago, and net income was $851 million.",
+      "how_they_make_money": "Buys excess brand-name apparel and home goods at steep discounts and resells them in no-frills stores.",
+      "bull_case": "Bargain-hunting shoppers drove a 13.3% jump in quarterly revenue and $851.3 million in net income.",
+      "bear_case": "Ross relies heavily on in-store visits rather than online shopping and must keep finding great inventory deals.",
+      "last_quarter_date": "2026-08-01",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ROST.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Ross Dress for Less is one of America's largest off-price clothing and home chains."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/745732/000074573226000041/rost-20260801.htm"
+      ]
+    },
+    {
+      "ticker": "ANF",
+      "sub_theme": "retail_apparel_brands",
+      "company_name": "Abercrombie & Fitch Co.",
+      "short_name": "Abercrombie & Fitch",
+      "short_description": "Abercrombie & Fitch is a specialty apparel retailer operating Abercrombie & Fitch, Hollister, and activewear brand YPB. After reinventing its styles for young adults, it sells denim, everyday basics, and occasion wear.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.44 billion, up 11.2% from a year ago, and net income was $164 million.",
+      "how_they_make_money": "Sells branded clothing, denim, and accessories through its retail stores and online storefronts worldwide.",
+      "bull_case": "Strong full-price demand across Abercrombie and Hollister lifted quarterly revenue 11.2% with solid profits.",
+      "bear_case": "Fashion tastes shift fast, so any miss in seasonal styles can quickly force markdowns.",
+      "last_quarter_date": "2026-10-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ANF.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Abercrombie & Fitch owns both Abercrombie and Hollister clothing stores."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000058/anf-20261031.htm"
+      ]
+    },
+    {
+      "ticker": "LEVI",
+      "sub_theme": "retail_apparel_brands",
+      "company_name": "Levi Strauss & Co.",
+      "short_name": "Levi's",
+      "short_description": "Levi Strauss is the iconic denim company behind Levi's 501 jeans, jackets, and casual apparel sold in more than 100 countries. It also owns Beyond Yoga and sells through both its own stores and major department stores.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.61 billion, up 4.3% from a year ago, and net income was $169 million.",
+      "how_they_make_money": "Sells jeans, tops, jackets, and activewear through its own stores, website, and wholesale retail partners.",
+      "bull_case": "Growing direct-to-consumer store and website sales helped lift quarterly revenue 4.3% with $168.6 million in profit.",
+      "bear_case": "Cotton costs, currency swings, and changing denim trends can affect sales across regions.",
+      "last_quarter_date": "2026-08-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/LEVI.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Levi's is the iconic denim and jeans brand worn around the world."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/94845/000009484526000047/lvis-20260830.htm"
+      ]
+    },
+    {
+      "ticker": "CROX",
+      "sub_theme": "retail_apparel_brands",
+      "company_name": "Crocs, Inc.",
+      "short_name": "Crocs",
+      "short_description": "Crocs makes lightweight foam clogs, sandals, and Jibbitz shoe charms worn by kids, nurses, and everyday shoppers worldwide. It also owns casual footwear brand HEYDUDE.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.04 billion, up 4.6% from a year ago, and net income was $217 million.",
+      "how_they_make_money": "Sells Crocs and HEYDUDE shoes plus Jibbitz charms through its website, brand stores, and retail partners.",
+      "bull_case": "Low manufacturing costs and strong global Crocs demand generated $216.8 million in quarterly net income.",
+      "bear_case": "Footwear trends can cool quickly, and turning around the HEYDUDE brand has taken extra effort.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CROX.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Crocs makes the recognizable foam clogs, sandals, and Jibbitz charms."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1334036/000133403626000060/crox-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "ETSY",
+      "sub_theme": "retail_marketplaces",
+      "company_name": "Etsy, Inc.",
+      "short_name": "Etsy",
+      "short_description": "Etsy runs a global online marketplace for handmade, vintage, and personalized items sold by millions of independent creators. Shoppers use it for custom gifts, jewelry, home decor, and craft supplies.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $692 million, up 10.9% from a year ago, and net income was $854 million.",
+      "how_they_make_money": "Charges independent sellers small listing fees, transaction commissions, and optional marketplace advertising.",
+      "bull_case": "Quarterly revenue rose 10.9% from a year ago as shoppers turned to Etsy for unique and custom gifts.",
+      "bear_case": "Competition from low-cost mega-marketplaces can make it harder to grow active buyers every quarter.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ETSY.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "retail_apparel"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "retail_apparel",
+          "why_line": "You picked Retail & Apparel — Etsy is the online marketplace for handmade, vintage, and custom-made goods."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000092/etsy-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "AS",
+      "sub_theme": "sports_apparel_gear",
+      "company_name": "Amer Sports, Inc.",
+      "short_name": "Amer Sports",
+      "short_description": "Amer Sports owns a powerhouse lineup of outdoor and sports brands, including Arc'teryx technical apparel, Salomon trail-running gear, and Wilson tennis, basketball, and golf equipment.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue rose 24% from a year ago to $2.17 billion, and net income attributable to equity holders jumped 67% to $240 million.",
+      "how_they_make_money": "Sells outdoor apparel, trail footwear, and sports equipment through brand stores, websites, and sporting-goods retailers.",
+      "bull_case": "Booming Arc'teryx and Salomon demand drove 24% quarterly revenue growth and a 67% jump in net income.",
+      "bear_case": "Premium outdoor gear is sensitive to economic slowdowns, especially in major growth markets like China.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950869938016.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — Amer Sports owns Arc'teryx, Salomon, and Wilson sports gear."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1988894/000198889426000094/pressreleaseq32026.htm"
+      ]
+    },
+    {
+      "ticker": "UAA",
+      "sub_theme": "sports_apparel_gear",
+      "company_name": "Under Armour, Inc.",
+      "short_name": "Under Armour",
+      "short_description": "Under Armour designs performance athletic shirts, shorts, running shoes, and team gear built for workouts and competitive sports. It sells through sporting-goods stores, outlet shops, and online.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.24 billion, down 6.9% from a year ago, with a net loss of $425,000.",
+      "how_they_make_money": "Sells athletic apparel, footwear, and accessories through wholesale retailers, factory outlets, and online.",
+      "bull_case": "Well-known athlete partnerships and global brand recognition give Under Armour a base to rebuild from.",
+      "bear_case": "Quarterly revenue dropped 6.9% with a small net loss as rivals like Nike, On, and Lululemon take shelf space.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/UAA.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — Under Armour makes performance workout clothes, cleats, and athletic shoes."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000163/ua-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "COLM",
+      "sub_theme": "sports_apparel_gear",
+      "company_name": "Columbia Sportswear Company",
+      "short_name": "Columbia",
+      "short_description": "Columbia Sportswear makes outdoor jackets, hiking boots, and cold-weather gear under Columbia, SOREL, Mountain Hardwear, and prAna. Its Omni-Heat reflective jackets are a winter staple.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $963 million, up 2.0% from a year ago, and net income was $84.7 million.",
+      "how_they_make_money": "Sells outdoor apparel and footwear through sporting-goods stores, department stores, and its own outlets.",
+      "bull_case": "A conservative balance sheet and recognizable winter gear helped Columbia earn $84.7 million in quarterly profit.",
+      "bear_case": "Warm winters and cautious retail store orders can easily dampen seasonal jacket and boot sales.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/COLM.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — Columbia makes outdoor jackets, hiking gear, and winter boots."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1050797/000105079726000162/colm-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "VFC",
+      "sub_theme": "sports_apparel_gear",
+      "company_name": "V.F. Corporation",
+      "short_name": "VF Corp",
+      "short_description": "VF Corporation owns major outdoor and action-sports brands including The North Face, Vans, Timberland, and Dickies. Its jackets, skate shoes, and boots are sold in stores worldwide.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $2.70 billion, down 3.8% from a year ago, and net income was $285 million.",
+      "how_they_make_money": "Sells outdoor jackets, skate shoes, workwear, and boots through brand stores, websites, and retail partners.",
+      "bull_case": "The North Face remains a global outdoor powerhouse, helping VF earn $285.3 million in quarterly net income.",
+      "bear_case": "Quarterly revenue fell 3.8% as the company works to revive Vans sales and pay down debt.",
+      "last_quarter_date": "2026-09-26",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/VFC.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — VF Corp owns The North Face, Vans, and Timberland."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/103379/000010337926000135/vfc-20260926.htm"
+      ]
+    },
+    {
+      "ticker": "GRMN",
+      "sub_theme": "sports_fitness_tech",
+      "company_name": "Garmin Ltd.",
+      "short_name": "Garmin",
+      "short_description": "Garmin builds GPS smartwatches, running watches, bike computers, and golf rangefinders trusted by runners, cyclists, and outdoor adventurers. It also makes navigation systems for planes and boats.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.99 billion, up 12.2% from a year ago, and net income was $542 million.",
+      "how_they_make_money": "Sells fitness wearables, outdoor GPS gear, and marine and aviation navigation hardware worldwide.",
+      "bull_case": "Strong demand for fitness watches and outdoor gear pushed quarterly revenue up 12.2% with $541.7 million in profit.",
+      "bear_case": "Smartwatch competition from Apple and lower-priced fitness bands means Garmin must keep innovating.",
+      "last_quarter_date": "2026-09-26",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GRMN.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — Garmin builds GPS running watches, cycling computers, and outdoor trackers."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1121788/000119312526435070/grmn-20260926.htm"
+      ]
+    },
+    {
+      "ticker": "YETI",
+      "sub_theme": "sports_outdoor_gear",
+      "company_name": "YETI Holdings, Inc.",
+      "short_name": "YETI",
+      "short_description": "YETI designs heavy-duty coolers, insulated tumblers, water bottles, and outdoor bags built for camping, fishing, tailgates, and everyday hydration. Its products are known for durability and loyal outdoor fans.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $509 million, up 4.4% from a year ago, and net income was $44.4 million.",
+      "how_they_make_money": "Sells drinkware, hard and soft coolers, and outdoor gear directly online and through sporting-goods stores.",
+      "bull_case": "New color drops and international expansion helped grow quarterly revenue 4.4% with steady profits.",
+      "bear_case": "Drinkware is crowded with trendy rivals like Stanley and Owala competing for everyday cup shoppers.",
+      "last_quarter_date": "2026-10-03",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/YETI.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — YETI makes insulated water bottles, tumblers, and rugged outdoor coolers."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/yeti-20261003.htm"
+      ]
+    },
+    {
+      "ticker": "GOLF",
+      "sub_theme": "sports_outdoor_gear",
+      "company_name": "Acushnet Holdings Corp.",
+      "short_name": "Acushnet",
+      "short_description": "Acushnet is the golf equipment giant behind Titleist golf balls and clubs, FootJoy golf shoes and gloves, and Scotty Cameron putters. Its Pro V1 is the most played golf ball on professional tours.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $649 million, down 1.3% from a year ago, and net income was $49.2 million.",
+      "how_they_make_money": "Sells golf balls, clubs, shoes, gloves, and apparel through pro shops, golf retailers, and online.",
+      "bull_case": "Golfers constantly replace lost golf balls, giving Titleist steady, repeat sales and $49.2 million in profit.",
+      "bear_case": "Quarterly revenue dipped 1.3%, and golf rounds played can fluctuate with weather and leisure budgets.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GOLF.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — Acushnet owns Titleist golf balls and clubs plus FootJoy golf shoes."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1672013/000167201326000181/golf-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "LTH",
+      "sub_theme": "sports_fitness_clubs",
+      "company_name": "Life Time Group Holdings, Inc.",
+      "short_name": "Life Time",
+      "short_description": "Life Time operates upscale athletic country clubs featuring weight rooms, pools, pickleball courts, group fitness classes, spas, and cafes. Members pay monthly dues to use its resort-style clubs across North America.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $894 million, up 14.2% from a year ago, and net income was $106 million.",
+      "how_they_make_money": "Collects recurring monthly gym memberships plus fees for personal training, swim lessons, and club cafes.",
+      "bull_case": "High club retention and new locations lifted quarterly revenue 14.2% with $106.5 million in net income.",
+      "bear_case": "Building and operating huge athletic clubs is expensive, and premium memberships can face pushback in a downturn.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950460447606.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "sports_fitness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "sports_fitness",
+          "why_line": "You picked Sports & Fitness — Life Time runs upscale athletic clubs with pools, gyms, and pickleball courts."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1869198/000186919826000055/lth-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "TMUS",
+      "sub_theme": "media_networks_telecom",
+      "company_name": "T-Mobile US, Inc.",
+      "short_name": "T-Mobile",
+      "short_description": "T-Mobile is one of the three major US wireless carriers, providing 5G mobile phone service and wireless home internet to over 100 million customers. Its network powers mobile streaming and video on the go.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $23.58 billion, up 7.4% from a year ago, and net income was $3.46 billion.",
+      "how_they_make_money": "Collects monthly wireless phone and 5G home-internet bills from consumers and businesses across the US.",
+      "bull_case": "Leading 5G subscriber growth pushed quarterly revenue up 7.4% with $3.46 billion in net income.",
+      "bear_case": "Wireless carriers spend billions upgrading cell towers and compete hard on monthly plan promotions.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TMUS.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — T-Mobile provides the 5G phone and home internet networks people stream on."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000129/tmus-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "VZ",
+      "sub_theme": "media_networks_telecom",
+      "company_name": "Verizon Communications Inc.",
+      "short_name": "Verizon",
+      "short_description": "Verizon is a major US telecommunications company providing wireless 5G phone plans and Fios fiber home internet. Millions of households rely on its network for streaming video, gaming, and work.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $34.31 billion, up 1.5% from a year ago, and net income was $5.20 billion.",
+      "how_they_make_money": "Collects recurring monthly bills for wireless phone plans, fiber home internet, and business network services.",
+      "bull_case": "Massive subscriber scale generated $34.31 billion in quarterly revenue and $5.20 billion in net income.",
+      "bear_case": "Revenue grew just 1.5% as heavy debt and fierce wireless price competition limit fast growth.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/VZ.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — Verizon supplies wireless 5G and Fios fiber internet for streaming and media."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "NYT",
+      "sub_theme": "media_digital_publishing",
+      "company_name": "The New York Times Company",
+      "short_name": "New York Times",
+      "short_description": "The New York Times publishes digital journalism alongside wildly popular everyday apps including Wordle, Connections, NYT Cooking, Wirecutter, and The Athletic. Most of its readers now subscribe digitally.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $769 million, up 9.7% from a year ago, and net income was $97.4 million.",
+      "how_they_make_money": "Collects recurring digital and print subscriptions, plus sells digital ads and Wirecutter shopping referrals.",
+      "bull_case": "Bundling news with Games, Cooking, and sports lifted quarterly revenue 9.7% with $97.4 million in profit.",
+      "bear_case": "Keeping digital subscribers renewing every year takes constant investment in reporting and new app features.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NYT.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — The New York Times owns digital news plus Wordle, Cooking, and The Athletic."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/71691/000007169126000041/nyt-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "CNK",
+      "sub_theme": "media_theaters_live",
+      "company_name": "Cinemark Holdings, Inc.",
+      "short_name": "Cinemark",
+      "short_description": "Cinemark is one of the largest movie theater chains in the US and Latin America, operating hundreds of multiplexes with recliner seating and XD premium screens. Movie lovers visit for blockbuster premieres and popcorn.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $643 million, up 18.9% from a year ago, with a net loss of $6.4 million.",
+      "how_they_make_money": "Splits movie ticket sales with studios and earns high margins on popcorn, drinks, and theater ads.",
+      "bull_case": "A stronger movie release slate helped lift quarterly revenue 18.9% from a year ago.",
+      "bear_case": "Theater attendance still swings sharply with Hollywood's release calendar and competition from home streaming.",
+      "last_quarter_date": "2026-03-31",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CNK.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — Cinemark runs hundreds of movie theaters across the US and Latin America."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1385280/000119312526199037/cnk-20260331.htm"
+      ]
+    },
+    {
+      "ticker": "FWONK",
+      "sub_theme": "media_theaters_live",
+      "company_name": "Formula One Group",
+      "short_name": "Formula One",
+      "short_description": "Formula One Group owns the commercial rights to the FIA Formula 1 World Championship, the global motorsport series watched by hundreds of millions of fans. It stages races worldwide from Monaco to Las Vegas.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.23 billion, up 13.0% from a year ago, and net income was $163 million.",
+      "how_they_make_money": "Earns money from race-hosting fees paid by host cities, global TV and streaming broadcast rights, and sponsorships.",
+      "bull_case": "Growing global viewership and race sponsorships lifted quarterly revenue 13.0% with $163 million in profit.",
+      "bear_case": "Revenue is tied to the annual race calendar and long-term TV rights renewals across major regions.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/FWONA.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — Formula One Group owns the global Formula 1 racing and broadcast franchise."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1560385/000110465926123344/lmca-20260930x10q.htm"
+      ]
+    },
+    {
+      "ticker": "TTD",
+      "sub_theme": "media_ad_tech",
+      "company_name": "The Trade Desk, Inc.",
+      "short_name": "The Trade Desk",
+      "short_description": "The Trade Desk builds software that advertisers use to buy digital ads across ad-supported streaming TV, podcasts, and websites outside of walled gardens like Google and Meta. It is a major force in connected-TV advertising.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $736 million, down 0.5% from a year ago, and net income was $38.0 million.",
+      "how_they_make_money": "Takes a percentage fee on the digital advertising budgets brands spend through its ad-buying platform.",
+      "bull_case": "More streaming services launching ad-supported tiers gives The Trade Desk a large long-term market.",
+      "bear_case": "Quarterly revenue edged down 0.5% as big tech rivals like Amazon push deeper into streaming TV ads.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TTD.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — The Trade Desk powers digital ad buying across ad-supported streaming TV."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1671933/000167193326000116/ttd-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "MTCH",
+      "sub_theme": "media_social_apps",
+      "company_name": "Match Group, Inc.",
+      "short_name": "Match Group",
+      "short_description": "Match Group owns a portfolio of the world's most popular dating apps, including Tinder, Hinge, Match, OkCupid, and Plenty of Fish. Millions of singles use its apps to meet people worldwide.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $891 million, down 2.5% from a year ago, and net income was $174 million.",
+      "how_they_make_money": "Earns money from in-app subscriptions and paid boosts on Tinder, Hinge, and its other dating apps.",
+      "bull_case": "Fast growth at Hinge and strong app margins helped Match Group earn $174.4 million in quarterly profit.",
+      "bear_case": "Quarterly revenue slipped 2.5% as Tinder worked to win back younger paying users.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/MTCH.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — Match Group owns Tinder, Hinge, and several major dating apps."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/891103/000089110326000163/mtch-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "DUOL",
+      "sub_theme": "media_social_apps",
+      "company_name": "Duolingo, Inc.",
+      "short_name": "Duolingo",
+      "short_description": "Duolingo runs the world's most downloaded language-learning app, using short gamified lessons and streak reminders to teach over 40 languages plus math and music. Millions learn free with ads or upgrade to paid tiers.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $309 million, up 13.7% from a year ago, and net income was $27.2 million.",
+      "how_they_make_money": "Sells Super Duolingo and AI-powered Max subscriptions, plus earns ad revenue from free daily learners.",
+      "bull_case": "Daily active user growth and paid upgrades lifted quarterly revenue 13.7% with $27.2 million in profit.",
+      "bear_case": "Duolingo must keep learners engaged long term while competing with new free AI language tutors.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/DUOL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "streaming_media"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "streaming_media",
+          "why_line": "You picked Streaming & Media — Duolingo is the gamified app millions use daily to learn languages, math, and music."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1562088/000162828026069692/duol-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "ABT",
+      "sub_theme": "health_medtech",
+      "company_name": "Abbott Laboratories",
+      "short_name": "Abbott",
+      "short_description": "Abbott is a global healthcare company known for FreeStyle Libre continuous glucose monitors, medical heart devices, lab diagnostic tests, and nutrition brands like Ensure and Pedialyte.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $13.01 billion, up 14.5% from a year ago, and net income was $920 million.",
+      "how_they_make_money": "Sells medical devices, diagnostic testing gear, nutritional shakes, and branded medicines to hospitals and consumers.",
+      "bull_case": "Strong medical-device and glucose-monitor sales lifted quarterly revenue 14.5% with $920 million in profit.",
+      "bear_case": "Product recalls, legal disputes, or hospital budget changes can create bumps in healthcare earnings.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ABT.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Abbott makes FreeStyle Libre glucose monitors, medical devices, and Pedialyte."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/abt-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "sub_theme": "health_medtech",
+      "company_name": "Align Technology, Inc.",
+      "short_name": "Align Technology",
+      "short_description": "Align Technology makes Invisalign clear orthodontic aligners and iTero 3D dental scanners used by orthodontists and dentists worldwide. Millions of teens and adults use its clear trays to straighten teeth.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $1.01 billion, up 1.9% from a year ago, and net income was $135 million.",
+      "how_they_make_money": "Sells custom Invisalign aligner sets and digital mouth scanners to orthodontists and dentists.",
+      "bull_case": "Global brand recognition in clear aligners helped Align earn $135 million in quarterly net income.",
+      "bear_case": "Revenue grew just 1.9% as shoppers weigh big out-of-pocket dental costs and cheaper aligner rivals compete.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ALGN.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Align Technology makes Invisalign clear aligners and 3D dental scanners."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1097149/000109714926000081/algn-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "PODD",
+      "sub_theme": "health_medtech",
+      "company_name": "Insulet Corporation",
+      "short_name": "Insulet",
+      "short_description": "Insulet makes Omnipod, a small, wearable, tubeless insulin pump that helps people with diabetes manage blood sugar automatically without daily injections. It works alongside leading continuous glucose monitors.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $842 million, up 19.2% from a year ago, and net income was $141 million.",
+      "how_they_make_money": "Sells disposable Omnipod insulin pods that patients replace every few days, creating recurring medical revenue.",
+      "bull_case": "Rising adoption of tubeless insulin pumps drove 19.2% quarterly revenue growth and $141.1 million in profit.",
+      "bear_case": "Insulet competes closely with larger medical-device companies and depends on insurance coverage rules.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/PODD.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NASDAQ NMS - GLOBAL MARKET",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Insulet makes the wearable, tubeless Omnipod insulin pump for diabetes care."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000192/podd-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "PFE",
+      "sub_theme": "health_pharma",
+      "company_name": "Pfizer Inc.",
+      "short_name": "Pfizer",
+      "short_description": "Pfizer is one of the world's largest pharmaceutical companies, making prescription medicines and vaccines for cancer, heart disease, migraines, and infections. Its drugs are used by patients in nearly every country.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $16.58 billion, down 0.4% from a year ago, and net income was $3.24 billion.",
+      "how_they_make_money": "Develops and sells patented prescription drugs and vaccines to hospitals, pharmacies, and governments.",
+      "bull_case": "A broad drug portfolio and cancer acquisitions generated $16.58 billion in revenue and $3.24 billion in profit.",
+      "bear_case": "Quarterly revenue dipped 0.4% as older blockbuster drugs face upcoming patent expirations and generic rivals.",
+      "last_quarter_date": "2026-09-27",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/PFE.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Pfizer develops prescription medicines and vaccines used around the world."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+      ]
+    },
+    {
+      "ticker": "HLN",
+      "sub_theme": "health_consumer_care",
+      "company_name": "Haleon plc",
+      "short_name": "Haleon",
+      "short_description": "Haleon is a global consumer health company spun off from GSK, owning everyday medicine-cabinet staples including Advil, Sensodyne toothpaste, Centrum vitamins, Tums, Flonase, and Voltaren.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Reported revenue was £2.87 billion, up 2.5% from a year ago (2.6% organic growth), led by 8.8% organic growth in Oral Health.",
+      "how_they_make_money": "Sells over-the-counter pain relievers, oral-care products, vitamins, and cold remedies at pharmacies and supermarkets.",
+      "bull_case": "Strong Sensodyne and Oral Health growth lifted quarterly revenue 2.5% to £2.87 billion.",
+      "bear_case": "Store-brand generic versions of pain relievers and mild cold-and-flu seasons can slow sales growth.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950814881206.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "LONDON STOCK EXCHANGE",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Haleon owns everyday health staples like Advil, Sensodyne, Centrum, and Tums."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1900304/000165495426009194/q32026pressreleasevf.pdf"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "sub_theme": "health_consumer_care",
+      "company_name": "The Procter & Gamble Company",
+      "short_name": "Procter & Gamble",
+      "short_description": "Procter & Gamble owns dozens of everyday personal-care and household brands found in most bathrooms and laundry rooms, including Tide, Pampers, Gillette, Oral-B, Crest, Olay, and Vicks.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $23.28 billion, up 4.0% from a year ago, and net income was $4.73 billion.",
+      "how_they_make_money": "Sells everyday personal-care, oral-health, baby-care, and household products through supermarkets and online retailers.",
+      "bull_case": "Trusted daily-use brands drove 4.0% quarterly revenue growth and $4.73 billion in net income.",
+      "bear_case": "Shoppers switching to lower-priced store brands during tight budgets can limit price increases.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/PG.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Procter & Gamble owns everyday staples like Crest, Oral-B, Gillette, and Vicks."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/80424/000008042426000256/pg-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "CL",
+      "sub_theme": "health_consumer_care",
+      "company_name": "Colgate-Palmolive Company",
+      "short_name": "Colgate-Palmolive",
+      "short_description": "Colgate-Palmolive is the global leader in toothpaste and toothbrushes, and also owns Hill's Pet Nutrition, Palmolive dish soap, Softsoap, and Irish Spring. Its products reach households in over 200 countries.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $5.37 billion, up 4.6% from a year ago, and net income was $751 million.",
+      "how_they_make_money": "Sells toothpaste, toothbrushes, soaps, and specialty pet nutrition through grocery stores, pharmacies, and vets.",
+      "bull_case": "Repeat everyday purchases of toothpaste and pet food lifted quarterly revenue 4.6% with $751 million in profit.",
+      "bear_case": "Foreign currency swings and rising ingredient costs can trim overseas profits.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/CL.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — Colgate-Palmolive leads global oral care and owns Hill's Pet Nutrition."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
+      ]
+    },
+    {
+      "ticker": "ELF",
+      "sub_theme": "health_consumer_care",
+      "company_name": "e.l.f. Beauty, Inc.",
+      "short_name": "e.l.f. Beauty",
+      "short_description": "e.l.f. Beauty sells affordable, cruelty-free cosmetics and skincare products under e.l.f. Cosmetics, e.l.f. SKIN, and Naturium. Viral social media buzz and value pricing have made it a standout at Target and Ulta.",
+      "current_price": null,
+      "price_change_percent": null,
+      "holder_count": null,
+      "latest_news_headline": null,
+      "latest_news_summary": null,
+      "latest_news_date": null,
+      "quarterly_summary": "Revenue was $521 million, up 51.4% from a year ago, and net income was $30.0 million.",
+      "how_they_make_money": "Sells makeup and skincare products online and through major retail partners like Target, Ulta, and Walmart.",
+      "bull_case": "Rapid retail expansion and skincare growth drove a 51.4% jump in quarterly revenue to $520.8 million.",
+      "bear_case": "Beauty trends move fast, and rising marketing spend or import tariffs could squeeze profit margins.",
+      "last_quarter_date": "2026-09-30",
+      "logo_url": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/ELF.png",
+      "data_updated_at": null,
+      "interest_tags": [
+        "health_wellness"
+      ],
+      "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+      "listing_notes": null,
+      "live_fields_source": "finnhub_free",
+      "content_status": "drafted_sourced",
+      "status": "active",
+      "interests": [
+        {
+          "interest": "health_wellness",
+          "why_line": "You picked Health & Wellness — e.l.f. Beauty makes viral, affordable skincare and cosmetics."
+        }
+      ],
+      "content_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1600033/000160003326000050/elf-20260930.htm"
       ]
     }
   ],

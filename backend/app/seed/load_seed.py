@@ -2,16 +2,23 @@
 
 Interests and why lines come only from each company's `interests` list.
 `interest_tags` is ignored. `sub_theme` and the three card-insight sentences
-are stored on the company row. Live fields in the file stay null; this
-loader never writes prices, news, logos, or sparkline series, and it never
-writes the file back. Running it twice updates curated text, including
-`sub_theme` and the insight sentences, and leaves cached live fields alone.
+are stored on the company row. This loader never writes prices, news, logos,
+or sparkline series, and it never writes the file back. Running it twice
+updates curated text, including `sub_theme` and the insight sentences, and
+leaves cached live fields alone.
+
+When the companies table has `is_curated` (added for Discover likes of stocks
+outside the catalog), every seeded ticker is marked curated. A row that was
+saved from Discover before its ticker joined the catalog is promoted in place,
+so likes and matches on that ticker stay.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+
+from sqlalchemy import inspect, text
 
 from app import db as dbmod
 from app.interests import ALLOWED_INTERESTS
@@ -31,8 +38,9 @@ def load_seed(path: Path | None = None) -> int:
     # Look up the session factory at call time so tests can swap databases.
     session = dbmod.SessionLocal()
     try:
+        curated_unmapped = _unmapped_is_curated(session)
         for raw in companies:
-            _upsert_company(session, raw)
+            _upsert_company(session, raw, curated_unmapped=curated_unmapped)
         session.commit()
     except Exception:
         session.rollback()
@@ -42,7 +50,27 @@ def load_seed(path: Path | None = None) -> int:
     return len(companies)
 
 
-def _upsert_company(session, raw: dict) -> None:
+def _unmapped_is_curated(session) -> bool:
+    """True when the database has is_curated but the model does not map it.
+
+    The model attribute is added with Discover likes. Until then, a database
+    that already has the column still needs seeded tickers promoted to curated.
+    """
+    if hasattr(Company, "is_curated"):
+        return False
+    bind = session.get_bind()
+    inspector = inspect(bind)
+    if not inspector.has_table(Company.__tablename__):
+        return False
+    return any(column["name"] == "is_curated" for column in inspector.get_columns(Company.__tablename__))
+
+
+def _mark_curated(company: Company) -> None:
+    if hasattr(Company, "is_curated"):
+        company.is_curated = True
+
+
+def _upsert_company(session, raw: dict, *, curated_unmapped: bool) -> None:
     ticker = str(raw.get("ticker") or "").strip().upper()
     if not ticker:
         return
@@ -71,6 +99,7 @@ def _upsert_company(session, raw: dict) -> None:
             status=status,
             data_updated_at=None,
         )
+        _mark_curated(company)
         session.add(company)
         session.flush()
     else:
@@ -86,6 +115,13 @@ def _upsert_company(session, raw: dict) -> None:
         company.bull_case = _text(raw.get("bull_case"))
         company.bear_case = _text(raw.get("bear_case"))
         company.status = status
+        _mark_curated(company)
+
+    if curated_unmapped:
+        session.execute(
+            text("UPDATE companies SET is_curated = :flag WHERE ticker = :ticker"),
+            {"flag": True, "ticker": ticker},
+        )
 
     session.query(CompanyInterest).filter(CompanyInterest.ticker == ticker).delete(
         synchronize_session=False

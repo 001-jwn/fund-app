@@ -6,12 +6,25 @@ two or more interests and no liked company shares the card's sub_theme.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
+from pathlib import Path
 
-GAMING = {"NVDA", "AMD", "RBLX", "TTWO", "NTES", "U", "MSFT", "SONY"}
-TRAVEL = {"BKNG", "ABNB", "MAR", "HLT", "DAL", "LUV", "EXPE", "UBER"}
-MUSIC = {"LYV", "SPOT", "WMG", "AAPL", "AMZN", "SIRI", "SPHR"}
-AUTO = {"TSLA", "TM", "F", "GM", "RIVN", "RACE", "APTV", "BWA"}
+
+def _interest_tickers(interest: str) -> set[str]:
+    path = Path(__file__).resolve().parents[1] / "app" / "seed" / "seed_companies.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        row["ticker"]
+        for row in payload["companies"]
+        if any(item.get("interest") == interest for item in row.get("interests") or [])
+    }
+
+
+GAMING = _interest_tickers("gaming")
+TRAVEL = _interest_tickers("travel")
+MUSIC = _interest_tickers("music")
+AUTO = _interest_tickers("automobile")
 
 SONY_WHY = "You picked Gaming — Sony makes PlayStation consoles and many of the games people play on them."
 
@@ -68,6 +81,19 @@ def _add_interest(ticker, interest):
             why_line=f"WHY-{ticker}-{interest}",
         )
     )
+    session.commit()
+    session.close()
+
+
+def _keep_active(tickers: set[str]) -> None:
+    """Hide the rest of the catalog so a 50-card page still includes these tickers."""
+    from app.db import SessionLocal
+    from app.models import Company
+
+    session = SessionLocal()
+    for company in session.query(Company).all():
+        if company.ticker not in tickers:
+            company.status = "inactive"
     session.commit()
     session.close()
 
@@ -190,10 +216,20 @@ def test_extra_shared_tag_does_not_bridge_a_different_sub_theme(client):
     after = [card["ticker"] for card in _cards(client, user_id)]
     assert "SONY" not in after
     assert "NVDA" not in after
-    # Passing on Sony drops Microsoft, the other gaming_platforms name.
+    # Passing on Sony drops every other gaming_platforms name to the end.
+    from app.db import SessionLocal
+    from app.models import Company
+
+    session = SessionLocal()
+    demoted = {
+        row.ticker
+        for row in session.query(Company).filter(Company.sub_theme == "gaming_platforms")
+        if row.ticker != "SONY"
+    }
+    session.close()
     assert after[0] == "AMD"
-    assert after[-1] == "MSFT"
-    assert set(after[1:-1]) == {"NTES", "RBLX", "TTWO", "U"}
+    assert set(after[-len(demoted) :]) == demoted
+    assert set(after[1 : -len(demoted)]) == set(after) - {"AMD"} - demoted
 
 
 def test_because_liked_tie_breaks_are_deterministic(client):
@@ -201,6 +237,7 @@ def test_because_liked_tie_breaks_are_deterministic(client):
     _add_company("BIGL", "Big Overlap Co", ["music", "travel", "automobile"])
     _add_company("AAAA", "Alpha Tie Co", ["travel"])
     _add_company("ZZZZ", "Zulu Tie Co", ["travel"])
+    _keep_active({"CARD", "BIGL", "AAAA", "ZZZZ", "BKNG", "SPOT"})
 
     user_id = _onboard(client, ["gaming", "music", "travel", "automobile"])
     assert client.post("/like", json={"user_id": user_id, "ticker": "BIGL"}).status_code == 200
@@ -251,6 +288,7 @@ def test_because_liked_tie_breaks_are_deterministic(client):
 
 
 def test_all_four_interests_names_sony_on_the_amd_card(client):
+    _keep_active({"AMD", "BKNG", "SONY"})
     user_id = _onboard(client, ["gaming", "travel", "music", "automobile"])
     liked = client.post("/like", json={"user_id": user_id, "ticker": "SONY"})
     assert liked.status_code == 200

@@ -335,7 +335,7 @@ def test_refresh_persists_quote_time_source_and_url(client, monkeypatch, tmp_pat
     session.close()
 
     # A later seed load must not wipe the cached quote time or the news link.
-    assert load_seed() == 80
+    assert load_seed() == 160
     session = SessionLocal()
     stored = session.get(Company, "NVDA")
     assert stored.latest_quote_at == QUOTE_BEFORE_MIDNIGHT

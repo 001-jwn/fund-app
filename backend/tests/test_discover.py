@@ -80,17 +80,16 @@ def test_directory_and_copy_integrity(client):
     catalog = [entry for entry in entries if entry["ownership"] == "catalog_public"]
     catalog_tickers = {entry["ticker"] for entry in catalog}
 
-    assert directory["version"] == "2.0"
-    assert len(entries) == 1559
-    assert counts == {"catalog_public": 476, "other_public": 937, "private": 146}
-    assert len(catalog_tickers) == 80
-    assert directory["stats"]["total_entries"] == 1559
-    assert directory["stats"]["catalog_public_entries"] == 476
-    assert directory["stats"]["catalog_tickers_covered"] == 80
-    assert directory["stats"]["other_public_entries"] == 937
+    assert directory["version"] == "2.1"
+    assert len(entries) == 1583
+    assert counts == {"catalog_public": 772, "other_public": 665, "private": 146}
+    assert len(catalog_tickers) == 160
+    assert directory["stats"]["total_entries"] == 1583
+    assert directory["stats"]["catalog_public_entries"] == 772
+    assert directory["stats"]["catalog_public_unique_tickers"] == 160
+    assert directory["stats"]["other_public_entries"] == 665
     assert directory["stats"]["private_entries"] == 146
-    assert directory["stats"]["verified_logo_domains"] == 273
-    assert directory["stats"]["total_searchable_names_and_aliases"] == sum(
+    assert directory["stats"]["total_searchable_terms"] == sum(
         1 + len(entry["aliases"]) for entry in entries
     )
     assert all(entry["ticker"] for entry in catalog)
@@ -101,11 +100,19 @@ def test_directory_and_copy_integrity(client):
         for entry in entries
         if entry["ownership"] in {"private", "other_public"}
     )
-    assert all("logo_url" not in entry for entry in catalog)
+    assert all(
+        isinstance(entry["logo_url"], str) and entry["logo_url"].startswith("https://")
+        for entry in catalog
+        if "logo_url" in entry
+    )
     loaded = load_directory()
-    assert len(loaded) == 1559
-    assert sum(1 for entry in loaded if entry.state != "catalog_public" and entry.logo_url) == 1083
-    assert all(entry.logo_url is None for entry in loaded if entry.state == "catalog_public")
+    assert len(loaded) == 1583
+    assert sum(1 for entry in loaded if entry.state != "catalog_public" and entry.logo_url) == 811
+    assert all(
+        entry.logo_url is None or entry.logo_url.startswith("https://")
+        for entry in loaded
+        if entry.state == "catalog_public"
+    )
 
     from app.db import SessionLocal
     from app.models import Company
@@ -119,7 +126,7 @@ def test_directory_and_copy_integrity(client):
     finally:
         session.close()
     assert active == catalog_tickers
-    assert len(active) == 80
+    assert len(active) == 160
 
     private_brands = [entry["brand"] for entry in entries if entry["ownership"] == "private"]
     blurbs = copy["private_company_blurbs"]["entries"]
@@ -155,7 +162,7 @@ def test_directory_and_copy_integrity(client):
     copy_bytes = COPY_PATH.read_bytes()
     assert (
         hashlib.sha256(directory_bytes).hexdigest()
-        == "d94b955ede2d1dd110fd2a522f409f848ea04d267116049b71073cd95332d3e4"
+        == "fcc68803e5b22ba0f0e1d3b96baefb708bc70b1fff83ebbb7c9c7f13c75db2bf"
     )
     assert (
         hashlib.sha256(copy_bytes).hexdigest()
@@ -269,7 +276,7 @@ def test_every_active_ticker_and_company_name_is_searchable(client):
         pairs = [(company.ticker, company.company_name, company.short_name) for company in companies]
     finally:
         session.close()
-    assert len(pairs) == 80
+    assert len(pairs) == 160
     for ticker, company_name, short_name in pairs:
         for query in (ticker, company_name, short_name):
             if not query:

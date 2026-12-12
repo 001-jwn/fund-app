@@ -282,10 +282,11 @@ def test_collections_follow_the_canonical_interest_order(client, monkeypatch):
 def test_seed_catalog_has_80_stocks_one_interest_and_full_copy(client):
     companies = _seed_rows()
     tickers = [row["ticker"] for row in companies]
-    assert len(tickers) == 80
-    assert len(set(tickers)) == 80
+    assert len(tickers) == 160
+    assert len(set(tickers)) == 160
     assert set(ORIGINAL).isdisjoint(NEW)
-    assert set(tickers) == set(ORIGINAL) | set(NEW)
+    assert set(ORIGINAL) | set(NEW) < set(tickers)
+    assert len(set(tickers) - set(ORIGINAL) - set(NEW)) == 80
 
     counts = {slug: 0 for slug in ALLOWED_INTERESTS}
     themes = set()
@@ -304,17 +305,18 @@ def test_seed_catalog_has_80_stocks_one_interest_and_full_copy(client):
         if row["ticker"] in NEW:
             assert (interest, row["sub_theme"]) == NEW[row["ticker"]]
     assert counts == {
-        "gaming": 8,
-        "travel": 8,
-        "music": 7,
-        "automobile": 8,
-        "food_drink": 8,
-        "tech_ai": 9,
-        "retail_apparel": 8,
-        "sports_fitness": 8,
-        "streaming_media": 8,
-        "health_wellness": 8,
+        "gaming": 16,
+        "travel": 16,
+        "music": 15,
+        "automobile": 16,
+        "food_drink": 16,
+        "tech_ai": 17,
+        "retail_apparel": 16,
+        "sports_fitness": 16,
+        "streaming_media": 16,
+        "health_wellness": 16,
     }
+    assert sum(counts.values()) == 160
     assert NEW_THEMES <= themes
     assert len(NEW_THEMES) == 18
 
@@ -339,7 +341,7 @@ def test_seed_catalog_has_80_stocks_one_interest_and_full_copy(client):
     stored = session.query(Company).all()
     assert {company.ticker for company in stored} == set(tickers)
     assert session.query(Company).filter(Company.status != "active").count() == 0
-    assert session.query(CompanyInterest).count() == 80
+    assert session.query(CompanyInterest).count() == 160
     for company in stored:
         assert company.how_they_make_money
         assert company.bull_case
@@ -366,7 +368,8 @@ def test_seed_catalog_has_80_stocks_one_interest_and_full_copy(client):
     cards = client.get("/cards", params={"user_id": user_id, "limit": 50})
     assert cards.status_code == 200, cards.text
     body = cards.json()["cards"]
-    assert {card["ticker"] for card in body} == set(ticker for ticker, pair in NEW.items() if pair[0] == "food_drink")
+    food = {row["ticker"] for row in companies if row["interests"][0]["interest"] == "food_drink"}
+    assert {card["ticker"] for card in body} == food
     for card in body:
         assert card["interest"] == "food_drink"
         assert card["how_they_make_money"]
@@ -589,9 +592,9 @@ def test_pre_m5_database_gains_columns_and_keeps_user_rows(tmp_path, monkeypatch
         assert nvda.company_name == "NVIDIA Corporation"
         assert nvda.how_they_make_money.startswith("Sells AI data center chips")
         assert nvda.sub_theme == "gaming_chips"
-        assert session.query(Company).count() == 80
+        assert session.query(Company).count() == 160
         filled = session.query(Company).filter(Company.how_they_make_money.isnot(None)).count()
-        assert filled == 80
+        assert filled == 160
         for ticker in NEW:
             company = session.get(Company, ticker)
             assert company is not None
@@ -616,7 +619,7 @@ def test_pre_m5_database_gains_columns_and_keeps_user_rows(tmp_path, monkeypatch
         session.commit()
         session.close()
 
-        assert load_seed() == 80
+        assert load_seed() == 160
         session = SessionLocal()
         kept = session.get(Company, "NVDA")
         assert kept.holder_count == 7
@@ -625,7 +628,7 @@ def test_pre_m5_database_gains_columns_and_keeps_user_rows(tmp_path, monkeypatch
         assert kept.sparkline_json == "[9.5,8.5]"
         assert kept.how_they_make_money.startswith("Sells AI data center chips")
         assert session.get(Like, ("pre-m5-user", "NVDA")).liked_price == 188.25
-        assert session.query(CompanyInterest).count() == 80
+        assert session.query(CompanyInterest).count() == 160
         session.close()
 
         listed = client.get("/matches", params={"user_id": "pre-m5-user"})

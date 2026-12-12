@@ -73,7 +73,7 @@ def test_startup_adds_short_name_and_the_loader_fills_it(tmp_path, monkeypatch):
         assert amd.short_name == "AMD"
         assert amd.company_name == "Advanced Micro Devices, Inc."
         filled = session.query(Company).filter(Company.short_name.isnot(None)).count()
-        assert filled == 80
+        assert filled == 160
         session.close()
 
     names = _column_names(db_file)
