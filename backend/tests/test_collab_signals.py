@@ -728,11 +728,13 @@ def test_no_new_fields_on_cards_health_or_matches(client, monkeypatch, caplog):
         "db_backend",
         "companies_seeded",
         "finnhub_configured",
+        "finnhub",
         "background_refresh_enabled",
     }
     assert set(health.json()) == set(HealthOut.model_fields)
     assert health.json()["status"] == "ok"
     assert health.json()["finnhub_configured"] is False
+    assert health.json()["finnhub"] == "off"
     assert health.json()["background_refresh_enabled"] is False
     for card in cards.json()["cards"]:
         assert set(card) == CARD_KEYS

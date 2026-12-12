@@ -36,6 +36,7 @@ def test_health_without_finnhub_key(client):
         "db_backend": "sqlite",
         "companies_seeded": count,
         "finnhub_configured": False,
+        "finnhub": "off",
         "background_refresh_enabled": False,
     }
 

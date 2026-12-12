@@ -111,13 +111,14 @@ def _health() -> HealthOut:
         logger.error("Database health check failed")
         raise HTTPException(status_code=503, detail=DATA_UNAVAILABLE) from None
     backend = "postgresql" if dbmod.ENGINE.dialect.name == "postgresql" else "sqlite"
-    key = os.environ.get("FINNHUB_API_KEY", "").strip()
+    configured = bool(os.environ.get("FINNHUB_API_KEY", "").strip())
     return HealthOut(
         status="ok",
         database="ok",
         db_backend=backend,
         companies_seeded=seeded,
-        finnhub_configured=bool(key),
+        finnhub_configured=configured,
+        finnhub="on" if configured else "off",
         background_refresh_enabled=background_refresh_enabled(),
     )
 

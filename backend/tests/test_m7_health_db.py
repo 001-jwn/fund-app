@@ -245,9 +245,15 @@ def test_health_reports_sqlite_seed_and_stays_quiet(client, monkeypatch):
     from app.db import SessionLocal
     from app.models import Company
 
-    monkeypatch.setenv("FINNHUB_API_KEY", "not-a-real-finnhub-key")
     monkeypatch.setenv("DATABASE_URL", "postgresql://user:dbsecret@db.internal:5432/fund")
     monkeypatch.setenv("FUND_BACKGROUND_REFRESH", "1")
+    monkeypatch.setenv("FINNHUB_API_KEY", "")
+    off = client.get("/health")
+    assert off.status_code == 200
+    assert off.json()["finnhub_configured"] is False
+    assert off.json()["finnhub"] == "off"
+
+    monkeypatch.setenv("FINNHUB_API_KEY", "not-a-real-finnhub-key")
     response = client.get("/health")
     assert response.status_code == 200
     session = SessionLocal()
@@ -260,9 +266,10 @@ def test_health_reports_sqlite_seed_and_stays_quiet(client, monkeypatch):
         "db_backend": "sqlite",
         "companies_seeded": count,
         "finnhub_configured": True,
+        "finnhub": "on",
         "background_refresh_enabled": False,
     }
-    blob = response.text
+    blob = off.text + response.text
     for secret in ("not-a-real-finnhub-key", "dbsecret", "postgresql://", "db.internal"):
         assert secret not in blob
     names = [thread.name for thread in threading.enumerate()]

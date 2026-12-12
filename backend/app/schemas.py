@@ -177,6 +177,8 @@ class HealthOut(BaseModel):
     db_backend: Literal["postgresql", "sqlite"]
     companies_seeded: int
     finnhub_configured: bool
+    # "on"/"off" keeps the existing web and iPhone live-quote indicator working.
+    finnhub: Literal["on", "off"]
     background_refresh_enabled: bool
 
 
